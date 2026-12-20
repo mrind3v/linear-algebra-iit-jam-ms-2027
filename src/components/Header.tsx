@@ -3,6 +3,7 @@ import {
   BookOpen,
   BookmarkCheck,
   Clock,
+  Compass,
   Moon,
   Sun,
 } from 'lucide-react';
@@ -47,6 +48,7 @@ export function Header({
   const navItems: { id: AppTab; label: string; icon: React.ReactNode; badge?: number }[] = [
     { id: 'practice', label: 'Practice', icon: <BookOpen size={15} /> },
     { id: 'mock', label: 'Timed Mock', icon: <Clock size={15} /> },
+    { id: 'audit', label: 'Pattern Audit', icon: <Compass size={15} /> },
     { id: 'analytics', label: 'Analytics', icon: <BarChart3 size={15} /> },
     { id: 'mistakes', label: 'Mistakes', icon: <BookmarkCheck size={15} />, badge: openMistakeCount },
   ];

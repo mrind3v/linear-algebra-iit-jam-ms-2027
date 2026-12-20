@@ -1,7 +1,7 @@
 export type QuestionFormat = 'MCQ' | 'MSQ' | 'NAT';
 export type DifficultyLevel = 'Core' | 'Exam-Standard' | 'Trap-Heavy';
 export type ThemePreference = 'system' | 'light' | 'dark';
-export type AppTab = 'practice' | 'mock' | 'analytics' | 'mistakes';
+export type AppTab = 'practice' | 'mock' | 'audit' | 'analytics' | 'mistakes';
 
 export interface OptionItem {
   label: string;
@@ -19,11 +19,17 @@ export interface ProblemAnswer {
 
 export interface ProblemSolution {
   explanation: string;
+  fastSteps?: string[];
   shortcut?: string;
+  standardSteps?: string[];
+  otherApproaches?: string[];
   commonMistake: string;
+  commonMistakes?: string[];
   spotItFast: string;
+  spotItFastPoints?: string[];
   notesRef: string;
   patternTrap: string;
+  patternTrapPoints?: string[];
 }
 
 export interface Problem {
@@ -54,8 +60,11 @@ export interface PatternMeta {
   pyqRefs: string[];
   notesRef: string;
   theorem: string;
+  theoremPoints?: string[];
   spotItFast: string;
+  spotItFastPoints?: string[];
   traps: string;
+  trapPoints?: string[];
 }
 
 export interface ModuleMeta {

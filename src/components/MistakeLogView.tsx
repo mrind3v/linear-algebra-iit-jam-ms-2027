@@ -163,8 +163,17 @@ export function MistakeLogView({
 
                 {p && (
                   <div className="mistake-trap-line">
-                    <strong>Common mistake:</strong>{' '}
-                    <MathText text={p.solution.commonMistake} />
+                    <strong>Common mistakes:</strong>
+                    <ul className="readable-list">
+                      {(p.solution.commonMistakes?.length
+                        ? p.solution.commonMistakes
+                        : [p.solution.commonMistake]
+                      ).map((cm, i) => (
+                        <li key={i}>
+                          <MathText text={cm} />
+                        </li>
+                      ))}
+                    </ul>
                   </div>
                 )}
 

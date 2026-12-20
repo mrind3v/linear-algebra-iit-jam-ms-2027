@@ -4,7 +4,9 @@ import {
   BookOpen,
   CheckCircle2,
   Compass,
+  GitBranch,
   Lightbulb,
+  ListChecks,
   X,
   Zap,
 } from 'lucide-react';
@@ -34,12 +36,33 @@ export function SolutionDrawer({
 }: SolutionDrawerProps) {
   if (!open) return null;
 
+  const fastSteps = problem.solution.fastSteps?.length
+    ? problem.solution.fastSteps
+    : [problem.solution.explanation];
+  const standardSteps = problem.solution.standardSteps ?? [];
+  const otherApproaches = problem.solution.otherApproaches ?? [];
+  const commonMistakes = problem.solution.commonMistakes?.length
+    ? problem.solution.commonMistakes
+    : [problem.solution.commonMistake];
+  const spotCues = problem.solution.spotItFastPoints?.length
+    ? problem.solution.spotItFastPoints
+    : pattern?.spotItFastPoints?.length
+    ? pattern.spotItFastPoints
+    : [problem.solution.spotItFast];
+  const patternTraps = problem.solution.patternTrapPoints?.length
+    ? problem.solution.patternTrapPoints
+    : pattern?.trapPoints?.length
+    ? pattern.trapPoints
+    : pattern
+    ? [pattern.traps]
+    : [];
+
   return (
     <aside className="solution-drawer" aria-label={`Solution and revision notes for ${problem.id}`}>
       <div className="drawer-header">
         <div className="drawer-title">
           <Lightbulb size={16} />
-          <span>{problem.id} &middot; Exam-Hall Solution</span>
+          <span>{problem.id} &middot; Solutions &amp; Revision</span>
         </div>
         <button
           type="button"
@@ -65,44 +88,100 @@ export function SolutionDrawer({
         <div className="drawer-section">
           <div className="section-kicker">
             <Zap size={13} />
-            <span>Fast Exam-Hall Micro-Solution</span>
+            <span>Fast Exam-Hall Solution</span>
           </div>
-          <p className="drawer-text">
-            <MathText text={problem.solution.explanation} />
-          </p>
+          <ol className="step-list">
+            {fastSteps.map((step, i) => (
+              <li key={i}>
+                <MathText text={step} />
+              </li>
+            ))}
+          </ol>
           {problem.solution.shortcut && (
             <div className="shortcut-callout">
-              <strong>Shortcut:</strong> <MathText text={problem.solution.shortcut} />
+              <strong>Memory Hook / Shortcut:</strong>{' '}
+              <MathText text={problem.solution.shortcut} />
             </div>
           )}
         </div>
 
+        {standardSteps.length > 0 && (
+          <details open className="drawer-section solution-details">
+            <summary className="solution-details-summary">
+              <ListChecks size={14} />
+              <span>Standard Fallback Solution</span>
+              <span className="details-hint">if you forget the trick</span>
+            </summary>
+            <ol className="step-list standard-list">
+              {standardSteps.map((step, i) => (
+                <li key={i}>
+                  <MathText text={step} />
+                </li>
+              ))}
+            </ol>
+          </details>
+        )}
+
+        {otherApproaches.length > 0 && (
+          <div className="drawer-section approaches-box">
+            <div className="section-kicker">
+              <GitBranch size={13} />
+              <span>Other Approaches (Within 2027 Syllabus)</span>
+            </div>
+            <ul className="readable-list">
+              {otherApproaches.map((item, i) => (
+                <li key={i}>
+                  <MathText text={item} />
+                </li>
+              ))}
+            </ul>
+          </div>
+        )}
+
         <div className="drawer-section mistake-box">
           <div className="section-kicker">
             <AlertTriangle size={13} />
-            <span>Common Mistake to Avoid</span>
+            <span>Common Mistakes to Avoid</span>
           </div>
-          <p className="drawer-text">
-            <MathText text={problem.solution.commonMistake} />
-          </p>
+          <ul className="readable-list">
+            {commonMistakes.map((m, i) => (
+              <li key={i}>
+                <MathText text={m} />
+              </li>
+            ))}
+          </ul>
         </div>
 
         <div className="drawer-section cue-box">
           <div className="section-kicker">
             <Compass size={13} />
-            <span>Spot It Fast Cue ({problem.patternId})</span>
+            <span>Spot It Fast &amp; Pattern Traps ({problem.patternId})</span>
           </div>
-          <p className="drawer-text">
-            <MathText text={problem.solution.spotItFast} />
-          </p>
+          <div className="subsection-label">Recognition Cues</div>
+          <ul className="readable-list">
+            {spotCues.map((c, i) => (
+              <li key={i}>
+                <MathText text={c} />
+              </li>
+            ))}
+          </ul>
+          {patternTraps.length > 0 && (
+            <>
+              <div className="subsection-label trap-sublabel">Pattern Traps</div>
+              <ul className="readable-list trap-list">
+                {patternTraps.map((t, i) => (
+                  <li key={i}>
+                    <MathText text={t} />
+                  </li>
+                ))}
+              </ul>
+            </>
+          )}
           {pattern && (
             <div className="pattern-meta-mini">
               <div>
                 <BookOpen size={12} /> <strong>Short Notes Ref:</strong>{' '}
                 <MathText text={pattern.notesRef} />
-              </div>
-              <div className="trap-mini">
-                <strong>Pattern Trap(s):</strong> <MathText text={pattern.traps} />
               </div>
             </div>
           )}

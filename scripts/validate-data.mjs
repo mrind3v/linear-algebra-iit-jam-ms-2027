@@ -78,11 +78,43 @@ function main() {
     }
   }
 
+  function checkForbidden(label, text) {
+    if (!text) return;
+    for (const re of FORBIDDEN_2027) {
+      if (re.test(text)) errors.push(`${label}: forbidden out-of-2027 term ${re}`);
+    }
+  }
+
   for (const pat of unit.patterns) {
     checkKatex(`${pat.id}.title`, pat.title);
     checkKatex(`${pat.id}.theorem`, pat.theorem);
     checkKatex(`${pat.id}.spotItFast`, pat.spotItFast);
     checkKatex(`${pat.id}.traps`, pat.traps);
+
+    if (!Array.isArray(pat.theoremPoints) || pat.theoremPoints.length < 2) {
+      errors.push(`${pat.id}: theoremPoints must have >= 2 items`);
+    } else {
+      pat.theoremPoints.forEach((s, i) => {
+        checkKatex(`${pat.id}.theoremPoints[${i}]`, s);
+        checkForbidden(`${pat.id}.theoremPoints[${i}]`, s);
+      });
+    }
+    if (!Array.isArray(pat.spotItFastPoints) || pat.spotItFastPoints.length < 2) {
+      errors.push(`${pat.id}: spotItFastPoints must have >= 2 items`);
+    } else {
+      pat.spotItFastPoints.forEach((s, i) => {
+        checkKatex(`${pat.id}.spotItFastPoints[${i}]`, s);
+        checkForbidden(`${pat.id}.spotItFastPoints[${i}]`, s);
+      });
+    }
+    if (!Array.isArray(pat.trapPoints) || pat.trapPoints.length < 2) {
+      errors.push(`${pat.id}: trapPoints must have >= 2 items`);
+    } else {
+      pat.trapPoints.forEach((s, i) => {
+        checkKatex(`${pat.id}.trapPoints[${i}]`, s);
+        checkForbidden(`${pat.id}.trapPoints[${i}]`, s);
+      });
+    }
   }
 
   unit.problems.forEach((p, idx) => {
@@ -101,32 +133,48 @@ function main() {
     } else {
       errors.push(`${p.id}: invalid format ${p.format}`);
     }
-    if (!p.solution?.explanation?.trim()) errors.push(`${p.id}: missing explanation`);
-    if (!p.solution?.commonMistake?.trim()) errors.push(`${p.id}: missing commonMistake`);
-    if (!p.solution?.spotItFast?.trim()) errors.push(`${p.id}: missing spotItFast`);
 
-    // Strict 2027 compliance check
-    const probText = [p.stem, ...(p.options || []).map((o) => o.text)].join('\n');
-    for (const re of FORBIDDEN_2027) {
-      if (re.test(probText)) errors.push(`${p.id}: forbidden out-of-2027 term ${re}`);
-    }
+    const sol = p.solution;
+    if (!Array.isArray(sol?.fastSteps) || sol.fastSteps.length < 2) errors.push(`${p.id}: fastSteps must have >= 2 items`);
+    if (!Array.isArray(sol?.standardSteps) || sol.standardSteps.length < 2) errors.push(`${p.id}: standardSteps must have >= 2 items`);
+    if (!Array.isArray(sol?.otherApproaches) || sol.otherApproaches.length < 1) errors.push(`${p.id}: otherApproaches must have >= 1 item`);
+    if (!Array.isArray(sol?.commonMistakes) || sol.commonMistakes.length < 2) errors.push(`${p.id}: commonMistakes must have >= 2 items`);
 
-    checkKatex(`${p.id}.stem`, p.stem);
+    checkForbidden(`${p.id}.stem`, p.stem);
     for (const o of p.options || []) {
+      checkForbidden(`${p.id}.opt.${o.label}`, o.text);
       checkKatex(`${p.id}.opt.${o.label}`, o.text);
     }
-    checkKatex(`${p.id}.explanation`, p.solution.explanation);
-    checkKatex(`${p.id}.shortcut`, p.solution.shortcut);
-    checkKatex(`${p.id}.commonMistake`, p.solution.commonMistake);
+    checkKatex(`${p.id}.stem`, p.stem);
+    checkKatex(`${p.id}.shortcut`, sol?.shortcut);
+    checkForbidden(`${p.id}.shortcut`, sol?.shortcut);
+
+    (sol?.fastSteps || []).forEach((s, i) => {
+      checkKatex(`${p.id}.fastSteps[${i}]`, s);
+      checkForbidden(`${p.id}.fastSteps[${i}]`, s);
+    });
+    (sol?.standardSteps || []).forEach((s, i) => {
+      checkKatex(`${p.id}.standardSteps[${i}]`, s);
+      checkForbidden(`${p.id}.standardSteps[${i}]`, s);
+    });
+    (sol?.otherApproaches || []).forEach((s, i) => {
+      checkKatex(`${p.id}.otherApproaches[${i}]`, s);
+      checkForbidden(`${p.id}.otherApproaches[${i}]`, s);
+    });
+    (sol?.commonMistakes || []).forEach((s, i) => {
+      checkKatex(`${p.id}.commonMistakes[${i}]`, s);
+      checkForbidden(`${p.id}.commonMistakes[${i}]`, s);
+    });
   });
 
   console.log(`Validated ${unit.problems.length} problems, ${unit.patterns.length} patterns, ${mathChecked} KaTeX math expressions.`);
   if (errors.length > 0) {
     console.error(`VALIDATION FAILED (${errors.length} error(s)):`);
-    for (const e of errors) console.error('  -', e);
+    for (const e of errors.slice(0, 60)) console.error('  -', e);
+    if (errors.length > 60) console.error(`  ... and ${errors.length - 60} more`);
     process.exit(1);
   }
-  console.log('ALL DATA & KATEX CHECKS PASSED!');
+  console.log('ALL ENRICHED DATA, STRICT-2027 & KATEX CHECKS PASSED!');
 }
 
 main();

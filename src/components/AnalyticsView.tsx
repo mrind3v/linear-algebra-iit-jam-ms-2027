@@ -9,6 +9,7 @@ interface AnalyticsViewProps {
   patternStats: PatternStats[];
   negMarking: boolean;
   onPracticePattern: (patternId: string) => void;
+  onOpenAudit: () => void;
   onLaunchWeakQueue: () => void;
 }
 
@@ -18,6 +19,7 @@ export function AnalyticsView({
   patternStats,
   negMarking,
   onPracticePattern,
+  onOpenAudit,
   onLaunchWeakQueue,
 }: AnalyticsViewProps) {
   const unitAttempts = Object.values(attempts).filter((a) => a.unitId === unit.unitId);
@@ -144,15 +146,25 @@ export function AnalyticsView({
                   <MathText text={s.pattern.title} />
                 </div>
                 <div className="weak-cue">
-                  <strong>Spot It Fast:</strong> <MathText text={s.pattern.spotItFast} />
+                  <strong>Spot It Fast:</strong>{' '}
+                  <MathText text={s.pattern.spotItFastPoints?.[0] ?? s.pattern.spotItFast} />
                 </div>
-                <button
-                  type="button"
-                  className="btn btn-outline btn-sm"
-                  onClick={() => onPracticePattern(s.pattern.id)}
-                >
-                  Practice {s.pattern.id} ({s.total} Qs)
-                </button>
+                <div className="weak-actions">
+                  <button
+                    type="button"
+                    className="btn btn-outline btn-sm"
+                    onClick={() => onPracticePattern(s.pattern.id)}
+                  >
+                    Practice {s.pattern.id} ({s.total} Qs)
+                  </button>
+                  <button
+                    type="button"
+                    className="btn btn-ghost btn-sm"
+                    onClick={onOpenAudit}
+                  >
+                    Audit Card
+                  </button>
+                </div>
               </div>
             ))}
           </div>

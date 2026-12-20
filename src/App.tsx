@@ -5,6 +5,7 @@ import { FilterSidebar } from './components/FilterSidebar';
 import { Header } from './components/Header';
 import { MistakeLogView } from './components/MistakeLogView';
 import { MockView } from './components/MockView';
+import { PatternAuditView } from './components/PatternAuditView';
 import { QuestionCard } from './components/QuestionCard';
 import { SolutionDrawer } from './components/SolutionDrawer';
 import { DEFAULT_UNIT_ID, getUnitById, UNITS } from './data/units';
@@ -678,6 +679,19 @@ export function App() {
         />
       )}
 
+      {activeTab === 'audit' && (
+        <PatternAuditView
+          unit={unit}
+          patternStats={patternStats}
+          onPracticePattern={(pid) => {
+            setCustomReviewIds(null);
+            setFilters({ ...DEFAULT_FILTERS, patternId: pid });
+            setSolutionOpen(false);
+            setActiveTab('practice');
+          }}
+        />
+      )}
+
       {activeTab === 'analytics' && (
         <AnalyticsView
           unit={unit}
@@ -690,6 +704,7 @@ export function App() {
             setSolutionOpen(false);
             setActiveTab('practice');
           }}
+          onOpenAudit={() => setActiveTab('audit')}
           onLaunchWeakQueue={() => {
             setCustomReviewIds(null);
             setFilters({ ...DEFAULT_FILTERS, status: 'weak' });

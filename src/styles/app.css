@@ -384,7 +384,7 @@ button, input, select, textarea {
 }
 
 .practice-layout.has-drawer {
-  grid-template-columns: 280px minmax(0, 1fr) 390px;
+  grid-template-columns: 270px minmax(0, 1fr) 460px;
 }
 
 .mobile-filter-bar, .mobile-only {
@@ -1348,9 +1348,219 @@ dialog::backdrop {
     right: 0;
     top: 0;
     height: 100vh;
-    width: min(420px, 100vw);
+    width: min(460px, 100vw);
     z-index: 50;
     box-shadow: var(--shadow-md);
+  }
+}
+
+/* ---------- Multi-line readable lists & Pattern Audit tab ---------- */
+.step-list, .readable-list {
+  margin: 4px 0 0;
+  padding-left: 1.35rem;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  font-size: 13.5px;
+  line-height: 1.6;
+}
+
+.step-list li, .readable-list li {
+  overflow-x: auto;
+  padding-left: 2px;
+}
+
+.standard-list li::marker {
+  color: var(--accent);
+  font-weight: 700;
+}
+
+.solution-details {
+  background: var(--surface-alt);
+  border-color: var(--border-strong);
+}
+
+.solution-details-summary {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 11.5px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--brand);
+  cursor: pointer;
+  list-style: none;
+  user-select: none;
+}
+
+.solution-details-summary::-webkit-details-marker {
+  display: none;
+}
+
+.details-hint {
+  margin-left: auto;
+  font-size: 10.5px;
+  font-weight: 600;
+  text-transform: none;
+  letter-spacing: 0;
+  color: var(--text-muted);
+}
+
+.approaches-box {
+  background: var(--msq-soft);
+  border-color: color-mix(in srgb, var(--msq) 28%, transparent);
+}
+.approaches-box .section-kicker { color: var(--msq); }
+
+.subsection-label {
+  margin-top: 4px;
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--brand);
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+}
+.trap-sublabel {
+  margin-top: 8px;
+  padding-top: 8px;
+  border-top: 1px solid color-mix(in srgb, var(--brand) 20%, transparent);
+  color: var(--err);
+}
+.trap-list li {
+  color: var(--text);
+}
+
+.weak-actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.audit-toolbar {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 12px 14px;
+}
+
+.audit-search {
+  flex: 1;
+  min-width: 240px;
+}
+
+.audit-select-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text-muted);
+}
+.audit-select-label select {
+  padding: 6px 10px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border);
+  background: var(--surface-alt);
+  color: var(--text);
+}
+
+.audit-flagged-toggle {
+  padding: 6px 10px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border);
+  background: var(--surface-alt);
+}
+
+.audit-card-list {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.audit-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-left: 4px solid var(--brand-solid);
+  border-radius: var(--radius);
+  padding: 18px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  box-shadow: var(--shadow-sm);
+}
+
+.audit-card.is-flagged-clause {
+  border-left-color: var(--hyb);
+}
+
+.audit-card-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.audit-card-title-block {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+  flex: 1;
+}
+
+.audit-card-title {
+  margin: 0;
+  font-size: 17px;
+  font-weight: 800;
+  color: var(--text);
+  line-height: 1.35;
+}
+
+.audit-card-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  font-size: 12px;
+  color: var(--text-muted);
+}
+.audit-card-meta span {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.audit-card-body {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.audit-block {
+  padding: 12px 14px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border);
+  background: var(--surface-alt);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.audit-two-col {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+@media (max-width: 900px) {
+  .audit-two-col {
+    grid-template-columns: 1fr;
   }
 }
 
