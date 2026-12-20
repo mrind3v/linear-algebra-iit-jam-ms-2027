@@ -1500,10 +1500,17 @@ dialog::backdrop {
   flex-direction: column;
   gap: 14px;
   box-shadow: var(--shadow-sm);
+  scroll-margin-top: 76px;
+  transition: box-shadow 0.25s ease, border-color 0.25s ease;
 }
 
 .audit-card.is-flagged-clause {
   border-left-color: var(--hyb);
+}
+
+.audit-card.is-focused {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 28%, transparent), var(--shadow-md);
 }
 
 .audit-card-header {
@@ -1559,6 +1566,33 @@ dialog::backdrop {
   gap: 6px;
 }
 
+.audit-overview-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.audit-summary-block {
+  background: var(--surface-alt);
+  border-color: var(--border-strong);
+}
+
+.audit-coverage-block {
+  background: var(--warn-soft);
+  border-color: color-mix(in srgb, var(--warn) 32%, transparent);
+}
+
+.audit-coverage-block .section-kicker {
+  color: var(--warn);
+}
+
+.audit-prose {
+  margin: 0;
+  font-size: 13.5px;
+  line-height: 1.62;
+  color: var(--text);
+}
+
 .audit-two-col {
   display: grid;
   grid-template-columns: 1fr 1fr;
@@ -1566,6 +1600,7 @@ dialog::backdrop {
 }
 
 @media (max-width: 900px) {
+  .audit-overview-grid,
   .audit-two-col {
     grid-template-columns: 1fr;
   }

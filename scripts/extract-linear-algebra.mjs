@@ -257,8 +257,25 @@ function parseAnswer(format, rawAns) {
 }
 
 function main() {
+  // Preserve existing enriched fields when re-running extraction
+  let prevPatterns = new Map();
+  let prevProblems = new Map();
+  if (fs.existsSync(UNIT_OUT)) {
+    const existing = JSON.parse(fs.readFileSync(UNIT_OUT, 'utf8'));
+    prevPatterns = new Map((existing.patterns || []).map((p) => [p.id, p]));
+    prevProblems = new Map((existing.problems || []).map((q) => [q.id, q]));
+  }
+
   const md = fs.readFileSync(SOURCE_MD, 'utf8');
-  const patterns = extractPatterns(md);
+  const patterns = extractPatterns(md).map((pat) => {
+    const prev = prevPatterns.get(pat.id);
+    if (!prev) return pat;
+    const kept = {};
+    for (const k of ['archetypeSummary', 'coverageNote', 'theoremPoints', 'spotItFastPoints', 'trapPoints']) {
+      if (prev[k] !== undefined) kept[k] = prev[k];
+    }
+    return { ...pat, ...kept };
+  });
   const patternMap = new Map(patterns.map((p) => [p.id, p]));
   const excludedTopics = extractExcludedTopics(md);
   const { modules, problems } = extractModulesAndProblems(md);
@@ -270,16 +287,22 @@ function main() {
     const pat = patternMap.get(p.patternId);
     if (!pat) throw new Error(`Unknown patternId ${p.patternId} on ${p.id}`);
     const answer = parseAnswer(p.format, sol.rawAns);
+    const prevSol = prevProblems.get(p.id)?.solution || {};
+    const keptSol = {};
+    for (const k of ['fastSteps', 'standardSteps', 'otherApproaches', 'commonMistakes', 'spotItFastPoints', 'patternTrapPoints']) {
+      if (prevSol[k] !== undefined) keptSol[k] = prevSol[k];
+    }
     return {
       ...p,
       answer,
       solution: {
         explanation: sol.explanation,
-        shortcut: sol.shortcut || undefined,
+        shortcut: prevSol.shortcut || sol.shortcut || undefined,
         commonMistake: sol.commonMistake,
         spotItFast: pat.spotItFast,
         notesRef: pat.notesRef,
         patternTrap: pat.traps,
+        ...keptSol,
       },
     };
   });

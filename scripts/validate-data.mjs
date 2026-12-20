@@ -91,6 +91,19 @@ function main() {
     checkKatex(`${pat.id}.spotItFast`, pat.spotItFast);
     checkKatex(`${pat.id}.traps`, pat.traps);
 
+    if (typeof pat.archetypeSummary !== 'string' || pat.archetypeSummary.trim().length < 60) {
+      errors.push(`${pat.id}: archetypeSummary must be a string >= 60 chars`);
+    } else {
+      checkKatex(`${pat.id}.archetypeSummary`, pat.archetypeSummary);
+      checkForbidden(`${pat.id}.archetypeSummary`, pat.archetypeSummary);
+    }
+    if (typeof pat.coverageNote !== 'string' || pat.coverageNote.trim().length < 60) {
+      errors.push(`${pat.id}: coverageNote must be a string >= 60 chars`);
+    } else {
+      checkKatex(`${pat.id}.coverageNote`, pat.coverageNote);
+      checkForbidden(`${pat.id}.coverageNote`, pat.coverageNote);
+    }
+
     if (!Array.isArray(pat.theoremPoints) || pat.theoremPoints.length < 2) {
       errors.push(`${pat.id}: theoremPoints must have >= 2 items`);
     } else {

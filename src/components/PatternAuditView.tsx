@@ -1,8 +1,10 @@
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import {
   AlertTriangle,
   BookOpen,
   Compass,
+  FileText,
+  Layers,
   Play,
   Search,
   ShieldCheck,
@@ -15,16 +17,21 @@ interface PatternAuditViewProps {
   unit: UnitData;
   patternStats: PatternStats[];
   onPracticePattern: (patternId: string) => void;
+  focusPatternId?: string | null;
+  onClearFocus?: () => void;
 }
 
 export function PatternAuditView({
   unit,
   patternStats,
   onPracticePattern,
+  focusPatternId = null,
+  onClearFocus,
 }: PatternAuditViewProps) {
   const [search, setSearch] = useState('');
   const [moduleFilter, setModuleFilter] = useState('all');
   const [flaggedOnly, setFlaggedOnly] = useState(false);
+  const [highlightedId, setHighlightedId] = useState<string | null>(null);
 
   const statsMap = useMemo(
     () => new Map(patternStats.map((s) => [s.pattern.id, s])),
@@ -40,6 +47,37 @@ export function PatternAuditView({
     return m;
   }, [unit.problems]);
 
+  // When deep-linked from Analytics ("Audit Card"), ensure target pattern is visible, scroll, and briefly highlight
+  useEffect(() => {
+    if (!focusPatternId) return;
+    const targetPat = unit.patterns.find((p) => p.id === focusPatternId);
+    if (!targetPat) {
+      onClearFocus?.();
+      return;
+    }
+    const targetMod = patternModuleMap.get(focusPatternId);
+    if (flaggedOnly && !targetPat.flaggedUnderRepresented) setFlaggedOnly(false);
+    if (moduleFilter !== 'all' && targetMod !== moduleFilter) setModuleFilter('all');
+    if (search.trim()) setSearch('');
+
+    setHighlightedId(focusPatternId);
+    const raf = window.requestAnimationFrame(() => {
+      const el = document.getElementById(`audit-${focusPatternId}`);
+      if (el) {
+        el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      }
+    });
+    const timer = window.setTimeout(() => {
+      setHighlightedId((cur) => (cur === focusPatternId ? null : cur));
+      onClearFocus?.();
+    }, 2800);
+
+    return () => {
+      window.cancelAnimationFrame(raf);
+      window.clearTimeout(timer);
+    };
+  }, [focusPatternId, unit.patterns, patternModuleMap, flaggedOnly, moduleFilter, search, onClearFocus]);
+
   const filtered = useMemo(() => {
     const q = search.trim().toLowerCase();
     return unit.patterns.filter((pat) => {
@@ -49,6 +87,8 @@ export function PatternAuditView({
         const hay = [
           pat.id,
           pat.title,
+          pat.archetypeSummary ?? '',
+          pat.coverageNote ?? '',
           pat.notesRef,
           ...(pat.theoremPoints ?? [pat.theorem]),
           ...(pat.spotItFastPoints ?? [pat.spotItFast]),
@@ -125,7 +165,7 @@ export function PatternAuditView({
               <article
                 key={pat.id}
                 id={`audit-${pat.id}`}
-                className={`audit-card ${pat.flaggedUnderRepresented ? 'is-flagged-clause' : ''}`}
+                className={`audit-card ${pat.flaggedUnderRepresented ? 'is-flagged-clause' : ''} ${highlightedId === pat.id ? 'is-focused' : ''}`}
               >
                 <div className="audit-card-header">
                   <div className="audit-card-title-block">
@@ -149,13 +189,15 @@ export function PatternAuditView({
                     </h2>
                     <div className="audit-card-meta">
                       <span>
-                        <BookOpen size={12} /> <strong>Short Notes:</strong> {pat.notesRef}
+                        <BookOpen size={12} /> <strong>Short Notes:</strong>{' '}
+                        <MathText text={pat.notesRef} />
                       </span>
-                      {pat.pyqRefs.length > 0 && (
-                        <span>
-                          <strong>In-Syllabus PYQs:</strong> {pat.pyqRefs.join(', ')}
-                        </span>
-                      )}
+                      <span>
+                        <strong>In-Syllabus PYQs:</strong>{' '}
+                        {pat.pyqRefs.length > 0
+                          ? pat.pyqRefs.join(', ')
+                          : 'None in 2005–2025 set (high-yield 2027 clause)'}
+                      </span>
                     </div>
                   </div>
                   <button
@@ -169,6 +211,33 @@ export function PatternAuditView({
                 </div>
 
                 <div className="audit-card-body">
+                  {(pat.archetypeSummary || pat.coverageNote) && (
+                    <div className="audit-overview-grid">
+                      {pat.archetypeSummary && (
+                        <section className="audit-block audit-summary-block">
+                          <div className="section-kicker">
+                            <Layers size={13} />
+                            <span>Archetype Overview</span>
+                          </div>
+                          <p className="audit-prose">
+                            <MathText text={pat.archetypeSummary} />
+                          </p>
+                        </section>
+                      )}
+                      {pat.coverageNote && (
+                        <section className="audit-block audit-coverage-block">
+                          <div className="section-kicker">
+                            <FileText size={13} />
+                            <span>Syllabus vs. PYQ Coverage</span>
+                          </div>
+                          <p className="audit-prose">
+                            <MathText text={pat.coverageNote} />
+                          </p>
+                        </section>
+                      )}
+                    </div>
+                  )}
+
                   <section className="audit-block audit-theorems">
                     <div className="section-kicker">
                       <Zap size={13} />

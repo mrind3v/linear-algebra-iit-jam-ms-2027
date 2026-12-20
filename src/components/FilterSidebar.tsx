@@ -8,6 +8,33 @@ import type {
 } from '../types/trainer';
 import { attemptKey } from '../utils/grading';
 
+function toPlainOptionLabel(raw: string, maxLen = 42): string {
+  const plain = raw
+    .replace(/\\mathbb\{R\}\^n/g, 'Rⁿ')
+    .replace(/\\mathbb\{C\}\^n/g, 'Cⁿ')
+    .replace(/\\mathbb\{R\}/g, 'R')
+    .replace(/\\mathbb\{C\}/g, 'C')
+    .replace(/A\^\\theta/g, 'A^θ')
+    .replace(/\\rho\(\\operatorname\{adj\}\s*A\)/g, 'rank(adj A)')
+    .replace(/\\eta\(A-\\lambda I\)/g, 'η(A−λI)')
+    .replace(/\\operatorname\{adj\}\s*A/g, 'adj A')
+    .replace(/\\operatorname\{adj\}/g, 'adj')
+    .replace(/\\Rightarrow/g, '⇒')
+    .replace(/\\lambda/g, 'λ')
+    .replace(/\\theta/g, 'θ')
+    .replace(/\\eta/g, 'η')
+    .replace(/\\rho/g, 'rank')
+    .replace(/A\^\{-1\}/g, 'A⁻¹')
+    .replace(/A\^k/g, 'Aᵏ')
+    .replace(/uv\^T/g, 'uvᵀ')
+    .replace(/D_k/g, 'Dₖ')
+    .replace(/\$/g, '')
+    .replace(/\\/g, '')
+    .replace(/\s+/g, ' ')
+    .trim();
+  return plain.length > maxLen ? `${plain.slice(0, maxLen).trimEnd()}…` : plain;
+}
+
 interface FilterSidebarProps {
   unit: UnitData;
   filters: FilterState;
@@ -112,8 +139,7 @@ export function FilterSidebar({
             <option value="all">All Patterns (P01–P{unit.patterns.length})</option>
             {unit.patterns.map((p) => (
               <option key={p.id} value={p.id}>
-                {p.id} — {p.title.slice(0, 32)}
-                {p.title.length > 32 ? '…' : ''}
+                {p.id} — {toPlainOptionLabel(p.title)}
                 {p.flaggedUnderRepresented ? ' ★' : ''}
               </option>
             ))}

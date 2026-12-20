@@ -66,6 +66,7 @@ export function App() {
   const unit = useMemo(() => getUnitById(unitId), [unitId]);
 
   const [activeTab, setActiveTab] = useState<AppTab>('practice');
+  const [focusedAuditPatternId, setFocusedAuditPatternId] = useState<string | null>(null);
   const [filters, setFilters] = useState<FilterState>(DEFAULT_FILTERS);
   const [customReviewIds, setCustomReviewIds] = useState<string[] | null>(null);
   const [activeProblemId, setActiveProblemId] = useState<string>(unit.problems[0].id);
@@ -493,6 +494,7 @@ export function App() {
   const handleSelectUnit = (nextId: string) => {
     const nextUnit = getUnitById(nextId);
     setUnitId(nextUnit.unitId);
+    setFocusedAuditPatternId(null);
     setFilters(DEFAULT_FILTERS);
     setCustomReviewIds(null);
     setActiveProblemId(nextUnit.problems[0].id);
@@ -507,7 +509,10 @@ export function App() {
         activeUnit={unit}
         onSelectUnit={handleSelectUnit}
         activeTab={activeTab}
-        onSelectTab={setActiveTab}
+        onSelectTab={(tab) => {
+          if (tab !== 'audit') setFocusedAuditPatternId(null);
+          setActiveTab(tab);
+        }}
         negMarking={negMarking}
         onToggleNegMarking={() => setNegMarking((v) => !v)}
         themePref={themePref}
@@ -683,7 +688,10 @@ export function App() {
         <PatternAuditView
           unit={unit}
           patternStats={patternStats}
+          focusPatternId={focusedAuditPatternId}
+          onClearFocus={() => setFocusedAuditPatternId(null)}
           onPracticePattern={(pid) => {
+            setFocusedAuditPatternId(null);
             setCustomReviewIds(null);
             setFilters({ ...DEFAULT_FILTERS, patternId: pid });
             setSolutionOpen(false);
@@ -699,12 +707,16 @@ export function App() {
           patternStats={patternStats}
           negMarking={negMarking}
           onPracticePattern={(pid) => {
+            setFocusedAuditPatternId(null);
             setCustomReviewIds(null);
             setFilters({ ...DEFAULT_FILTERS, patternId: pid });
             setSolutionOpen(false);
             setActiveTab('practice');
           }}
-          onOpenAudit={() => setActiveTab('audit')}
+          onOpenAudit={(pid) => {
+            setFocusedAuditPatternId(pid);
+            setActiveTab('audit');
+          }}
           onLaunchWeakQueue={() => {
             setCustomReviewIds(null);
             setFilters({ ...DEFAULT_FILTERS, status: 'weak' });

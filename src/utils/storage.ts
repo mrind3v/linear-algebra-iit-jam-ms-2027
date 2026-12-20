@@ -158,7 +158,9 @@ export function exportMistakesCsv(
       e.autoLogged ? 'Auto-logged (Incorrect)' : 'Manual',
       e.loggedAt,
       e.note,
-      p?.solution.commonMistake ?? '',
+      p?.solution.commonMistakes?.length
+        ? p.solution.commonMistakes.join(' | ')
+        : (p?.solution.commonMistake ?? ''),
     ]
       .map(csvCell)
       .join(',');

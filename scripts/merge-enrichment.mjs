@@ -5,12 +5,18 @@ import { fileURLToPath } from 'node:url';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const APP_ROOT = path.resolve(__dirname, '..');
-const SCRATCH = '/Users/mrind3v/.gemini/antigravity/brain/97214499-6d0e-406e-a033-dc2e1ad6800a/scratch';
+const DEFAULT_SCRATCH = '/Users/mrind3v/.gemini/antigravity/brain/97214499-6d0e-406e-a033-dc2e1ad6800a/scratch';
+const SCRATCH = process.env.ENRICHMENT_DIR || process.argv[2] || DEFAULT_SCRATCH;
 
 const UNIT_PATH = path.resolve(APP_ROOT, 'src/data/units/linear-algebra.json');
 const FLAT_PATH = path.resolve(APP_ROOT, 'src/data/problems.json');
 
 function main() {
+  if (!fs.existsSync(SCRATCH)) {
+    console.error(`Enrichment directory not found: ${SCRATCH}`);
+    console.error('Usage: ENRICHMENT_DIR=/path/to/dir node scripts/merge-enrichment.mjs  (or pass dir as first arg)');
+    process.exit(1);
+  }
   const unit = JSON.parse(fs.readFileSync(UNIT_PATH, 'utf8'));
 
   // Snapshot stems, options, answers for byte-for-byte immutability assertion

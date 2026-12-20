@@ -9,7 +9,7 @@ interface AnalyticsViewProps {
   patternStats: PatternStats[];
   negMarking: boolean;
   onPracticePattern: (patternId: string) => void;
-  onOpenAudit: () => void;
+  onOpenAudit: (patternId: string) => void;
   onLaunchWeakQueue: () => void;
 }
 
@@ -160,7 +160,7 @@ export function AnalyticsView({
                   <button
                     type="button"
                     className="btn btn-ghost btn-sm"
-                    onClick={onOpenAudit}
+                    onClick={() => onOpenAudit(s.pattern.id)}
                   >
                     Audit Card
                   </button>

@@ -55,6 +55,8 @@ export interface Problem {
 export interface PatternMeta {
   id: string;
   title: string;
+  archetypeSummary?: string;
+  coverageNote?: string;
   flaggedUnderRepresented: boolean;
   pyqCount: number;
   pyqRefs: string[];

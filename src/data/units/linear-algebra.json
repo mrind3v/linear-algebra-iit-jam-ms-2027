@@ -67,7 +67,9 @@
         "Assuming $AB=O \\implies A=O$ or $B=O$: matrix multiplication has zero divisors. For example, $\\begin{bmatrix} 1 & 0 \\\\ 0 & 0 \\end{bmatrix}\\begin{bmatrix} 0 & 0 \\\\ 0 & 1 \\end{bmatrix}=O$ even though both factors are nonzero; verify invertibility of one factor before concluding the other is $O$.",
         "Cancelling $AB=AC \\implies B=C$ without invertibility: left cancellation requires $A^{-1}$ to exist. For example, with $A=\\begin{bmatrix} 1 & 0 \\\\ 0 & 0 \\end{bmatrix}$, $B=\\begin{bmatrix} 1 & 2 \\\\ 3 & 4 \\end{bmatrix}$, and $C=\\begin{bmatrix} 1 & 2 \\\\ 5 & 6 \\end{bmatrix}$, we get $AB=AC$ while $B\\neq C$; always rewrite as $A(B-C)=O$ and check $|A|\\neq 0$ first.",
         "Expanding $(A+B)^2=A^2+2AB+B^2$ or $(A+B)(A-B)=A^2-B^2$: these fail whenever $AB\\neq BA$. For example, with $A=\\begin{bmatrix} 1 & 0 \\\\ 0 & 0 \\end{bmatrix}$ and $B=\\begin{bmatrix} 0 & 1 \\\\ 0 & 0 \\end{bmatrix}$, we have $AB=B$ while $BA=O$; keep $A^2+AB+BA+B^2$ unless commutativity is proved."
-      ]
+      ],
+      "archetypeSummary": "Tests foundational matrix arithmetic under non-commutativity, including zero-divisors, failed cancellation without invertibility, transpose reversal, and Frobenius-norm trace identities. Also captures high-power computations and total entry sums when every row or every column shares a constant sum.",
+      "coverageNote": "Mapped to 2027 Syllabus Section 3 (Matrices and Determinants — matrix operations and properties). Only 1 direct 2005–2025 PYQ (`Q76`) appears here, so it is a compact warm-up pillar covered by 4 problems (`Q1`–`Q4`) targeting row/column-sum powers and algebraic counterexamples."
     },
     {
       "id": "P02",
@@ -97,7 +99,9 @@
         "Dropping $AB=BA$ when bounding the nilpotency index of $A+B$ or $AB$: without commutativity, the sum or product need not even be nilpotent. For example, $A=\\begin{bmatrix} 0 & 1 \\\\ 0 & 0 \\end{bmatrix}$ and $B=\\begin{bmatrix} 0 & 0 \\\\ 1 & 0 \\end{bmatrix}$ satisfy $A^2=B^2=O$, yet $(A+B)^2=I$ and $AB=\\begin{bmatrix} 1 & 0 \\\\ 0 & 0 \\end{bmatrix}$ is idempotent; always check $AB=BA$ first.",
         "Forgetting the word **real** in the Cayley transform $(I-S)(I+S)^{-1}$: a complex skew-symmetric matrix can have $-1$ as a characteristic root, making $I+S$ singular. For example, $S=\\begin{bmatrix} 0 & i \\\\ -i & 0 \\end{bmatrix}$ satisfies $S^T=-S$ yet $\\det(I+S)=1-1=0$; over $\\mathbb{C}$, the Cayley transform requires skew-Hermitian $S^\\theta=-S$.",
         "Assuming the product of two symmetric matrices stays symmetric: $(AB)^T=B^TA^T=BA$, so $AB$ is symmetric if and only if $AB=BA$. For example, $\\begin{bmatrix} 1 & 0 \\\\ 0 & 0 \\end{bmatrix}\\begin{bmatrix} 0 & 1 \\\\ 1 & 0 \\end{bmatrix}=\\begin{bmatrix} 0 & 1 \\\\ 0 & 0 \\end{bmatrix}$ is not symmetric; always take the transpose of the whole product to test closure."
-      ]
+      ],
+      "archetypeSummary": "Covers structural properties, trace/determinant constraints, and algebraic decompositions of real special matrices: symmetric, skew-symmetric, orthogonal, idempotent, involutory, nilpotent, Householder reflections, and Cayley transforms. Questions typically combine two matrix classes or ask which MSQ statements always hold.",
+      "coverageNote": "Mapped to 2027 Syllabus Section 3 (Matrices and Determinants — special types of real matrices). One of the heaviest historical pillars with 12 direct 2005–2025 PYQs (`Q15, Q16, Q20, Q39, Q47, Q54, Q59, Q60, Q64, Q77, Q82, Q89`), covered by 7 problems (`Q5`–`Q11`) including hybrid combinations."
     },
     {
       "id": "P03",
@@ -124,7 +128,9 @@
         "Pulling $k$ instead of $\\bar{k}$ out of $(kA)^\\theta$: conjugate transpose conjugates every scalar factor. For example, if $H$ is Hermitian then $(iH)^\\theta=\\bar{i}H^\\theta=-iH$, so $iH$ is skew-Hermitian rather than Hermitian; always conjugate scalars when applying $(\\cdot)^\\theta$.",
         "Using $A^TA=O \\implies A=O$ or $\\rho(A^TA)=\\rho(A)$ over $\\mathbb{C}$: these fail because squares of complex entries can cancel. For example, $B=\\begin{bmatrix} 1 & 0 \\\\ i & 0 \\end{bmatrix}$ has $\\rho(B)=1$, yet $B^TB=\\begin{bmatrix} 1+i^2 & 0 \\\\ 0 & 0 \\end{bmatrix}=O$ ($\\rho(B^TB)=0$); always use $A^\\theta A$ for complex matrices.",
         "Confusing unitary ($U^\\theta U=I$) with orthogonal ($U^TU=I$) or claiming $\\det U=\\pm 1$: a unitary matrix only requires $|\\det U|=1$. For example, the $1\\times 1$ matrix $U=[i]$ is unitary with $\\det U=i$; check $U^\\theta U=I$ and $|\\det U|=1$ instead of $\\pm 1$."
-      ]
+      ],
+      "archetypeSummary": "Extends special matrix theory to $\\mathbb{C}^{n \\times n}$ using conjugate transpose $A^\\theta$: Hermitian, skew-Hermitian, and unitary matrices, scalar conjugation rules, unique Hermitian/skew-Hermitian splitting, and the crucial distinction between $A^TA$ and $A^\\theta A$ over $\\mathbb{C}$.",
+      "coverageNote": "★ Flagged under-represented 2027 clause: 0 direct 2005–2025 PYQs appear in the audited past-paper set, yet complex matrices, conjugate transpose $A^\\theta$, Hermitian, skew-Hermitian, and unitary matrices are explicitly part of Section 3 and short notes §§1–2. Covered proactively by 5 problems (`Q12`–`Q16`)."
     },
     {
       "id": "P04",
@@ -154,7 +160,9 @@
         "Using a non-cyclic rearrangement such as $\\mathrm{tr}(ABC)=\\mathrm{tr}(ACB)$: only cyclic shifts preserve the trace in general. For example, with $A=\\begin{bmatrix} 0 & 1 \\\\ 0 & 0 \\end{bmatrix}$, $B=\\begin{bmatrix} 0 & 0 \\\\ 1 & 0 \\end{bmatrix}$, and $C=\\begin{bmatrix} 1 & 0 \\\\ 0 & 0 \\end{bmatrix}$, we get $\\mathrm{tr}(ABC)=1$ while $\\mathrm{tr}(ACB)=0$; shift factors strictly round-robin ($ABC\\to BCA\\to CAB$).",
         "Computing $\\det A=\\prod a_{ii}$ on a non-triangular matrix: the product of diagonal entries equals $\\det A$ only when all entries strictly above or strictly below the diagonal are $0$. For example, $\\begin{bmatrix} 1 & 2 \\\\ 3 & 4 \\end{bmatrix}$ has diagonal product $4$, whereas $\\det=-2$; verify triangular form first.",
         "Claiming an even-order real skew-symmetric matrix must be invertible, or dropping the exponent $n$ in $\\det(kA)=k^n\\det A$: even order only guarantees $\\det A\\ge 0$, not $>0$. For example, $O_2$ is $2\\times 2$ skew-symmetric with $\\det O_2=0$; compute the determinant directly."
-      ]
+      ],
+      "archetypeSummary": "Focuses on fast evaluation and algebraic manipulation of trace and determinants without brute-force cofactor expansion: elementary row/column operation scaling, cyclic trace invariance, Vandermonde and block determinants, $aI+bJ$ matrices, and odd-order skew-symmetric determinants.",
+      "coverageNote": "Mapped to 2027 Syllabus Section 3 (Determinants and their properties). Represented by 3 direct 2005–2025 PYQs (`Q3, Q10, Q61`), and expanded across 5 problems (`Q17`–`Q21`) to cover block-triangular, Vandermonde, skew-symmetric, and cyclic-trace shortcuts."
     },
     {
       "id": "P05",
@@ -184,7 +192,9 @@
         "Forgetting the outer $n$-th power in $|\\operatorname{adj}(kA)|$: because $\\operatorname{adj}(kA)=k^{n-1}\\operatorname{adj} A$, taking the determinant pulls out $(k^{n-1})^n=k^{n(n-1)}$, giving $|\\operatorname{adj}(kA)|=k^{n(n-1)}|A|^{n-1}$. Test on $kI_2$: $\\operatorname{adj}(kI_2)=kI_2$ has determinant $k^2$, not $k$.",
         "Falling for the $n=2$ blind spot: for $2\\times 2$ matrices, $|\\operatorname{adj} A|=|A|$ and $\\operatorname{adj}(\\operatorname{adj} A)=A$, which hides wrong exponents like $n$ instead of $n-1$. Always sanity-check an adjoint identity on $2I_3$ where $n=3$, $n-1=2$, and $n-2=1$ are all distinct.",
         "Assuming $|A|=0 \\implies \\operatorname{adj} A=O$: if $\\rho(A)=n-1$, at least one $(n-1)\\times(n-1)$ cofactor is nonzero, so $\\rho(\\operatorname{adj} A)=1$. For example, $A=\\begin{bmatrix} 1 & 0 \\\\ 0 & 0 \\end{bmatrix}$ has $|A|=0$ yet $\\operatorname{adj} A=\\begin{bmatrix} 0 & 0 \\\\ 0 & 1 \\end{bmatrix}\\neq O$; check whether $\\rho(A)=n-1$ or $\\rho(A)\\le n-2$."
-      ]
+      ],
+      "archetypeSummary": "Tests algebraic and determinant identities involving the classical adjoint $\\operatorname{adj}(A)$ and matrix inverse $A^{-1}$: nested adjoints, scalar factors inside $\\operatorname{adj}(kA)$, order reversal in $\\operatorname{adj}(AB)$, and the exact three-way rank classification of $\\rho(\\operatorname{adj} A)$ for singular matrices.",
+      "coverageNote": "Mapped to 2027 Syllabus Section 3 (Adjoint and inverse of a matrix). Well tested historically with 6 direct 2005–2025 PYQs (`Q4, Q6a, Q27, Q34, Q78, Q85`), covered by 5 problems (`Q22`–`Q26`) including the $n=2$ blind spot and symmetric rank-$(n-1)$ sum $A+\\operatorname{adj} A$."
     },
     {
       "id": "P06",
@@ -213,7 +223,9 @@
         "Creating a fake pivot through an arithmetic slip in $R_i\\to R_i-cR_j$ (especially with fractions or minus signs): one sign error turns a zero row into a nonzero row and inflates the rank by $1$. Maintain a row-sum checksum column ($s_i^{\\text{new}}=s_i-cs_j$) to catch slips immediately.",
         "Stopping after finding one vanishing $r\\times r$ minor and concluding $\\rho(A)<r$: you need all $r\\times r$ minors to be $0$. For example, $\\begin{bmatrix} 1 & 0 & 0 \\\\ 0 & 0 & 1 \\end{bmatrix}$ has first $2\\times 2$ minor equal to $0$, yet columns $1$ and $3$ give $\\det\\begin{bmatrix} 1 & 0 \\\\ 0 & 1 \\end{bmatrix}=1$, so $\\rho(A)=2$; finish reducing to REF to count all pivots.",
         "Using column operations when the question asks for a basis of the row space or the null space $N(A)$: column operations preserve rank, but they alter the row space and solution set of $Ax=0$. Restrict to row operations whenever anything beyond pure rank is needed."
-      ]
+      ],
+      "archetypeSummary": "Determines the exact rank of numerical, parametric, and structured matrices (such as Vandermonde, rank-1 updates, arithmetic-progression rows, and block forms) using row-echelon reduction, row/column rank equality, and non-vanishing minor checks.",
+      "coverageNote": "Mapped to 2027 Syllabus Section 3 (Rank of a matrix and echelon forms). Supported by 4 direct 2005–2025 PYQs (`Q1, Q17, Q38, Q65`) and covered by 4 targeted problems (`Q27`–`Q30`) emphasizing parameter boundary splits and structured determinants."
     },
     {
       "id": "P07",
@@ -243,7 +255,9 @@
         "Assuming $\\rho(A^2)<\\rho(A)$ forces $A$ to be nilpotent: the rank can drop once and stabilize at a nonzero value. For example, $A=\\begin{bmatrix} 1 & 0 & 0 \\\\ 0 & 0 & 1 \\\\ 0 & 0 & 0 \\end{bmatrix}$ has $\\rho(A)=2$ and $\\rho(A^k)=1$ for every $k\\ge 2$; nilpotency requires $\\rho(A^n)=0$.",
         "Assuming $\\rho(AB)=\\rho(BA)$ for square matrices: multiplication order changes rank in general. For example, $A=\\begin{bmatrix} 0 & 1 \\\\ 0 & 0 \\end{bmatrix}$ and $B=\\begin{bmatrix} 1 & 0 \\\\ 0 & 0 \\end{bmatrix}$ give $AB=O$ ($\\rho=0$) while $BA=A$ ($\\rho=1$); keep the exact order when applying Sylvester or Frobenius.",
         "Applying $\\rho(A^TA)=\\rho(A)$ to a complex matrix: for $B=\\begin{bmatrix} 1 & 0 \\\\ i & 0 \\end{bmatrix}$, we have $\\rho(B)=1$ yet $B^TB=O$ ($\\rho=0$). Always verify whether entries are in $\\mathbb{R}$ or $\\mathbb{C}$ and use $A^\\theta A$ over $\\mathbb{C}$."
-      ]
+      ],
+      "archetypeSummary": "Applies abstract rank and nullity identities and inequalities without explicit entries: Sylvester rank inequality, Frobenius inequality, rank subadditivity, Gram identity $\\rho(A^TA)=\\rho(A)$ over $\\mathbb{R}$, powers of singular/nilpotent matrices, and the rank-nullity dimension relation.",
+      "coverageNote": "Mapped to 2027 Syllabus Section 3 (Rank, nullity, and rank inequalities). Strongly represented with 7 direct 2005–2025 PYQs (`Q13, Q50, Q52, Q56, Q71, Q84, Q91`), covered by 6 problems (`Q31`–`Q36`) mixing tight bounds with counterexample traps."
     },
     {
       "id": "P08",
@@ -273,7 +287,9 @@
         "Claiming $|A|=0 \\implies$ no solution for a square non-homogeneous system $Ax=b$: $|A|=0$ allows either no solution **or** infinitely many solutions. For example, $x+y=2$ and $2x+2y=4$ has $|A|=0$ yet infinitely many solutions ($y=2-x$); always compare $\\rho(A)$ with $\\rho(A\\mid b)$.",
         "Calling the solution set $x_p+N(A)$ a subspace when $b\\neq 0$: it fails $0\\in W$ (since $A\\cdot 0=0\\neq b$) and fails closure under addition (since $A(x_1+x_2)=2b\\neq b$). It is an affine translate of the subspace $N(A)$, never a subspace unless $b=0$.",
         "Forgetting to split cases on the augmented entry when a parameter makes a row of $A$ vanish: a reduced row $[0\\;0\\;\\cdots\\;0\\mid c]$ gives inconsistency when $c\\neq 0$, and consistency when $c=0$. Inspect the full last row of echelon $[A\\mid b]$ for every boundary value of the parameter."
-      ]
+      ],
+      "archetypeSummary": "Analyzes consistency, uniqueness, and parameter regimes for homogeneous ($Ax=0$) and non-homogeneous ($Ax=b$) linear systems using Rouché–Capelli rank comparisons $\\rho(A)$ vs. $\\rho(A\\mid b)$, echelon pivots, and affine vs. subspace geometry of solution sets.",
+      "coverageNote": "Mapped to 2027 Syllabus Section 3 (Systems of linear equations and consistency). Highest-frequency pattern in the 2005–2025 audit with 14 direct PYQs (`Q2, Q5, Q14, Q22a, Q25, Q30, Q36, Q37, Q62, Q70, Q75, Q81, Q86, Q94`), covered thoroughly by 7 problems (`Q37`–`Q43`) including multi-parameter traps."
     },
     {
       "id": "P09",
@@ -299,7 +315,9 @@
         "Assuming $D=D_1=D_2=D_3=0 \\implies$ infinitely many solutions: three distinct parallel planes have all determinants equal to $0$ yet never intersect. For example, $x+y+z=1$, $x+y+z=2$, $x+y+z=3$ gives $D=D_1=D_2=D_3=0$ while $\\rho(A)=1<\\rho(A\\mid b)=2$ (inconsistent); always run row reduction on $[A\\mid b]$ when $D=0$.",
         "Replacing a row of $A$ instead of a column with $b$ when computing $D_j$: Cramer's rule strictly replaces column $j$. Replacing row $j$ mixes coefficients of different variables and produces wrong values for $x_j$.",
         "Assuming $D=D_1=D_2=0$ guarantees infinitely many solutions for $n=2$ without checking $A$: if $A=O_2$, then $0x+0y=1$, $0x+0y=2$ has $D=D_1=D_2=0$ yet is inconsistent. Verify $\\rho(A)=\\rho(A\\mid b)$ whenever $D=0$."
-      ]
+      ],
+      "archetypeSummary": "Applies determinants directly to solve or classify square linear systems $Ax=b$ via Cramer’s rule ($x_i = |A_i|/|A|$), tracking what happens at the singular boundary $|A|=0$ when all numerator determinants $|A_i|$ vanish versus when at least one is nonzero.",
+      "coverageNote": "★ Flagged under-represented 2027 clause: 0 direct 2005–2025 PYQs appear in the audited set, even though applications of determinants in solving linear systems (Cramer’s rule) is an explicit 2027 Section 3 clause. Covered by 4 dedicated problems (`Q44`–`Q47`)."
     },
     {
       "id": "P10",
@@ -328,7 +346,9 @@
         "Row-reducing $A$ before reading off $\\mathrm{tr}(A)$ or characteristic roots: elementary row operations destroy both trace and characteristic roots. For example, $A=\\begin{bmatrix} 1 & 2 \\\\ 2 & 1 \\end{bmatrix}$ has $\\lambda=3,-1$ ($\\mathrm{tr}=2$), while applying $R_2\\to R_2-2R_1$ yields $\\begin{bmatrix} 1 & 2 \\\\ 0 & -3 \\end{bmatrix}$ with diagonal entries $1,-3$ ($\\mathrm{tr}=-2$); only similarity $P^{-1}AP$ preserves characteristic roots.",
         "Assuming a constant row sum $s$ is the largest $|\\lambda|$ when entries can be negative: dominance of $s$ requires nonnegative entries. For example, $A=\\begin{bmatrix} 1 & -3 \\\\ -3 & 1 \\end{bmatrix}$ has row sum $s=-2$ (a root), yet its other root is $\\lambda=4$ with $|4|>|-2|$; always find all remaining roots.",
         "Getting the alternating signs wrong in the $3\\times 3$ characteristic equation: in $\\lambda^3-\\mathrm{tr}(A)\\lambda^2+(\\sum M_{ii})\\lambda-|A|=0$, the middle $\\lambda$ term has a **plus** sign while the $\\lambda^2$ and constant terms have **minus** signs. Double-check by verifying $\\prod \\lambda_i = |A|$ and $\\sum \\lambda_i = \\mathrm{tr}(A)$."
-      ]
+      ],
+      "archetypeSummary": "Finds characteristic roots and characteristic polynomials efficiently using trace/determinant sum-and-product relations, principal-minor coefficients ($S_k$), row-sum/column-sum shortcuts, triangular and block-triangular decompositions, and $2 \\times 2$ or circulant formulas.",
+      "coverageNote": "Mapped to 2027 Syllabus Section 3 (Characteristic roots and characteristic polynomial). Strongly tested with 7 direct 2005–2025 PYQs (`Q18, Q26, Q35, Q44, Q72, Q74, Q90`), reinforced by 5 problems (`Q48`–`Q52`)."
     },
     {
       "id": "P11",
@@ -358,7 +378,9 @@
         "Forgetting that $I$ maps to $1$ inside $f(A)\\to f(\\lambda)$: dropping the constant term produces the wrong mapped root. For example, for $f(A)=A^2-3A+4I$ and $\\lambda=2$, the mapped root is $2^2-3(2)+4(1)=2$, not $2^2-3(2)=-2$.",
         "Applying $(\\operatorname{adj} A)x=(|A|/\\lambda)x$ when $|A|=0$: if $\\lambda=0$, the quotient $0/0$ is undefined. For singular $A$ ($n\\ge 2$), instead use $\\rho(\\operatorname{adj} A)=1$ when $\\rho(A)=n-1$ (giving roots $\\mathrm{tr}(\\operatorname{adj} A)$ and $n-1$ zeros) and $\\operatorname{adj} A=O$ when $\\rho(A)\\le n-2$.",
         "Assuming $p(0)=0$ forces $A$ to be singular: $A=I_2$ satisfies $p(A)=A^2-A=O$ with $p(0)=0$, yet $I_2$ is invertible. Only $p(0)\\neq 0$ gives a definite conclusion (that $A$ is invertible); $p(0)=0$ alone is inconclusive."
-      ]
+      ],
+      "archetypeSummary": "Transforms characteristic roots across matrix polynomials $f(A)$, inverses $A^{-1}$, adjoints $\\operatorname{adj} A$, transposes, and similar matrices $P^{-1}AP$. Also extracts possible roots and invertibility directly from matrix polynomial equations such as $A^2 - 3A + 2I = O$.",
+      "coverageNote": "Mapped to 2027 Syllabus Section 3 (Properties of characteristic roots and similarity invariants). Second highest-frequency pattern in the 2005–2025 audit with 9 direct PYQs (`Q24, Q43, Q46, Q66, Q68, Q73, Q83, Q87, Q93`), covered by 6 problems (`Q53`–`Q58`)."
     },
     {
       "id": "P12",
@@ -387,7 +409,9 @@
         "Assuming a rank-$1$ matrix $uv^T$ always has $n$ linearly independent characteristic vectors: when $v^Tu=0$, it is nilpotent of index $2$ and loses one independent vector. For example, $A=\\begin{bmatrix} 1 & -1 \\\\ 1 & -1 \\end{bmatrix}=\\begin{bmatrix} 1 \\\\ 1 \\end{bmatrix}\\begin{bmatrix} 1 & -1 \\end{bmatrix}$ has $v^Tu=0$ and only $\\eta(A)=1$ independent characteristic vector (not $2$); always test $v^Tu\\neq 0$ first.",
         "Assuming a real orthogonal matrix must have $\\lambda\\in\\{\\pm 1\\}$: real orthogonal matrices can have non-real unit-modulus conjugate pairs. For example, $\\begin{bmatrix} 0 & -1 \\\\ 1 & 0 \\end{bmatrix}$ is real orthogonal with characteristic roots $\\pm i$; only **symmetric** orthogonal matrices restrict $\\lambda$ to $\\{\\pm 1\\}$.",
         "Writing $A^k=(v^Tu)^k A$ instead of $(v^Tu)^{k-1}A$ for $A=uv^T$: the off-by-one exponent fails immediately at $k=1$. Check $k=1$: $(v^Tu)^0 A=A$, whereas $(v^Tu)^1 A$ scales $A$ incorrectly whenever $v^Tu\\neq 1$."
-      ]
+      ],
+      "archetypeSummary": "Characterizes the complete spectra and eigenspaces of special real/complex matrices (orthogonal, idempotent, involutory, nilpotent, skew-symmetric, Hermitian, unitary) and rank-1 outer products $uv^T$ (whose nonzero root is $v^Tu$ with $n-1$ zeros).",
+      "coverageNote": "Mapped to 2027 Syllabus Section 3 (Characteristic roots and vectors of special matrices). Backed by 5 direct 2005–2025 PYQs (`Q12, Q31, Q45, Q51, Q95`), covered by 4 problems (`Q59`–`Q62`) emphasizing rank-1 updates $cI + uv^T$ and spectral constraints."
     },
     {
       "id": "P13",
@@ -416,7 +440,9 @@
         "Assuming linearly independent characteristic vectors imply distinct characteristic roots: a repeated root can have multiple independent characteristic vectors. For example, $A=I_2$ has linearly independent characteristic vectors $\\begin{bmatrix} 1 \\\\ 0 \\end{bmatrix}$ and $\\begin{bmatrix} 0 \\\\ 1 \\end{bmatrix}$, yet both belong to $\\lambda=1$; only the forward direction (distinct $\\lambda \\implies$ LI) holds universally.",
         "Mixing up $\\ell_1$ and $\\ell_2$ normalization when entering a numerical answer: for $v=\\begin{bmatrix} 3 \\\\ 4 \\end{bmatrix}$, the $\\ell_2$-unit vector is $\\begin{bmatrix} 3/5 \\\\ 4/5 \\end{bmatrix}$ whereas the $\\ell_1$-unit vector is $\\begin{bmatrix} 3/7 \\\\ 4/7 \\end{bmatrix}$; read the exact norm formula specified in the question.",
         "Assuming the sum of two characteristic vectors is again a characteristic vector: this holds only when they belong to the same $\\lambda$. For example, for $A=\\begin{bmatrix} 1 & 0 \\\\ 0 & 2 \\end{bmatrix}$, $e_1+e_2=\\begin{bmatrix} 1 \\\\ 1 \\end{bmatrix}$ maps to $\\begin{bmatrix} 1 \\\\ 2 \\end{bmatrix}$, which is not a scalar multiple of $e_1+e_2$."
-      ]
+      ],
+      "archetypeSummary": "Recovers unknown matrices, parameters, or scalar-matrix structure ($A=cI$) from given characteristic vector–root pairs, uses linear independence of characteristic vectors tied to distinct roots, and tests when a vector is simultaneously a characteristic vector of $A$ and $B$.",
+      "coverageNote": "Mapped to 2027 Syllabus Section 3 (Characteristic vectors and independence for distinct roots). Represented by 4 direct 2005–2025 PYQs (`Q48, Q58, Q69, Q79`, `Q6b`), covered by 3 focused problems (`Q63`–`Q65`)."
     },
     {
       "id": "P14",
@@ -445,7 +471,9 @@
         "Making a sign error with the constant term $a_0$ when solving for $A^{-1}$: for $A=\\begin{bmatrix} 2 & 1 \\\\ 1 & 2 \\end{bmatrix}$, $p(\\lambda)=\\lambda^2-4\\lambda+3$, giving $A^{-1}=-\\frac{1}{3}(A-4I)=\\frac{1}{3}(4I-A)$. Always multiply your candidate $A^{-1}$ back by $A$ to verify the product equals $I$.",
         "Applying Cayley-Hamilton to find $A^{-1}$ when $|A|=0$: if $a_0=0$, dividing by $a_0$ is invalid because $A^{-1}$ does not exist. For example, $A=\\begin{bmatrix} 1 & 1 \\\\ 1 & 1 \\end{bmatrix}$ satisfies $A^2-2A=O$ with $a_0=0$; verify $|A|\\neq 0$ before rearranging for $A^{-1}$.",
         "Dropping $I$ on the constant term of $r(A)$, or forgetting to differentiate at a repeated root: if $r(x)=3x-5$, then $f(A)=3A-5I$ (not $3A-5$). And if $\\lambda_0$ is a double root of $p(x)$, you must also apply $f'(\\lambda_0)=r'(\\lambda_0)$ to determine both coefficients of $r(x)$."
-      ]
+      ],
+      "archetypeSummary": "Applies the Cayley–Hamilton theorem ($p_A(A)=O$) to reduce high matrix powers $A^k$, express $A^{-1}$ and $\\operatorname{adj} A$ as low-degree polynomials in $A$, evaluate polynomial remainders on $A$, and compute traces of matrix powers using Newton-type recursions.",
+      "coverageNote": "Mapped to 2027 Syllabus Section 3 (Cayley–Hamilton theorem and its applications). Consistently tested with 5 direct 2005–2025 PYQs (`Q23, Q33, Q40, Q49, Q57`), covered by 5 problems (`Q66`–`Q70`) strictly within matrix polynomial identities."
     },
     {
       "id": "P15",
@@ -475,7 +503,9 @@
         "Assuming distinct characteristic roots imply orthogonal characteristic vectors for non-symmetric matrices: orthogonality requires $A=A^T$ (or $A=A^\\theta$). For example, $A=\\begin{bmatrix} 1 & 1 \\\\ 0 & 2 \\end{bmatrix}$ has distinct roots $1,2$ with vectors $\\begin{bmatrix} 1 \\\\ 0 \\end{bmatrix}$ and $\\begin{bmatrix} 1 \\\\ 1 \\end{bmatrix}$, yet their dot product is $1\\neq 0$; they are LI, not orthogonal.",
         "Assuming a nilpotent matrix with $\\rho(A)=n/2$ forces $A^2=O$: rank alone does not force index $2$. For example, the $4\\times 4$ matrix with $1$s only at $(1,2)$ and $(2,3)$ has $\\rho(A)=2=n/2$, yet $(A^2)_{13}=1\\neq 0$ (its nilpotency index is $3$); compute $A^2$ directly.",
         "Accepting $\\eta(A-\\lambda I)=0$ as a final answer for a characteristic root $\\lambda$: every characteristic root satisfies $|A-\\lambda I|=0$, forcing $\\mathrm{GM}(\\lambda)\\ge 1$. If you ever get $\\eta(A-\\lambda I)=0$, recheck the root $\\lambda$ or your row reduction of $A-\\lambda I$."
-      ]
+      ],
+      "archetypeSummary": "Compares algebraic multiplicity (AM) with geometric multiplicity (GM $= \\eta(A - \\lambda I)$) to count linearly independent characteristic vectors and compute eigenspace dimensions—staying strictly inside the 2027 matrix-focused syllabus.",
+      "coverageNote": "Mapped to 2027 Syllabus Section 3 (Multiplicity, eigenspace dimension, and LI characteristic vectors). Moderately represented with 2 direct 2005–2025 PYQs (`Q19, Q21`), expanded to 5 problems (`Q71`–`Q75`) targeting defective vs. full-eigenspace counts."
     },
     {
       "id": "P16",
@@ -505,7 +535,9 @@
         "Forgetting the factor $\\frac{1}{2}$ on cross terms when forming $A$: for $Q=x^2+6xy+y^2$, the symmetric matrix is $\\begin{bmatrix} 1 & 3 \\\\ 3 & 1 \\end{bmatrix}$, not $\\begin{bmatrix} 1 & 6 \\\\ 6 & 1 \\end{bmatrix}$. Always expand $x^TAx$ back to verify every coefficient matches the original polynomial.",
         "Applying definiteness tests or Rayleigh bounds directly to a non-symmetric matrix $M$: since $x^TMx=x^T\\left(\\frac{M+M^T}{2}\\right)x$, you must symmetrize first. For example, $M=\\begin{bmatrix} 1 & 4 \\\\ 0 & 1 \\end{bmatrix}$ has positive roots $1,1$, yet its symmetric part $\\begin{bmatrix} 1 & 2 \\\\ 2 & 1 \\end{bmatrix}$ has roots $3,-1$, so $x^TMx$ is indefinite.",
         "Assuming all diagonal entries $a_{ii}>0$ guarantees PD: positive diagonal entries are necessary, not sufficient. For example, $A=\\begin{bmatrix} 1 & 2 \\\\ 2 & 1 \\end{bmatrix}$ has $a_{11}=a_{22}=1>0$, yet $D_2=1-4=-3<0$, so the form is indefinite."
-      ]
+      ],
+      "archetypeSummary": "Classifies real quadratic forms $Q(x)=x^TAx$ as PD, PSD, ND, NSD, or indefinite via symmetrization ($a_{ij}=\\frac{1}{2}c_{ij}$), Sylvester leading principal minors $D_k$ (strict definiteness), all $2^n-1$ principal minors (semidefiniteness), signature, and Rayleigh quotient extrema on $\\|x\\|_2=1$.",
+      "coverageNote": "★ Flagged under-represented 2027 clause: only 1 direct 2005–2025 PYQ (`Q80`) appears despite quadratic forms and definiteness occupying a major Section 3 / short-notes §16 block. Reinforced heavily with 7 problems (`Q76`–`Q82`), including the classic $D_k \\ge 0$ PSD trap."
     },
     {
       "id": "P17",
@@ -533,7 +565,9 @@
         "Missing the $\\{0\\}$ collapse edge case: $x^2+y^2=0$ over $\\mathbb{R}$ is satisfied only by $(0,0)$, and $\\{0\\}$ IS a subspace (dimension $0$). By contrast, $x^2+y^2=1$ fails $0\\in W$, and $x^2-y^2=0$ fails addition since $(1,1)+(1,-1)=(2,0)$ has $2^2-0^2=4\\neq 0$; always identify the actual solution set first.",
         "Thinking $W=\\{(x,y)\\in\\mathbb{R}^2:xy=0\\}$ is a subspace because it contains $(0,0)$ and is closed under scalar multiplication: it is the union of the two axes and fails addition. Specifically, $(1,0)\\in W$ and $(0,1)\\in W$, yet $(1,0)+(0,1)=(1,1)$ has $xy=1\\neq 0$; always test addition explicitly.",
         "Eliminating $z_1+\\bar{z}_2=0$ as \"not linear\" in $\\mathbb{C}^2(\\mathbb{R})$: because $\\overline{\\alpha z}=\\alpha\\bar{z}$ for real $\\alpha$, conjugation is $\\mathbb{R}$-linear. Run the $1$-step test with $\\alpha,\\beta\\in\\mathbb{R}$ directly instead of judging by the bar symbol."
-      ]
+      ],
+      "archetypeSummary": "Tests subspace axioms (zero vector, closure under addition and scalar multiplication) inside $\\mathbb{R}^n$ and $\\mathbb{C}^n$ viewed as vector spaces over $\\mathbb{R}$ (and contrasts real vs. complex scalar fields and dimensions, plus degenerate collapse edge cases).",
+      "coverageNote": "★ Flagged under-represented 2027 clause: 0 direct 2005–2025 MS PYQs appear in the audited set, yet $\\mathbb{R}^n$ and $\\mathbb{C}^n$ as vector spaces over $\\mathbb{R}$ and their subspaces are explicitly named in the 2027 syllabus. Covered by 5 problems (`Q83`–`Q87`) with zero abstract field/polynomial leakage."
     },
     {
       "id": "P18",
@@ -562,7 +596,9 @@
         "Using complex rank instead of real rank in $\\mathbb{C}^n(\\mathbb{R})$: the vectors $(1,0)$ and $(i,0)$ in $\\mathbb{C}^2$ give complex rank $1$, yet their stacked real columns in $\\mathbb{R}^4$ are linearly independent (real rank $2$). Always separate real and imaginary parts into $\\mathbb{R}^{2n}$ when the scalar field is $\\mathbb{R}$.",
         "Assuming $S\\cup\\{v\\}$ is linearly independent whenever $v\\notin S$: $v$ must be outside $\\operatorname{span}(S)$, not just outside $S$ (and $S$ must already be LI). For example, with $S=\\{(1,0),(0,1)\\}$ and $v=(1,1)$, we have $v\\notin S$ yet $v=(1,0)+(0,1)\\in\\operatorname{span}(S)$, so $S\\cup\\{v\\}$ is LD.",
         "Checking only pairwise non-proportionality to test linear independence of three or more vectors: no pair being multiples does not guarantee LI. For example, $(1,0)$, $(0,1)$, and $(1,1)$ in $\\mathbb{R}^2$ are pairwise non-proportional yet satisfy $(1,0)+(0,1)-(1,1)=(0,0)$; always compute the rank of the full matrix $A$."
-      ]
+      ],
+      "archetypeSummary": "Evaluates linear combinations, spanning sets, and linear independence/dependence (LI/LD) tests strictly for finite tuples of vectors in $\\mathbb{R}^n$ and $\\mathbb{C}^n(\\mathbb{R})$, using matrix rank, determinants for $n$ vectors in $\\mathbb{R}^n$, and real-vs-complex scalar subtleties.",
+      "coverageNote": "★ Flagged under-represented 2027 clause: only 1 direct 2005–2025 PYQ (`Q53`) appears despite span and LI/LD in $\\mathbb{R}^n$ and $\\mathbb{C}^n$ being core 2027 syllabus topics. Covered by 5 problems (`Q88`–`Q92`), including the quantifier trap $v \\notin S$ vs. $v \\notin \\operatorname{span}(S)$."
     },
     {
       "id": "P19",
@@ -592,7 +628,9 @@
         "Reporting the rank $\\rho(A)$ instead of the nullity $n-\\rho(A)$ for $\\dim N(A)$ (or for a subspace given by homogeneous equations $Ax=0$): each independent equation reduces the dimension by $1$. For example, one nonzero linear equation in $\\mathbb{R}^4$ defines a subspace of dimension $4-1=3$, not $1$; always subtract $\\rho(A)$ from the ambient dimension $n$.",
         "Swapping pivot and free variables when reading off the null space basis from RREF: express every pivot variable in terms of the free variables, producing exactly one basis vector per free variable. Plug each resulting basis vector back into $Ax$ to verify $Ax=0$.",
         "Adding $\\dim W_1+\\dim W_2$ directly for $\\dim(W_1+W_2)$ or mixing up stacked bases with stacked equations: two distinct planes through the origin in $\\mathbb{R}^3$ each have dimension $2$, yet $\\dim(W_1+W_2)=3$ (not $4$) and $\\dim(W_1\\cap W_2)=2+2-3=1$. Stack basis vectors for sums (rank) and defining equations for intersections (nullity)."
-      ]
+      ],
+      "archetypeSummary": "Constructs bases and computes dimensions of subspaces of $\\mathbb{R}^n$, row/column/null spaces $N(A)$, sums and intersections via $\\dim(U+W)=\\dim U + \\dim W - \\dim(U \\cap W)$, and ordered coordinate vectors $[x]_B$ relative to a specified basis $B$ of $\\mathbb{R}^n$.",
+      "coverageNote": "★ Flagged under-represented 2027 clause: only 1 direct 2005–2025 PYQ (`Q88`) appears in the audited set despite basis, dimension, and null-space/coordinate calculations in $\\mathbb{R}^n$ being explicit 2027 syllabus skills. Covered by 5 problems (`Q93`–`Q97`)."
     }
   ],
   "excludedTopics": [
