@@ -92,8 +92,13 @@ export function SolutionDrawer({
           </div>
           <ol className="step-list">
             {fastSteps.map((step, i) => (
-              <li key={i}>
-                <MathText text={step} />
+              <li key={i} className="step-item">
+                <span className="step-num" aria-hidden="true">
+                  {i + 1}
+                </span>
+                <div className="step-body">
+                  <MathText text={step} breakLongEquations />
+                </div>
               </li>
             ))}
           </ol>
@@ -114,8 +119,13 @@ export function SolutionDrawer({
             </summary>
             <ol className="step-list standard-list">
               {standardSteps.map((step, i) => (
-                <li key={i}>
-                  <MathText text={step} />
+                <li key={i} className="step-item">
+                  <span className="step-num" aria-hidden="true">
+                    {i + 1}
+                  </span>
+                  <div className="step-body">
+                    <MathText text={step} breakLongEquations />
+                  </div>
                 </li>
               ))}
             </ol>
@@ -130,8 +140,10 @@ export function SolutionDrawer({
             </div>
             <ul className="readable-list">
               {otherApproaches.map((item, i) => (
-                <li key={i}>
-                  <MathText text={item} />
+                <li key={i} className="readable-item">
+                  <div className="list-item-body">
+                    <MathText text={item} />
+                  </div>
                 </li>
               ))}
             </ul>
@@ -145,8 +157,10 @@ export function SolutionDrawer({
           </div>
           <ul className="readable-list">
             {commonMistakes.map((m, i) => (
-              <li key={i}>
-                <MathText text={m} />
+              <li key={i} className="readable-item">
+                <div className="list-item-body">
+                  <MathText text={m} />
+                </div>
               </li>
             ))}
           </ul>
@@ -160,8 +174,10 @@ export function SolutionDrawer({
           <div className="subsection-label">Recognition Cues</div>
           <ul className="readable-list">
             {spotCues.map((c, i) => (
-              <li key={i}>
-                <MathText text={c} />
+              <li key={i} className="readable-item">
+                <div className="list-item-body">
+                  <MathText text={c} />
+                </div>
               </li>
             ))}
           </ul>
@@ -170,8 +186,10 @@ export function SolutionDrawer({
               <div className="subsection-label trap-sublabel">Pattern Traps</div>
               <ul className="readable-list trap-list">
                 {patternTraps.map((t, i) => (
-                  <li key={i}>
-                    <MathText text={t} />
+                  <li key={i} className="readable-item">
+                    <div className="list-item-body">
+                      <MathText text={t} />
+                    </div>
                   </li>
                 ))}
               </ul>

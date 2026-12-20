@@ -245,8 +245,10 @@ export function PatternAuditView({
                     </div>
                     <ul className="readable-list">
                       {thmList.map((pt, i) => (
-                        <li key={i}>
-                          <MathText text={pt} />
+                        <li key={i} className="readable-item">
+                          <div className="list-item-body">
+                            <MathText text={pt} />
+                          </div>
                         </li>
                       ))}
                     </ul>
@@ -260,8 +262,10 @@ export function PatternAuditView({
                       </div>
                       <ul className="readable-list">
                         {cueList.map((pt, i) => (
-                          <li key={i}>
-                            <MathText text={pt} />
+                          <li key={i} className="readable-item">
+                            <div className="list-item-body">
+                              <MathText text={pt} />
+                            </div>
                           </li>
                         ))}
                       </ul>
@@ -274,8 +278,10 @@ export function PatternAuditView({
                       </div>
                       <ul className="readable-list">
                         {trapList.map((pt, i) => (
-                          <li key={i}>
-                            <MathText text={pt} />
+                          <li key={i} className="readable-item">
+                            <div className="list-item-body">
+                              <MathText text={pt} />
+                            </div>
                           </li>
                         ))}
                       </ul>

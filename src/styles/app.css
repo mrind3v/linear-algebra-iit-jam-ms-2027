@@ -1362,24 +1362,120 @@ dialog::backdrop {
 }
 
 /* ---------- Multi-line readable lists & Pattern Audit tab ---------- */
-.step-list, .readable-list {
-  margin: 4px 0 0;
-  padding-left: 1.35rem;
+.step-list {
+  list-style: none;
+  margin: 6px 0 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.step-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 10px 12px;
+  border-radius: 8px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  font-size: 13.5px;
+  line-height: 1.65;
+}
+
+.step-num {
+  flex-shrink: 0;
+  width: 22px;
+  height: 22px;
+  margin-top: 1px;
+  border-radius: 999px;
+  background: var(--brand-soft);
+  color: var(--brand);
+  border: 1px solid color-mix(in srgb, var(--brand) 25%, transparent);
+  font-size: 11.5px;
+  font-weight: 800;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.standard-list .step-num {
+  background: color-mix(in srgb, var(--accent) 14%, transparent);
+  color: var(--accent);
+  border-color: color-mix(in srgb, var(--accent) 30%, transparent);
+}
+
+.step-body {
+  flex: 1;
+  min-width: 0;
+  overflow-x: auto;
+}
+
+.math-block-line {
+  display: block;
+  margin: 7px 0;
+  padding: 7px 10px;
+  border-radius: 6px;
+  background: var(--surface-alt);
+  border-left: 3px solid color-mix(in srgb, var(--brand) 38%, transparent);
+  overflow-x: auto;
+  line-height: 1.5;
+}
+
+.standard-list .math-block-line {
+  border-left-color: color-mix(in srgb, var(--accent) 45%, transparent);
+}
+
+.math-block-punct {
+  margin-left: 1px;
+  font-weight: 600;
+}
+
+.readable-list {
+  list-style: none;
+  margin: 6px 0 0;
+  padding: 0;
   display: flex;
   flex-direction: column;
   gap: 8px;
   font-size: 13.5px;
-  line-height: 1.6;
+  line-height: 1.62;
 }
 
-.step-list li, .readable-list li {
+.readable-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+  padding: 8px 10px;
+  border-radius: 7px;
+  background: var(--surface);
+  border: 1px solid color-mix(in srgb, var(--border) 85%, transparent);
+}
+
+.readable-item::before {
+  content: "";
+  flex-shrink: 0;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  margin-top: 9px;
+  background: var(--brand);
+}
+
+.mistake-box .readable-item::before,
+.trap-list .readable-item::before,
+.mistake-trap-line .readable-item::before {
+  background: var(--err);
+}
+
+.approaches-box .readable-item::before {
+  background: var(--msq);
+}
+
+.list-item-body {
+  flex: 1;
+  min-width: 0;
   overflow-x: auto;
-  padding-left: 2px;
-}
-
-.standard-list li::marker {
-  color: var(--accent);
-  font-weight: 700;
 }
 
 .solution-details {

@@ -89,10 +89,67 @@ function renderKatex(expr: string, displayMode: boolean): string {
 interface MathTextProps {
   text: string;
   className?: string;
+  breakLongEquations?: boolean;
 }
 
-export function MathText({ text, className }: MathTextProps) {
-  const tokens = useMemo(() => tokenize(text ?? ''), [text]);
+const RELATION_RE = /(=|\\implies|\\Rightarrow|\\iff|\\le|\\ge|\\neq|\\to)/;
+
+function shouldPromoteEquation(expr: string): boolean {
+  if (expr.includes('\\begin{')) return true;
+  return expr.length >= 34 && RELATION_RE.test(expr);
+}
+
+interface ProcessedToken {
+  type: Token['type'] | 'block-equation';
+  value: string;
+  punct?: string;
+}
+
+function renderTextWithBreaks(value: string, keyPrefix: number) {
+  if (!value.includes('\n')) return <span key={keyPrefix}>{value}</span>;
+  const lines = value.split('\n');
+  return (
+    <span key={keyPrefix}>
+      {lines.map((line, i) => (
+        <span key={i}>
+          {i > 0 && <br />}
+          {line}
+        </span>
+      ))}
+    </span>
+  );
+}
+
+export function MathText({ text, className, breakLongEquations = false }: MathTextProps) {
+  const tokens = useMemo<ProcessedToken[]>(() => {
+    const raw = tokenize(text ?? '');
+    if (!breakLongEquations) return raw;
+    const out: ProcessedToken[] = [];
+    for (let i = 0; i < raw.length; i++) {
+      const tok = raw[i];
+      if (tok.type === 'inline-math' && shouldPromoteEquation(tok.value)) {
+        let punct: string | undefined;
+        const next = raw[i + 1];
+        if (next && next.type === 'text') {
+          const m = next.value.match(/^([.,:;])(\s*)/);
+          if (m) {
+            punct = m[1];
+            const rest = next.value.slice(m[0].length);
+            if (rest) {
+              raw[i + 1] = { ...next, value: rest };
+            } else {
+              raw[i + 1] = { ...next, value: '' };
+            }
+          }
+        }
+        out.push({ type: 'block-equation', value: tok.value, punct });
+        continue;
+      }
+      if (tok.type === 'text' && tok.value === '') continue;
+      out.push(tok);
+    }
+    return out;
+  }, [text, breakLongEquations]);
 
   return (
     <span className={className}>
@@ -104,6 +161,17 @@ export function MathText({ text, className }: MathTextProps) {
               className="math-display"
               dangerouslySetInnerHTML={{ __html: renderKatex(tok.value, true) }}
             />
+          );
+        }
+        if (tok.type === 'block-equation') {
+          return (
+            <span key={idx} className="math-block-line">
+              <span
+                className="math-inline"
+                dangerouslySetInnerHTML={{ __html: renderKatex(tok.value, false) }}
+              />
+              {tok.punct && <span className="math-block-punct">{tok.punct}</span>}
+            </span>
           );
         }
         if (tok.type === 'inline-math') {
@@ -136,7 +204,7 @@ export function MathText({ text, className }: MathTextProps) {
             </em>
           );
         }
-        return <span key={idx}>{tok.value}</span>;
+        return renderTextWithBreaks(tok.value, idx);
       })}
     </span>
   );

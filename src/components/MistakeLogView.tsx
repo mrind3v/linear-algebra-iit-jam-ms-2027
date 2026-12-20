@@ -169,8 +169,10 @@ export function MistakeLogView({
                         ? p.solution.commonMistakes
                         : [p.solution.commonMistake]
                       ).map((cm, i) => (
-                        <li key={i}>
-                          <MathText text={cm} />
+                        <li key={i} className="readable-item">
+                          <div className="list-item-body">
+                            <MathText text={cm} />
+                          </div>
                         </li>
                       ))}
                     </ul>
