@@ -88,7 +88,7 @@ export function FilterSidebar({
       </div>
 
       <div className="filter-grid">
-        <label className="field-label">
+        <label className="field-label field-span-2">
           <span>Module</span>
           <select
             value={filters.moduleId}
@@ -103,7 +103,7 @@ export function FilterSidebar({
           </select>
         </label>
 
-        <label className="field-label">
+        <label className="field-label field-span-2">
           <span>Pattern</span>
           <select
             value={filters.patternId}

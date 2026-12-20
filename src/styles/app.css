@@ -403,6 +403,7 @@ button, input, select, textarea {
   top: 56px;
   height: calc(100vh - 56px);
   overflow-y: auto;
+  overflow-x: hidden;
 }
 
 .sidebar-head {
@@ -450,7 +451,7 @@ button, input, select, textarea {
 
 .filter-grid {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
   gap: 8px;
 }
 
@@ -465,9 +466,15 @@ button, input, select, textarea {
   font-size: 11px;
   font-weight: 600;
   color: var(--text-muted);
+  min-width: 0;
 }
 
 .field-label select, .field-label input {
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
   padding: 6px 8px;
   border-radius: var(--radius-sm);
   border: 1px solid var(--border);
