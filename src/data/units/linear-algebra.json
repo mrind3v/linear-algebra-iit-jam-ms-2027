@@ -4,39 +4,39 @@
   "title": "Linear Algebra",
   "exam": "IIT JAM Mathematical Statistics (MS) 2027",
   "edition": "Strict 2027 Syllabus Edition",
-  "totalProblems": 97,
+  "totalProblems": 121,
   "totalPatterns": 19,
-  "totalTargetMinutes": 204,
+  "totalTargetMinutes": 241,
   "modules": [
     {
       "id": "A",
       "title": "Module A — Matrix Algebra, Special Matrices, Trace, Determinants & Adjoint/Inverse",
-      "rangeLabel": "Q1–Q26",
-      "count": 26
+      "rangeLabel": "Q1–Q26 +7",
+      "count": 33
     },
     {
       "id": "B",
       "title": "Module B — Rank, Nullity, Echelon Forms, Linear Systems & Cramer's Rule",
-      "rangeLabel": "Q27–Q47",
-      "count": 21
+      "rangeLabel": "Q27–Q47 +2",
+      "count": 23
     },
     {
       "id": "C",
       "title": "Module C — Characteristic Roots, Characteristic Vectors & Cayley–Hamilton Theorem",
-      "rangeLabel": "Q48–Q70",
-      "count": 23
+      "rangeLabel": "Q48–Q70 +8",
+      "count": 31
     },
     {
       "id": "D",
       "title": "Module D — Eigenspaces, LI Characteristic Vectors & Quadratic Forms",
-      "rangeLabel": "Q71–Q82",
-      "count": 12
+      "rangeLabel": "Q71–Q82 +3",
+      "count": 15
     },
     {
       "id": "E",
       "title": "Module E — $\\mathbb{R}^n$ & $\\mathbb{C}^n$ over $\\mathbb{R}$, Subspaces, Span/LI, Null Space Basis & Coordinates",
-      "rangeLabel": "Q83–Q97",
-      "count": 15
+      "rangeLabel": "Q83–Q97 +4",
+      "count": 19
     }
   ],
   "patterns": [
@@ -56,7 +56,8 @@
         "If every row of an $n\\times n$ matrix $A$ sums to $a$, then $A\\mathbf{1}=a\\mathbf{1}$, so $A^k\\mathbf{1}=a^k\\mathbf{1}$ and the sum of all entries of $A^k$ is $\\mathbf{1}^T A^k \\mathbf{1}=na^k$. If also $B\\mathbf{1}=b\\mathbf{1}$, then $AB\\mathbf{1}=ab\\mathbf{1}$ (every row of $AB$ sums to $ab$).",
         "If every column of an $n\\times n$ matrix $A$ sums to $c$, then $\\mathbf{1}^T A=c\\mathbf{1}^T$, so $\\mathbf{1}^T A^k=c^k\\mathbf{1}^T$ and the sum of all entries of $A^k$ is $nc^k$.",
         "Transpose reverses multiplication order: $(AB)^T=B^TA^T$, and by induction $(A_1A_2\\cdots A_r)^T=A_r^T\\cdots A_2^TA_1^T$. For any positive integer $k$, $(A^k)^T=(A^T)^k$.",
-        "For any real $m\\times n$ matrix $A$, $\\mathrm{tr}(A^TA)=\\mathrm{tr}(AA^T)=\\sum_{i,j} a_{ij}^2$, so $\\mathrm{tr}(A^TA)=0 \\iff A=O$."
+        "For any real $m\\times n$ matrix $A$, $\\mathrm{tr}(A^TA)=\\mathrm{tr}(AA^T)=\\sum_{i,j} a_{ij}^2$, so $\\mathrm{tr}(A^TA)=0 \\iff A=O$.",
+        "Handwritten Trace Note: $\\mathrm{tr}(AB) = \\mathrm{tr}(BA)$, $\\mathrm{tr}(A) = \\mathrm{tr}(A^T)$, and cyclic invariance $\\mathrm{tr}(ABC) = \\mathrm{tr}(BCA) = \\mathrm{tr}(CAB)$. In particular, $AB - BA = I_n$ is impossible for any finite square matrices because $\\mathrm{tr}(AB - BA) = 0 \\neq n$."
       ],
       "spotItFastPoints": [
         "Every row (or every column) sums to the same constant and the problem asks for a high power $A^k$ or the sum of all entries of $A^k$.",
@@ -87,7 +88,9 @@
         "Every real square matrix decomposes uniquely as $A=\\frac{A+A^T}{2}+\\frac{A-A^T}{2}$ (symmetric plus skew-symmetric). For a real skew-symmetric matrix $S$ ($S^T=-S$), all diagonal entries are $0$, $I+S$ is always invertible, and the Cayley transform $Q=(I-S)(I+S)^{-1}$ is orthogonal with $\\det Q=1$.",
         "For an idempotent matrix ($A^2=A$), $\\rho(A)=\\mathrm{tr}(A)$ and $\\rho(A)+\\rho(I-A)=n$. If all diagonal entries of an idempotent matrix vanish, then $\\mathrm{tr}(A)=\\rho(A)=0$, so $A=O$ (and $|A|=0$).",
         "For an involutory matrix ($A^2=I$), $\\rho(I+A)+\\rho(I-A)=n$ and $|A|=\\pm 1$. A Householder reflection $H=I-2uu^T$ (with $u^Tu=1$) is simultaneously symmetric, orthogonal, and involutory with $\\det H=-1$.",
-        "For a nilpotent matrix $A$ of index $m$ (smallest positive integer with $A^m=O$), $\\mathrm{tr}(A^k)=0$ for all $k\\ge 1$ and $\\mathrm{index}(A^k)=\\lceil m/k\\rceil$. If $A$ and $B$ **commute** ($AB=BA$) with indices $m,n$, then $\\mathrm{index}(A+B)\\le m+n-1$ and $\\mathrm{index}(AB)\\le \\min(m,n)$."
+        "For a nilpotent matrix $A$ of index $m$ (smallest positive integer with $A^m=O$), $\\mathrm{tr}(A^k)=0$ for all $k\\ge 1$ and $\\mathrm{index}(A^k)=\\lceil m/k\\rceil$. If $A$ and $B$ **commute** ($AB=BA$) with indices $m,n$, then $\\mathrm{index}(A+B)\\le m+n-1$ and $\\mathrm{index}(AB)\\le \\min(m,n)$.",
+        "Handwritten Decomposition & Involutory Note: Every real square matrix splits uniquely as $A = \\frac{1}{2}(A + A^T) + \\frac{1}{2}(A - A^T)$ (symmetric + skew-symmetric). If a matrix is its own inverse ($A = A^{-1} \\iff A^2 = I$), it is automatically invertible with $\\det(A) = \\pm 1$.",
+        "Handwritten Skew-Symmetric & Orthogonal Note: Real skew-symmetric matrices have characteristic roots that are $0$ or purely imaginary conjugate pairs $\\pm i\\omega$. Real orthogonal matrices satisfy row-orthonormality: dot product of any two distinct rows is $0$ and every row has Euclidean norm $1$."
       ],
       "spotItFastPoints": [
         "Matrix conditions of the form $A^2=A$, $A^2=I$, $A^k=O$, $A^T=-A$, or $A^TA=I$.",
@@ -98,7 +101,8 @@
         "Concluding $A$ is idempotent from a single power condition like $A^3=A$: this equation allows characteristic roots in $\\{-1,0,1\\}$, not just $\\{0,1\\}$. For example, $A=-I$ satisfies $A^3=A$ yet $A^2=I\\neq A$ (it is involutory, not idempotent); verify $A^2=A$ directly.",
         "Dropping $AB=BA$ when bounding the nilpotency index of $A+B$ or $AB$: without commutativity, the sum or product need not even be nilpotent. For example, $A=\\begin{bmatrix} 0 & 1 \\\\ 0 & 0 \\end{bmatrix}$ and $B=\\begin{bmatrix} 0 & 0 \\\\ 1 & 0 \\end{bmatrix}$ satisfy $A^2=B^2=O$, yet $(A+B)^2=I$ and $AB=\\begin{bmatrix} 1 & 0 \\\\ 0 & 0 \\end{bmatrix}$ is idempotent; always check $AB=BA$ first.",
         "Forgetting the word **real** in the Cayley transform $(I-S)(I+S)^{-1}$: a complex skew-symmetric matrix can have $-1$ as a characteristic root, making $I+S$ singular. For example, $S=\\begin{bmatrix} 0 & i \\\\ -i & 0 \\end{bmatrix}$ satisfies $S^T=-S$ yet $\\det(I+S)=1-1=0$; over $\\mathbb{C}$, the Cayley transform requires skew-Hermitian $S^\\theta=-S$.",
-        "Assuming the product of two symmetric matrices stays symmetric: $(AB)^T=B^TA^T=BA$, so $AB$ is symmetric if and only if $AB=BA$. For example, $\\begin{bmatrix} 1 & 0 \\\\ 0 & 0 \\end{bmatrix}\\begin{bmatrix} 0 & 1 \\\\ 1 & 0 \\end{bmatrix}=\\begin{bmatrix} 0 & 1 \\\\ 0 & 0 \\end{bmatrix}$ is not symmetric; always take the transpose of the whole product to test closure."
+        "Assuming the product of two symmetric matrices stays symmetric: $(AB)^T=B^TA^T=BA$, so $AB$ is symmetric if and only if $AB=BA$. For example, $\\begin{bmatrix} 1 & 0 \\\\ 0 & 0 \\end{bmatrix}\\begin{bmatrix} 0 & 1 \\\\ 1 & 0 \\end{bmatrix}=\\begin{bmatrix} 0 & 1 \\\\ 0 & 0 \\end{bmatrix}$ is not symmetric; always take the transpose of the whole product to test closure.",
+        "Handwritten Note Trap ($A^TA - AA^T$): $A^TA - AA^T$ is always **symmetric** (not skew-symmetric), since $(A^TA - AA^T)^T = A^TA - AA^T$."
       ],
       "archetypeSummary": "Covers structural properties, trace/determinant constraints, and algebraic decompositions of real special matrices: symmetric, skew-symmetric, orthogonal, idempotent, involutory, nilpotent, Householder reflections, and Cayley transforms. Questions typically combine two matrix classes or ask which MSQ statements always hold.",
       "coverageNote": "Mapped to 2027 Syllabus Section 3 (Matrices and Determinants — special types of real matrices). One of the heaviest historical pillars with 12 direct 2005–2025 PYQs (`Q15, Q16, Q20, Q39, Q47, Q54, Q59, Q60, Q64, Q77, Q82, Q89`), covered by 7 problems (`Q5`–`Q11`) including hybrid combinations."
@@ -117,7 +121,9 @@
         "The conjugate transpose $A^\\theta=(\\bar{A})^T$ satisfies $(AB)^\\theta=B^\\theta A^\\theta$ and $(kA)^\\theta=\\bar{k}A^\\theta$ for every $k\\in\\mathbb{C}$. Moreover, $\\mathrm{tr}(A^\\theta A)=\\sum_{i,j}|a_{ij}|^2$, which equals $0$ if and only if $A=O$.",
         "A Hermitian matrix ($A^\\theta=A$) has purely real diagonal entries, a real determinant, and only real characteristic roots. Every complex square matrix splits uniquely as $A=\\frac{A+A^\\theta}{2}+\\frac{A-A^\\theta}{2}$ (Hermitian plus skew-Hermitian).",
         "A skew-Hermitian matrix ($S^\\theta=-S$) has diagonal entries that are $0$ or purely imaginary, and all its characteristic roots lie in $i\\mathbb{R}$. Consequently, $I+S$ is always invertible and $(I-S)(I+S)^{-1}$ is unitary.",
-        "A unitary matrix ($U^\\theta U=UU^\\theta=I$) satisfies every characteristic root having $|\\lambda|=1$ and $|\\det U|=1$ (so $\\det U$ lies on the unit circle in $\\mathbb{C}$, not necessarily $\\pm 1$)."
+        "A unitary matrix ($U^\\theta U=UU^\\theta=I$) satisfies every characteristic root having $|\\lambda|=1$ and $|\\det U|=1$ (so $\\det U$ lies on the unit circle in $\\mathbb{C}$, not necessarily $\\pm 1$).",
+        "Handwritten Complex Decomposition Note: Every complex square matrix splits uniquely as $A = H + S$, where $H = \\frac{1}{2}(A + A^\\theta)$ is Hermitian and $S = \\frac{1}{2}(A - A^\\theta)$ is skew-Hermitian. Note the conjugate transpose $A^\\theta$, not $A^T$.",
+        "Handwritten Hermitian Determinant Note: All characteristic roots of a Hermitian matrix are real, so $\\det(H) = \\prod \\lambda_i \\in \\mathbb{R}$, and every diagonal entry of $H^2$ is $\\sum_j |h_{ij}|^2 \\ge 0$ (non-negative real)."
       ],
       "spotItFastPoints": [
         "Matrices containing explicit $i$ entries, conjugate transpose notation $A^\\theta$ (or $A^*$), or the terms Hermitian, skew-Hermitian, and unitary.",
@@ -148,7 +154,8 @@
         "For an $n\\times n$ matrix $A$, scaling all entries gives $\\det(kA)=k^n\\det A$. Swapping two rows multiplies $\\det$ by $-1$, scaling a single row by $c$ multiplies $\\det$ by $c$, and adding a multiple of one row to another leaves $\\det$ unchanged.",
         "Trace is linear and cyclic: $\\mathrm{tr}(aA+bB)=a\\,\\mathrm{tr}(A)+b\\,\\mathrm{tr}(B)$, $\\mathrm{tr}(AB)=\\mathrm{tr}(BA)$, and $\\mathrm{tr}(ABC)=\\mathrm{tr}(BCA)=\\mathrm{tr}(CAB)$. For block triangular matrices with square diagonal blocks $A$ and $D$, $\\det\\begin{bmatrix} A & B \\\\ O & D \\end{bmatrix}=\\det A\\det D$.",
         "The Vandermonde matrix $V_{ij}=x_i^{j-1}$ has $\\det V=\\prod_{1\\le i<j\\le n}(x_j-x_i)$. For the $n\\times n$ matrix $aI_n+bJ_n$ (where $J_n$ is the all-$1$s matrix), $\\det(aI_n+bJ_n)=a^{n-1}(a+nb)$.",
-        "For a real skew-symmetric matrix $A$ of order $n$: if $n$ is odd, $\\det A=0$ (because $|A|=|A^T|=|-A|=(-1)^n|A|=-|A|$); if $n$ is even, $\\det A\\ge 0$ (it is the square of a real polynomial in the entries)."
+        "For a real skew-symmetric matrix $A$ of order $n$: if $n$ is odd, $\\det A=0$ (because $|A|=|A^T|=|-A|=(-1)^n|A|=-|A|$); if $n$ is even, $\\det A\\ge 0$ (it is the square of a real polynomial in the entries).",
+        "Handwritten Row-Operation & Vandermonde Note: Any row-replacement operation $R_i \\to R_i + cR_j$ ($j \\neq i$, such as $R_i \\to R_i - R_{i+1}$) preserves both $\\det(A)$ and $\\rho(A)$. For a Vandermonde matrix $V$ with rows $[1, a_i, a_i^2, \\dots, a_i^{n-1}]$, $\\det(V) = 0 \\iff a_i = a_j$ for some $i \\neq j$."
       ],
       "spotItFastPoints": [
         "Parameterized determinants, rows containing powers $(1,x,x^2)$, large rectangular zero blocks, or matrices of the form $aI+bJ$.",
@@ -212,7 +219,8 @@
         "For any $m\\times n$ matrix $A$, row rank equals column rank equals $\\rho(A)$, which is the number of nonzero rows (pivots) in any row echelon form (REF). Equivalently, $\\rho(A)$ is the order of the largest square submatrix (minor) with nonzero determinant.",
         "Both elementary row operations and elementary column operations preserve $\\rho(A)$, and pre- or post-multiplying by any invertible matrix preserves rank. Always note $\\rho(A)\\le \\min(m,n)$ and $\\rho(A^T)=\\rho(A)$.",
         "Finding one nonzero $k\\times k$ minor proves $\\rho(A)\\ge k$, while proving $\\rho(A)<r$ requires **every** $r\\times r$ minor to vanish. For parameterized rank questions, set the largest minors to $0$ first and then substitute back to test smaller minors.",
-        "Structured benchmark: the $n\\times n$ matrix with entries $a_{ij}=\\min(i,j)$ reduces via $R_i\\to R_i-R_{i-1}$ to a unit lower-triangular matrix, so $\\det A=1$ and $\\rho(A)=n$."
+        "Structured benchmark: the $n\\times n$ matrix with entries $a_{ij}=\\min(i,j)$ reduces via $R_i\\to R_i-R_{i-1}$ to a unit lower-triangular matrix, so $\\det A=1$ and $\\rho(A)=n$.",
+        "Handwritten RREF Note: In Reduced Row Echelon Form (RREF), every pivot element (the first non-zero entry in a non-zero row) must equal $1$, with zeros both above and below each pivot."
       ],
       "spotItFastPoints": [
         "Explicit $3\\times 4$, $4\\times 4$, or $4\\times 5$ integer or parameterized matrices asking directly for $\\rho(A)$ or parameter values for a target rank.",
@@ -243,7 +251,8 @@
         "Rank-Nullity Theorem: for any $m\\times n$ matrix $A$, $\\rho(A)+\\eta(A)=n$, where $n$ is the number of **columns** and $\\eta(A)=\\dim N(A)$ is the nullity of $A$. Note that $\\rho(A^T)=\\rho(A)$, so $\\eta(A^T)=m-\\rho(A)$.",
         "Gram-matrix rank: for any real matrix $A$, $\\rho(A^TA)=\\rho(AA^T)=\\rho(A)$. For any complex matrix $A$, $\\rho(A^\\theta A)=\\rho(AA^\\theta)=\\rho(A)$.",
         "Product bounds: for $A_{m\\times n}$ and $B_{n\\times p}$, Sylvester's inequality gives $\\rho(A)+\\rho(B)-n\\le \\rho(AB)\\le \\min(\\rho(A),\\rho(B))$ (so $AB=O\\implies \\rho(A)+\\rho(B)\\le n$). For compatible $A,B,C$, Frobenius's inequality gives $\\rho(ABC)\\ge \\rho(AB)+\\rho(BC)-\\rho(B)$.",
-        "Sum and power bounds: $|\\rho(A)-\\rho(B)|\\le \\rho(A+B)\\le \\rho(A)+\\rho(B)$ for same-size matrices. Also, $\\rho(A)\\ge \\rho(A^2)\\ge \\rho(A^3)\\ge\\cdots$, and once $\\rho(A^k)=\\rho(A^{k+1})$, the rank stays constant for all higher powers."
+        "Sum and power bounds: $|\\rho(A)-\\rho(B)|\\le \\rho(A+B)\\le \\rho(A)+\\rho(B)$ for same-size matrices. Also, $\\rho(A)\\ge \\rho(A^2)\\ge \\rho(A^3)\\ge\\cdots$, and once $\\rho(A^k)=\\rho(A^{k+1})$, the rank stays constant for all higher powers.",
+        "Handwritten Nilpotent Rank-Drop Note: If $N$ is a nilpotent matrix of index $k$ ($N^k = O$, $N^{k-1} \\neq O$), the ranks decrease strictly until reaching $0$: $1 \\le \\rho(N^{k-1}) < \\cdots < \\rho(N^2) < \\rho(N) < n$. All characteristic roots of $N$ are $0$, so $\\det(N) = 0$."
       ],
       "spotItFastPoints": [
         "Questions giving only sizes and ranks of $A,B,C$ (not entries) and asking for upper/lower bounds on $\\rho(AB)$, $\\rho(A+B)$, $\\rho(ABC)$, or $\\rho(A^k)$.",
@@ -335,7 +344,8 @@
         "Fast characteristic equations: for $2\\times 2$, $\\lambda^2-\\mathrm{tr}(A)\\lambda+|A|=0$; for $3\\times 3$, $\\lambda^3-\\mathrm{tr}(A)\\lambda^2+(M_{11}+M_{22}+M_{33})\\lambda-|A|=0$, where $M_{ii}$ are the three $2\\times 2$ principal minors. In general, $\\sum \\lambda_i=\\mathrm{tr}(A)$ and $\\prod \\lambda_i=|A|$ counting multiplicities.",
         "Row-sum / column-sum shortcut: if every row (or every column) of $A$ sums to the same constant $s$, then $s$ is guaranteed to be a characteristic root of $A$ (with characteristic vector $\\mathbf{1}$ when row sums are constant).",
         "Block triangular matrices: for $\\begin{bmatrix} A & B \\\\ O & D \\end{bmatrix}$ (or block lower-triangular) with square blocks $A$ and $D$, the characteristic roots are the union (with multiplicities) of the characteristic roots of $A$ and $D$.",
-        "For a $3\\times 3$ circulant matrix $\\begin{bmatrix} a & b & c \\\\ c & a & b \\\\ b & c & a \\end{bmatrix}$, the characteristic roots are $a+b+c$, $a+b\\omega+c\\omega^2$, and $a+b\\omega^2+c\\omega$, where $\\omega=e^{2\\pi i/3}$ satisfies $1+\\omega+\\omega^2=0$ and $\\omega^3=1$."
+        "For a $3\\times 3$ circulant matrix $\\begin{bmatrix} a & b & c \\\\ c & a & b \\\\ b & c & a \\end{bmatrix}$, the characteristic roots are $a+b+c$, $a+b\\omega+c\\omega^2$, and $a+b\\omega^2+c\\omega$, where $\\omega=e^{2\\pi i/3}$ satisfies $1+\\omega+\\omega^2=0$ and $\\omega^3=1$.",
+        "Handwritten Constant Row-Sum & Circulant Note: Whenever every row of $A$ sums to the same constant $c$, then $c$ is a characteristic root of $A$ (with vector $\\mathbf{1}$). For any $3\\times 3$ circulant matrix $C = \\begin{bmatrix} a & b & c \\\\ c & a & b \\\\ b & c & a \\end{bmatrix} = aI + bP + cP^2$ where $P^3 = I$, its characteristic roots are $a + b + c$, $a + b\\omega + c\\omega^2$, and $a + b\\omega^2 + c\\omega$."
       ],
       "spotItFastPoints": [
         "A $3\\times 3$ matrix with one or two obvious characteristic roots (such as a row-sum root) asking for the remaining root via $\\mathrm{tr}(A)$ or $|A|$.",
@@ -398,7 +408,8 @@
         "For any nonzero rank-$1$ matrix $A=uv^T$ ($u,v\\in\\mathbb{R}^n$), the characteristic roots are $v^Tu$ (multiplicity $1$) and $0$ (multiplicity $n-1$), with $\\mathrm{tr}(A)=v^Tu$ and $|A|=0$ (for $n\\ge 2$). Powers satisfy $A^k=(v^Tu)^{k-1}A$ for every integer $k\\ge 1$.",
         "If $v^Tu=0$, then all $n$ characteristic roots of $A=uv^T$ are $0$ and $A^2=O$ (nilpotent of index $2$), so $\\eta(A)=n-\\rho(A)=n-1$ and $A$ has only $n-1$ linearly independent characteristic vectors (not $n$).",
         "Special-matrix spectra: idempotent ($A^2=A$) has $\\lambda\\in\\{0,1\\}$; involutory ($A^2=I$) has $\\lambda\\in\\{\\pm 1\\}$; nilpotent ($A^k=O$) has all $\\lambda=0$; real symmetric has $\\lambda\\in\\mathbb{R}$; real skew-symmetric has $\\lambda\\in\\{0\\}\\cup i\\mathbb{R}$; orthogonal or unitary has $|\\lambda|=1$.",
-        "For the all-$1$s matrix $J_n=\\mathbf{1}\\mathbf{1}^T$, the roots are $n$ (multiplicity $1$) and $0$ (multiplicity $n-1$). Consequently, $aI_n+bJ_n$ has characteristic roots $a+nb$ (multiplicity $1$) and $a$ (multiplicity $n-1$)."
+        "For the all-$1$s matrix $J_n=\\mathbf{1}\\mathbf{1}^T$, the roots are $n$ (multiplicity $1$) and $0$ (multiplicity $n-1$). Consequently, $aI_n+bJ_n$ has characteristic roots $a+nb$ (multiplicity $1$) and $a$ (multiplicity $n-1$).",
+        "Handwritten Rank-1 & Skew-Symmetric Rank Note: Any $n\\times n$ rank-$1$ matrix $A$ always has characteristic roots $0$ (multiplicity $n-1$) and $\\mathrm{tr}(A)$. For a $3\\times 3$ real skew-symmetric matrix, the characteristic roots are either $(0, 0, 0)$ (forcing $A = O$) or $(0, +i\\omega, -i\\omega)$ with $\\omega \\neq 0$ (forcing $\\rho(A) = 2$)."
       ],
       "spotItFastPoints": [
         "Matrices factored as $uv^T$ or with every row proportional to the first row, including $J_n$ and $aI+bJ$.",
@@ -408,7 +419,8 @@
       "trapPoints": [
         "Assuming a rank-$1$ matrix $uv^T$ always has $n$ linearly independent characteristic vectors: when $v^Tu=0$, it is nilpotent of index $2$ and loses one independent vector. For example, $A=\\begin{bmatrix} 1 & -1 \\\\ 1 & -1 \\end{bmatrix}=\\begin{bmatrix} 1 \\\\ 1 \\end{bmatrix}\\begin{bmatrix} 1 & -1 \\end{bmatrix}$ has $v^Tu=0$ and only $\\eta(A)=1$ independent characteristic vector (not $2$); always test $v^Tu\\neq 0$ first.",
         "Assuming a real orthogonal matrix must have $\\lambda\\in\\{\\pm 1\\}$: real orthogonal matrices can have non-real unit-modulus conjugate pairs. For example, $\\begin{bmatrix} 0 & -1 \\\\ 1 & 0 \\end{bmatrix}$ is real orthogonal with characteristic roots $\\pm i$; only **symmetric** orthogonal matrices restrict $\\lambda$ to $\\{\\pm 1\\}$.",
-        "Writing $A^k=(v^Tu)^k A$ instead of $(v^Tu)^{k-1}A$ for $A=uv^T$: the off-by-one exponent fails immediately at $k=1$. Check $k=1$: $(v^Tu)^0 A=A$, whereas $(v^Tu)^1 A$ scales $A$ incorrectly whenever $v^Tu\\neq 1$."
+        "Writing $A^k=(v^Tu)^k A$ instead of $(v^Tu)^{k-1}A$ for $A=uv^T$: the off-by-one exponent fails immediately at $k=1$. Check $k=1$: $(v^Tu)^0 A=A$, whereas $(v^Tu)^1 A$ scales $A$ incorrectly whenever $v^Tu\\neq 1$.",
+        "Handwritten Note (Non-zero Nilpotent Eigenspace): A real symmetric or real skew-symmetric matrix always has $n$ linearly independent characteristic vectors (over $\\mathbb{C}$), so its rank equals the number of non-zero characteristic roots. By contrast, a non-zero nilpotent matrix never has $n$ linearly independent characteristic vectors (only $A = O$ does)."
       ],
       "archetypeSummary": "Characterizes the complete spectra and eigenspaces of special real/complex matrices (orthogonal, idempotent, involutory, nilpotent, skew-symmetric, Hermitian, unitary) and rank-1 outer products $uv^T$ (whose nonzero root is $v^Tu$ with $n-1$ zeros).",
       "coverageNote": "Mapped to 2027 Syllabus Section 3 (Characteristic roots and vectors of special matrices). Backed by 5 direct 2005–2025 PYQs (`Q12, Q31, Q45, Q51, Q95`), covered by 4 problems (`Q59`–`Q62`) emphasizing rank-1 updates $cI + uv^T$ and spectral constraints."
@@ -523,7 +535,8 @@
         "Express any real quadratic form $Q(x)=\\sum a_{ii}x_i^2+\\sum_{i<j} c_{ij}x_ix_j$ as $x^TAx$ using the **symmetric** matrix $A$ with diagonal entries $a_{ii}$ and off-diagonal entries $a_{ij}=a_{ji}=\\frac{1}{2}c_{ij}$. Note that $\\mathbf{1}^TA\\mathbf{1}$ equals the sum of all entries of $A$.",
         "Leading principal minors $D_k=\\det A_{1..k,1..k}$ decide strict definiteness: $Q$ is PD $\\iff D_k>0$ for all $k=1,\\dots,n$, and $Q$ is ND $\\iff (-1)^kD_k>0$ for all $k=1,\\dots,n$.",
         "Semidefiniteness requires **all** principal minors: $Q$ is PSD $\\iff$ all $2^n-1$ principal minors are $\\ge 0$ (equivalently all $\\lambda_i\\ge 0$); $Q$ is NSD $\\iff$ every $k\\times k$ principal minor satisfies $(-1)^kM_k\\ge 0$ (equivalently all $\\lambda_i\\le 0$). If $\\mathrm{tr}(A)=0$ with $A\\neq O$, then $Q$ is **indefinite**.",
-        "Rayleigh quotient: for any real symmetric matrix $A$ and nonzero $x\\in\\mathbb{R}^n$, $\\lambda_{\\min}\\le \\frac{x^TAx}{x^Tx}\\le \\lambda_{\\max}$. Thus the minimum and maximum of $x^TAx$ on $\\|x\\|_2=1$ are $\\lambda_{\\min}$ and $\\lambda_{\\max}$."
+        "Rayleigh quotient: for any real symmetric matrix $A$ and nonzero $x\\in\\mathbb{R}^n$, $\\lambda_{\\min}\\le \\frac{x^TAx}{x^Tx}\\le \\lambda_{\\max}$. Thus the minimum and maximum of $x^TAx$ on $\\|x\\|_2=1$ are $\\lambda_{\\min}$ and $\\lambda_{\\max}$.",
+        "Handwritten Hermitian Form & Definiteness Table: For a complex Hermitian matrix $A = A^\\theta$, the Hermitian form $x^\\theta A x$ ($x \\in \\mathbb{C}^n$) is always real, and its definiteness is governed by the signs of the real characteristic roots of $A$: PD ($>0$ for all $x\\neq 0$), PSD ($\\ge 0$, $=0$ for some $x\\neq 0$, e.g. $(x_1-x_2)^2$), NSD ($\\le 0$, $=0$ for some $x\\neq 0$, e.g. $-(x_1-x_2)^2$), Indefinite (both signs, e.g. $x_1^2-x_2^2$)."
       ],
       "spotItFastPoints": [
         "Degree-$2$ homogeneous polynomials asking to classify the form as PD, PSD, ND, NSD, or indefinite (or to find parameter ranges).",
@@ -534,7 +547,8 @@
         "Using only leading principal minors $D_k\\ge 0$ to test PSD: this fails when a leading minor is $0$. For example, $A=\\begin{bmatrix} 0 & 0 \\\\ 0 & -1 \\end{bmatrix}$ has $D_1=0\\ge 0$ and $D_2=0\\ge 0$, yet $Q(x_1,x_2)=-x_2^2$ is NSD (not PSD) because the second $1\\times 1$ principal minor is $-1<0$; check all $2^n-1$ principal minors or all characteristic roots.",
         "Forgetting the factor $\\frac{1}{2}$ on cross terms when forming $A$: for $Q=x^2+6xy+y^2$, the symmetric matrix is $\\begin{bmatrix} 1 & 3 \\\\ 3 & 1 \\end{bmatrix}$, not $\\begin{bmatrix} 1 & 6 \\\\ 6 & 1 \\end{bmatrix}$. Always expand $x^TAx$ back to verify every coefficient matches the original polynomial.",
         "Applying definiteness tests or Rayleigh bounds directly to a non-symmetric matrix $M$: since $x^TMx=x^T\\left(\\frac{M+M^T}{2}\\right)x$, you must symmetrize first. For example, $M=\\begin{bmatrix} 1 & 4 \\\\ 0 & 1 \\end{bmatrix}$ has positive roots $1,1$, yet its symmetric part $\\begin{bmatrix} 1 & 2 \\\\ 2 & 1 \\end{bmatrix}$ has roots $3,-1$, so $x^TMx$ is indefinite.",
-        "Assuming all diagonal entries $a_{ii}>0$ guarantees PD: positive diagonal entries are necessary, not sufficient. For example, $A=\\begin{bmatrix} 1 & 2 \\\\ 2 & 1 \\end{bmatrix}$ has $a_{11}=a_{22}=1>0$, yet $D_2=1-4=-3<0$, so the form is indefinite."
+        "Assuming all diagonal entries $a_{ii}>0$ guarantees PD: positive diagonal entries are necessary, not sufficient. For example, $A=\\begin{bmatrix} 1 & 2 \\\\ 2 & 1 \\end{bmatrix}$ has $a_{11}=a_{22}=1>0$, yet $D_2=1-4=-3<0$, so the form is indefinite.",
+        "Confusing ND with NSD when citing examples: $-x_1^2 - x_2^2$ is **negative definite** (zero only at $x = 0$), whereas a true negative semidefinite non-ND form is $-(x_1 - x_2)^2$ (zero along $x_1 = x_2 \\neq 0$)."
       ],
       "archetypeSummary": "Classifies real quadratic forms $Q(x)=x^TAx$ as PD, PSD, ND, NSD, or indefinite via symmetrization ($a_{ij}=\\frac{1}{2}c_{ij}$), Sylvester leading principal minors $D_k$ (strict definiteness), all $2^n-1$ principal minors (semidefiniteness), signature, and Rayleigh quotient extrema on $\\|x\\|_2=1$.",
       "coverageNote": "★ Flagged under-represented 2027 clause: only 1 direct 2005–2025 PYQ (`Q80`) appears despite quadratic forms and definiteness occupying a major Section 3 / short-notes §16 block. Reinforced heavily with 7 problems (`Q76`–`Q82`), including the classic $D_k \\ge 0$ PSD trap."
@@ -553,7 +567,8 @@
         "One-step subspace test over $\\mathbb{R}$: a nonempty subset $W$ of $\\mathbb{R}^n$ or $\\mathbb{C}^n(\\mathbb{R})$ is an $\\mathbb{R}$-subspace $\\iff \\alpha u+\\beta v\\in W$ for all $u,v\\in W$ and all $\\alpha,\\beta\\in\\mathbb{R}$. Always check $0\\in W$ first as a quick elimination test.",
         "Real vs. complex dimension: $\\dim_{\\mathbb{R}}(\\mathbb{R}^n)=n$ while $\\dim_{\\mathbb{R}}(\\mathbb{C}^n)=2n$ (using $e_j$ and $ie_j$ as basis vectors). When $\\mathbb{C}^n$ is treated over $\\mathbb{R}$, allowed scalars are strictly real numbers, never $i$.",
         "Conjugate-linear equations such as $z_1+\\bar{z}_2=0$ or $\\operatorname{Re}(z_1)=0$ **are** $\\mathbb{R}$-subspaces of $\\mathbb{C}^n$, because $\\overline{\\alpha z}=\\alpha\\bar{z}$ for every $\\alpha\\in\\mathbb{R}$. Watch for collapse cases: $x^2+y^2=0$ in $\\mathbb{R}^2$ and $|z_1|^2+|z_2|^2=0$ in $\\mathbb{C}^2$ collapse to $\\{0\\}$, which IS a valid subspace of dimension $0$.",
-        "The intersection $W_1\\cap W_2$ of two subspaces is always a subspace. The union $W_1\\cup W_2$ is a subspace if and only if one contains the other ($W_1\\subseteq W_2$ or $W_2\\subseteq W_1$)."
+        "The intersection $W_1\\cap W_2$ of two subspaces is always a subspace. The union $W_1\\cup W_2$ is a subspace if and only if one contains the other ($W_1\\subseteq W_2$ or $W_2\\subseteq W_1$).",
+        "Handwritten $\\dim_{\\mathbb{R}}$ Matrix-Space Cheatsheet: Count the free real parameters in the matrix: real symmetric $= \\frac{n(n+1)}{2}$, real skew-symmetric $= \\frac{n(n-1)}{2}$, all real $n\\times n = n^2$, complex Hermitian (over $\\mathbb{R}$) $= n^2$, complex skew-Hermitian (over $\\mathbb{R}$) $= n^2$. Imposing a single independent linear constraint such as $\\mathrm{tr}(A) = 0$ subtracts $1$ from $\\dim_{\\mathbb{R}}$."
       ],
       "spotItFastPoints": [
         "Subsets of $\\mathbb{R}^n$ or $\\mathbb{C}^n$ \"as a vector space over $\\mathbb{R}$\" defined using $\\bar{z}$, $\\operatorname{Re}(z)$, $\\operatorname{Im}(z)$, or $|z|$.",
@@ -585,7 +600,8 @@
         "Placing $v_1,\\dots,v_k\\in\\mathbb{R}^n$ as columns of an $n\\times k$ matrix $A$, the vectors are linearly independent $\\iff \\rho(A)=k$ (for $k=n$, equivalently $|A|\\neq 0$). Any set of more than $n$ vectors in $\\mathbb{R}^n$ (or more than $2n$ in $\\mathbb{C}^n(\\mathbb{R})$) is automatically linearly dependent.",
         "Span membership and dimension: $v\\in\\operatorname{span}(v_1,\\dots,v_k)\\iff [A\\mid v]$ is consistent ($\\rho(A)=\\rho(A\\mid v)$), and $\\dim(\\operatorname{span}(S))=\\rho(A)$.",
         "In $\\mathbb{C}^n$ over $\\mathbb{R}$, split each vector $z=x+iy\\in\\mathbb{C}^n$ into the stacked real column $\\begin{bmatrix} x \\\\ y \\end{bmatrix}\\in\\mathbb{R}^{2n}$ to form a $2n\\times k$ real matrix $M$. Then $S$ is $\\mathbb{R}$-LI $\\iff \\rho(M)=k$ and $\\dim_{\\mathbb{R}}\\operatorname{span}_{\\mathbb{R}}(S)=\\rho(M)$.",
-        "Extension property: if $S$ is linearly independent and $v\\notin\\operatorname{span}(S)$, then $S\\cup\\{v\\}$ is linearly independent; if $v\\in\\operatorname{span}(S)$, then $S\\cup\\{v\\}$ is linearly dependent."
+        "Extension property: if $S$ is linearly independent and $v\\notin\\operatorname{span}(S)$, then $S\\cup\\{v\\}$ is linearly independent; if $v\\in\\operatorname{span}(S)$, then $S\\cup\\{v\\}$ is linearly dependent.",
+        "Handwritten Determinant LI/LD Shortcut: To test whether $n$ vectors in $\\mathbb{R}^n$ are linearly independent, place them as columns (or rows) of an $n\\times n$ matrix $M$: $\\det(M) \\neq 0 \\iff$ LI, and $\\det(M) = 0 \\iff$ LD."
       ],
       "spotItFastPoints": [
         "Prompts asking to \"find $k$ so that the vectors are LD (or LI)\" or checking whether $v\\in\\operatorname{span}(S)$.",
@@ -7728,6 +7744,1706 @@
           "Reporting the rank $\\rho(A)$ instead of the nullity $n-\\rho(A)$ for $\\dim N(A)$ (or for a subspace given by homogeneous equations $Ax=0$): each independent equation reduces the dimension by $1$. For example, one nonzero linear equation in $\\mathbb{R}^4$ defines a subspace of dimension $4-1=3$, not $1$; always subtract $\\rho(A)$ from the ambient dimension $n$.",
           "Swapping pivot and free variables when reading off the null space basis from RREF: express every pivot variable in terms of the free variables, producing exactly one basis vector per free variable. Plug each resulting basis vector back into $Ax$ to verify $Ax=0$.",
           "Adding $\\dim W_1+\\dim W_2$ directly for $\\dim(W_1+W_2)$ or mixing up stacked bases with stacked equations: two distinct planes through the origin in $\\mathbb{R}^3$ each have dimension $2$, yet $\\dim(W_1+W_2)=3$ (not $4$) and $\\dim(W_1\\cap W_2)=2+2-3=1$. Stack basis vectors for sums (rank) and defining equations for intersections (nullity)."
+        ]
+      }
+    },
+    {
+      "id": "Q98",
+      "number": 98,
+      "unitId": "linear-algebra",
+      "moduleId": "E",
+      "moduleTitle": "Module E — $\\mathbb{R}^n$ & $\\mathbb{C}^n$ over $\\mathbb{R}$, Subspaces, Span/LI, Null Space Basis & Coordinates",
+      "patternId": "P17",
+      "format": "NAT",
+      "difficulty": "Core",
+      "targetMinutes": 1,
+      "isHybrid": false,
+      "styleTag": "Handwritten Practice Sheet",
+      "marks": 1,
+      "negativeMarks": 0,
+      "stem": "The set of all $3 \\times 3$ complex Hermitian matrices is a vector space over the real field $\\mathbb{R}$. Find its dimension $\\dim_{\\mathbb{R}}$. Enter the exact integer value.",
+      "options": [],
+      "answer": {
+        "display": "9",
+        "numericValue": 9,
+        "tolerance": 0.000001,
+        "rangeLabel": "Exact integer (9)",
+        "roundingRule": "Exact integer value"
+      },
+      "solution": {
+        "explanation": "A complex Hermitian matrix satisfies $A^\\theta = A$, so its diagonal entries $r_1, r_2, r_3$ are purely real ($1$ real parameter each). Its $3$ strictly upper-triangular entries $a_1 + b_1 i$, $a_2 + b_2 i$, $a_3 + b_3 i$ are arbitrary complex numbers ($2$ real parameters each), and the $3$ lower-triangular entries are fixed as their conjugates. Count all free real entries: $\\dim_{\\mathbb{R}} = (1 + 1 + 1) + (2 + 2 + 2) = 3 + 6 = 9$.",
+        "fastSteps": [
+          "A complex Hermitian matrix satisfies $A^\\theta = A$, so its diagonal entries $r_1, r_2, r_3$ are purely real ($1$ real parameter each).",
+          "Its $3$ strictly upper-triangular entries $a_1 + b_1 i$, $a_2 + b_2 i$, $a_3 + b_3 i$ are arbitrary complex numbers ($2$ real parameters each), and the $3$ lower-triangular entries are fixed as their conjugates.",
+          "Count all free real entries: $\\dim_{\\mathbb{R}} = (1 + 1 + 1) + (2 + 2 + 2) = 3 + 6 = 9$."
+        ],
+        "shortcut": "Cheatsheet for $\\dim_{\\mathbb{R}}$ of $n\\times n$ matrix spaces: symmetric $= \\frac{n(n+1)}{2}$, skew-symmetric $= \\frac{n(n-1)}{2}$, all real $= n^2$, Hermitian $= n^2$, skew-Hermitian $= n^2$. For $n = 3$, $3^2 = 9$.",
+        "standardSteps": [
+          "Write a general $3 \\times 3$ Hermitian matrix as $H = \\begin{bmatrix} r_1 & a_1 + b_1 i & a_2 + b_2 i \\\\ a_1 - b_1 i & r_2 & a_3 + b_3 i \\\\ a_2 - b_2 i & a_3 - b_3 i & r_3 \\end{bmatrix}$ with $r_1, r_2, r_3, a_1, b_1, a_2, b_2, a_3, b_3 \\in \\mathbb{R}$.",
+          "Confirm closure under real scalar multiplication and matrix addition: for $c \\in \\mathbb{R}$, $(cH)^\\theta = cH^\\theta = cH$ and $(H_1 + H_2)^\\theta = H_1 + H_2$.",
+          "Construct the standard real basis by setting one of the $9$ real parameters to $1$ and the other $8$ to $0$: $3$ diagonal matrices $E_{jj}$, $3$ symmetric matrices $E_{jk} + E_{kj}$, and $3$ matrices $i(E_{jk} - E_{kj})$ for $1 \\le j < k \\le 3$.",
+          "These $9$ matrices are linearly independent over $\\mathbb{R}$ and span the space, so $\\dim_{\\mathbb{R}} = 9$."
+        ],
+        "otherApproaches": [
+          "Use the direct formula for any $n\\times n$ complex Hermitian space over $\\mathbb{R}$: $n + 2\\cdot\\frac{n(n-1)}{2} = n + n(n-1) = n^2 = 9$."
+        ],
+        "commonMistake": "Reporting $\\frac{3(3+1)}{2} = 6$ by applying the **real symmetric** formula and forgetting that each of the $3$ complex off-diagonal entries contributes **$2$** real degrees of freedom (real and imaginary parts), not $1$.",
+        "commonMistakes": [
+          "Reporting $\\frac{3(3+1)}{2} = 6$ by applying the **real symmetric** formula and forgetting that each of the $3$ complex off-diagonal entries contributes **$2$** real degrees of freedom (real and imaginary parts), not $1$.",
+          "Thinking Hermitian matrices form a vector space over $\\mathbb{C}$: multiplying a non-zero Hermitian matrix by $i$ gives a **skew-Hermitian** matrix ($ (iH)^\\theta = -iH $), so it is only a vector space over $\\mathbb{R}$.",
+          "Forgetting the cheatsheet distinction between skew-symmetric ($\\frac{n(n-1)}{2}$, zero diagonal) and skew-Hermitian ($n^2$ over $\\mathbb{R}$, purely imaginary diagonal gives $n$ extra real parameters)."
+        ],
+        "spotItFast": "\"Subspace of $\\mathbb{R}^n$ or $\\mathbb{C}^n$ over $\\mathbb{R}$\", $v_2=iv_1$, $xy=0$, $|z_1|^2+|z_2|^2=0$",
+        "spotItFastPoints": [
+          "Subsets of $\\mathbb{R}^n$ or $\\mathbb{C}^n$ \"as a vector space over $\\mathbb{R}$\" defined using $\\bar{z}$, $\\operatorname{Re}(z)$, $\\operatorname{Im}(z)$, or $|z|$.",
+          "Quadratic-looking conditions such as $xy=0$, $x^2+y^2=0$, $x^2-y^2=0$, or $|z_1|^2+|z_2|^2=0$ testing collapse to $\\{0\\}$ or failure of addition.",
+          "Statements asking whether $W_1\\cup W_2$ or $W_1\\cap W_2$ is a subspace of $\\mathbb{R}^n$."
+        ],
+        "notesRef": "Handwritten Sheet p.1 (Q1) · §§12–13",
+        "patternTrap": "Treating $i$ as a valid scalar in $\\mathbb{C}^n(\\mathbb{R})$ (so $v_2=iv_1$ is **LI** over $\\mathbb{R}$!); $xy=0$ fails addn *(Blunder p.34)*; missing $\\{0\\}$ collapse",
+        "patternTrapPoints": [
+          "Treating $i$ as a valid scalar in $\\mathbb{C}^n$ over $\\mathbb{R}$: for any nonzero $v_1\\in\\mathbb{C}^n$, $v_2=iv_1$ is NOT a real scalar multiple of $v_1$, so $\\{v_1,iv_1\\}$ is **linearly independent** over $\\mathbb{R}$ (spanning a $2$-dimensional $\\mathbb{R}$-subspace). Always check whether the scalar field is $\\mathbb{R}$ or $\\mathbb{C}$.",
+          "Missing the $\\{0\\}$ collapse edge case: $x^2+y^2=0$ over $\\mathbb{R}$ is satisfied only by $(0,0)$, and $\\{0\\}$ IS a subspace (dimension $0$). By contrast, $x^2+y^2=1$ fails $0\\in W$, and $x^2-y^2=0$ fails addition since $(1,1)+(1,-1)=(2,0)$ has $2^2-0^2=4\\neq 0$; always identify the actual solution set first.",
+          "Thinking $W=\\{(x,y)\\in\\mathbb{R}^2:xy=0\\}$ is a subspace because it contains $(0,0)$ and is closed under scalar multiplication: it is the union of the two axes and fails addition. Specifically, $(1,0)\\in W$ and $(0,1)\\in W$, yet $(1,0)+(0,1)=(1,1)$ has $xy=1\\neq 0$; always test addition explicitly.",
+          "Eliminating $z_1+\\bar{z}_2=0$ as \"not linear\" in $\\mathbb{C}^2(\\mathbb{R})$: because $\\overline{\\alpha z}=\\alpha\\bar{z}$ for real $\\alpha$, conjugation is $\\mathbb{R}$-linear. Run the $1$-step test with $\\alpha,\\beta\\in\\mathbb{R}$ directly instead of judging by the bar symbol."
+        ]
+      }
+    },
+    {
+      "id": "Q99",
+      "number": 99,
+      "unitId": "linear-algebra",
+      "moduleId": "E",
+      "moduleTitle": "Module E — $\\mathbb{R}^n$ & $\\mathbb{C}^n$ over $\\mathbb{R}$, Subspaces, Span/LI, Null Space Basis & Coordinates",
+      "patternId": "P18",
+      "format": "NAT",
+      "difficulty": "Exam-Standard",
+      "targetMinutes": 2,
+      "isHybrid": false,
+      "styleTag": "Handwritten Practice Sheet",
+      "marks": 2,
+      "negativeMarks": 0,
+      "stem": "If $(1, k, 5) \\in \\operatorname{span}\\{(1, -2, 3),\\ (2, -1, 1)\\} \\subseteq \\mathbb{R}^3$, find the value of $k$. Round off to one decimal place (exact decimal value).",
+      "options": [],
+      "answer": {
+        "display": "-3.2",
+        "numericValue": -3.2,
+        "tolerance": 0.01,
+        "rangeLabel": "-3.2 (exact: -16/5)",
+        "roundingRule": "Exact value -16/5 = -3.2"
+      },
+      "solution": {
+        "explanation": "Since $(1, k, 5)$ is in the span, write $a(1, -2, 3) + b(2, -1, 1) = (1, k, 5)$. Use the first and third coordinates: $a + 2b = 1$ and $3a + b = 5$. Row-reduce $\\begin{bmatrix} 1 & 2 & \\mid & 1 \\\\ 3 & 1 & \\mid & 5 \\end{bmatrix} \\to \\begin{bmatrix} 1 & 2 & \\mid & 1 \\\\ 0 & -5 & \\mid & 2 \\end{bmatrix}$, which gives $b = -\\frac{2}{5}$ and $a = 1 - 2\\left(-\\frac{2}{5}\\right) = \\frac{9}{5}$. Plug into the middle coordinate: $k = -2a - b = -\\frac{18}{5} + \\frac{2}{5} = -\\frac{16}{5} = -3.2$.",
+        "fastSteps": [
+          "Since $(1, k, 5)$ is in the span, write $a(1, -2, 3) + b(2, -1, 1) = (1, k, 5)$.",
+          "Use the first and third coordinates: $a + 2b = 1$ and $3a + b = 5$. Row-reduce $\\begin{bmatrix} 1 & 2 & \\mid & 1 \\\\ 3 & 1 & \\mid & 5 \\end{bmatrix} \\to \\begin{bmatrix} 1 & 2 & \\mid & 1 \\\\ 0 & -5 & \\mid & 2 \\end{bmatrix}$, which gives $b = -\\frac{2}{5}$ and $a = 1 - 2\\left(-\\frac{2}{5}\\right) = \\frac{9}{5}$.",
+          "Plug into the middle coordinate: $k = -2a - b = -\\frac{18}{5} + \\frac{2}{5} = -\\frac{16}{5} = -3.2$."
+        ],
+        "shortcut": "For a vector to lie in the span of two LI vectors in $\\mathbb{R}^3$, form the $3\\times 3$ matrix with all three vectors and set $\\det = 0$.",
+        "standardSteps": [
+          "Because $v_1 = (1, -2, 3)$ and $v_2 = (2, -1, 1)$ are linearly independent, $(1, k, 5) \\in \\operatorname{span}\\{v_1, v_2\\}$ iff the $3\\times 3$ matrix with columns $v_1, v_2, (1, k, 5)$ has determinant $0$.",
+          "Expand $\\det \\begin{bmatrix} 1 & 2 & 1 \\\\ -2 & -1 & k \\\\ 3 & 1 & 5 \\end{bmatrix} = 0$ along the first row: $1(-5 - k) - 2(-10 - 3k) + 1(-2 + 3) = 0$.",
+          "Simplify carefully: $(-5 - k) + (20 + 6k) + 1 = 5k + 16 = 0$.",
+          "Solve for $k$: $k = -\\frac{16}{5} = -3.2$."
+        ],
+        "otherApproaches": [
+          "Compute the cross product $n = v_1 \\times v_2 = (1, 5, 3)$, which is normal to the plane $\\operatorname{span}\\{v_1, v_2\\}$; then $n \\cdot (1, k, 5) = 1 + 5k + 15 = 0 \\implies k = -16/5$."
+        ],
+        "commonMistake": "Sign slip in row-reduction: doing $R_2 \\to R_2 - 3R_1$ gives $[0, -5 \\mid 5 - 3] = [0, -5 \\mid 2]$, so $b = -\\frac{2}{5}$, NOT $+\\frac{2}{5}$.",
+        "commonMistakes": [
+          "Sign slip in row-reduction: doing $R_2 \\to R_2 - 3R_1$ gives $[0, -5 \\mid 5 - 3] = [0, -5 \\mid 2]$, so $b = -\\frac{2}{5}$, NOT $+\\frac{2}{5}$.",
+          "Cofactor sign error in the determinant method: the second term is $-2(-10 - 3k) = +20 + 6k$, and the third constant term is $(-2 + 3) = +1$, giving $5k + 16 = 0$ (sanity-check by substituting $a=9/5, b=-2/5$ back into $3a + b = 27/5 - 2/5 = 5$)."
+        ],
+        "spotItFast": "\"Find $k$ so vectors are LD\", \"$v\\in\\operatorname{span}(S)$\", $\\dim_{\\mathbb{R}}\\operatorname{span}_{\\mathbb{R}}(S)$ in $\\mathbb{C}^2$",
+        "spotItFastPoints": [
+          "Prompts asking to \"find $k$ so that the vectors are LD (or LI)\" or checking whether $v\\in\\operatorname{span}(S)$.",
+          "Questions asking for $\\dim_{\\mathbb{R}}\\operatorname{span}_{\\mathbb{R}}(S)$ for vectors in $\\mathbb{C}^2$ or $\\mathbb{C}^3$.",
+          "True/false questions testing whether adjoining a vector $v\\notin S$ keeps the set linearly independent."
+        ],
+        "notesRef": "Handwritten Sheet pp.1–2 (Q2) · §14",
+        "patternTrap": "Using complex rank instead of real rank in $\\mathbb{C}^n(\\mathbb{R})$; assuming $S\\cup\\{v\\}$ is LI whenever $v\\notin S$",
+        "patternTrapPoints": [
+          "Using complex rank instead of real rank in $\\mathbb{C}^n(\\mathbb{R})$: the vectors $(1,0)$ and $(i,0)$ in $\\mathbb{C}^2$ give complex rank $1$, yet their stacked real columns in $\\mathbb{R}^4$ are linearly independent (real rank $2$). Always separate real and imaginary parts into $\\mathbb{R}^{2n}$ when the scalar field is $\\mathbb{R}$.",
+          "Assuming $S\\cup\\{v\\}$ is linearly independent whenever $v\\notin S$: $v$ must be outside $\\operatorname{span}(S)$, not just outside $S$ (and $S$ must already be LI). For example, with $S=\\{(1,0),(0,1)\\}$ and $v=(1,1)$, we have $v\\notin S$ yet $v=(1,0)+(0,1)\\in\\operatorname{span}(S)$, so $S\\cup\\{v\\}$ is LD.",
+          "Checking only pairwise non-proportionality to test linear independence of three or more vectors: no pair being multiples does not guarantee LI. For example, $(1,0)$, $(0,1)$, and $(1,1)$ in $\\mathbb{R}^2$ are pairwise non-proportional yet satisfy $(1,0)+(0,1)-(1,1)=(0,0)$; always compute the rank of the full matrix $A$."
+        ]
+      }
+    },
+    {
+      "id": "Q100",
+      "number": 100,
+      "unitId": "linear-algebra",
+      "moduleId": "E",
+      "moduleTitle": "Module E — $\\mathbb{R}^n$ & $\\mathbb{C}^n$ over $\\mathbb{R}$, Subspaces, Span/LI, Null Space Basis & Coordinates",
+      "patternId": "P17",
+      "format": "NAT",
+      "difficulty": "Exam-Standard",
+      "targetMinutes": 1.5,
+      "isHybrid": false,
+      "styleTag": "Handwritten Practice Sheet",
+      "marks": 2,
+      "negativeMarks": 0,
+      "stem": "Find the dimension $\\dim_{\\mathbb{R}}$ of the real vector space of all $5 \\times 5$ real symmetric matrices with $\\mathrm{tr}(A) = 0$. Enter the exact integer value.",
+      "options": [],
+      "answer": {
+        "display": "14",
+        "numericValue": 14,
+        "tolerance": 0.000001,
+        "rangeLabel": "Exact integer (14)",
+        "roundingRule": "Exact integer value"
+      },
+      "solution": {
+        "explanation": "By the matrix-space dimension cheatsheet, all $5 \\times 5$ real symmetric matrices have $\\dim_{\\mathbb{R}} = \\frac{5(5 + 1)}{2} = 15$. The single independent linear constraint $\\mathrm{tr}(A) = a_{11} + a_{22} + a_{33} + a_{44} + a_{55} = 0$ fixes one diagonal entry ($a_{55} = -(a_{11} + a_{22} + a_{33} + a_{44})$). Subtract $1$ constraint: $\\dim_{\\mathbb{R}} = 15 - 1 = 14$.",
+        "fastSteps": [
+          "By the matrix-space dimension cheatsheet, all $5 \\times 5$ real symmetric matrices have $\\dim_{\\mathbb{R}} = \\frac{5(5 + 1)}{2} = 15$.",
+          "The single independent linear constraint $\\mathrm{tr}(A) = a_{11} + a_{22} + a_{33} + a_{44} + a_{55} = 0$ fixes one diagonal entry ($a_{55} = -(a_{11} + a_{22} + a_{33} + a_{44})$).",
+          "Subtract $1$ constraint: $\\dim_{\\mathbb{R}} = 15 - 1 = 14$."
+        ],
+        "shortcut": "For trace-zero $n\\times n$ real symmetric matrices: $\\dim_{\\mathbb{R}} = \\frac{n(n+1)}{2} - 1$.",
+        "standardSteps": [
+          "Count the strictly upper-triangular entries of a $5 \\times 5$ symmetric matrix: $4 + 3 + 2 + 1 = 10$ free real entries (which automatically fix the $10$ strictly lower-triangular entries).",
+          "Count the diagonal entries: there are $5$ diagonal entries $a_{11}, a_{22}, a_{33}, a_{44}, a_{55}$.",
+          "Since $\\mathrm{tr}(A) = 0$ forces $a_{55} = -(a_{11} + a_{22} + a_{33} + a_{44})$, only $4$ of the $5$ diagonal entries are free.",
+          "Sum the free real parameters: $10 + 4 = 14$."
+        ],
+        "otherApproaches": [
+          "View $\\mathrm{tr}: \\mathrm{Sym}_5(\\mathbb{R}) \\to \\mathbb{R}$ as a non-zero linear constraint (a single homogeneous equation on $\\mathbb{R}^{15}$), so its solution space has dimension $15 - 1 = 14$."
+        ],
+        "commonMistake": "Setting all $5$ diagonal entries equal to $0$ (which gives the skew-symmetric count $\\frac{5(4)}{2} = 10$ instead of $14$): $\\mathrm{tr}(A) = 0$ only restricts the **sum** of the diagonal entries, not each individual diagonal entry.",
+        "commonMistakes": [
+          "Setting all $5$ diagonal entries equal to $0$ (which gives the skew-symmetric count $\\frac{5(4)}{2} = 10$ instead of $14$): $\\mathrm{tr}(A) = 0$ only restricts the **sum** of the diagonal entries, not each individual diagonal entry.",
+          "Forgetting to subtract $1$ from the unconstrained symmetric dimension $\\frac{5(6)}{2} = 15$."
+        ],
+        "spotItFast": "\"Subspace of $\\mathbb{R}^n$ or $\\mathbb{C}^n$ over $\\mathbb{R}$\", $v_2=iv_1$, $xy=0$, $|z_1|^2+|z_2|^2=0$",
+        "spotItFastPoints": [
+          "Subsets of $\\mathbb{R}^n$ or $\\mathbb{C}^n$ \"as a vector space over $\\mathbb{R}$\" defined using $\\bar{z}$, $\\operatorname{Re}(z)$, $\\operatorname{Im}(z)$, or $|z|$.",
+          "Quadratic-looking conditions such as $xy=0$, $x^2+y^2=0$, $x^2-y^2=0$, or $|z_1|^2+|z_2|^2=0$ testing collapse to $\\{0\\}$ or failure of addition.",
+          "Statements asking whether $W_1\\cup W_2$ or $W_1\\cap W_2$ is a subspace of $\\mathbb{R}^n$."
+        ],
+        "notesRef": "Handwritten Sheet p.2 (Q4) · §§12–13, §15",
+        "patternTrap": "Treating $i$ as a valid scalar in $\\mathbb{C}^n(\\mathbb{R})$ (so $v_2=iv_1$ is **LI** over $\\mathbb{R}$!); $xy=0$ fails addn *(Blunder p.34)*; missing $\\{0\\}$ collapse",
+        "patternTrapPoints": [
+          "Treating $i$ as a valid scalar in $\\mathbb{C}^n$ over $\\mathbb{R}$: for any nonzero $v_1\\in\\mathbb{C}^n$, $v_2=iv_1$ is NOT a real scalar multiple of $v_1$, so $\\{v_1,iv_1\\}$ is **linearly independent** over $\\mathbb{R}$ (spanning a $2$-dimensional $\\mathbb{R}$-subspace). Always check whether the scalar field is $\\mathbb{R}$ or $\\mathbb{C}$.",
+          "Missing the $\\{0\\}$ collapse edge case: $x^2+y^2=0$ over $\\mathbb{R}$ is satisfied only by $(0,0)$, and $\\{0\\}$ IS a subspace (dimension $0$). By contrast, $x^2+y^2=1$ fails $0\\in W$, and $x^2-y^2=0$ fails addition since $(1,1)+(1,-1)=(2,0)$ has $2^2-0^2=4\\neq 0$; always identify the actual solution set first.",
+          "Thinking $W=\\{(x,y)\\in\\mathbb{R}^2:xy=0\\}$ is a subspace because it contains $(0,0)$ and is closed under scalar multiplication: it is the union of the two axes and fails addition. Specifically, $(1,0)\\in W$ and $(0,1)\\in W$, yet $(1,0)+(0,1)=(1,1)$ has $xy=1\\neq 0$; always test addition explicitly.",
+          "Eliminating $z_1+\\bar{z}_2=0$ as \"not linear\" in $\\mathbb{C}^2(\\mathbb{R})$: because $\\overline{\\alpha z}=\\alpha\\bar{z}$ for real $\\alpha$, conjugation is $\\mathbb{R}$-linear. Run the $1$-step test with $\\alpha,\\beta\\in\\mathbb{R}$ directly instead of judging by the bar symbol."
+        ]
+      }
+    },
+    {
+      "id": "Q101",
+      "number": 101,
+      "unitId": "linear-algebra",
+      "moduleId": "C",
+      "moduleTitle": "Module C — Characteristic Roots, Characteristic Vectors & Cayley–Hamilton Theorem",
+      "patternId": "P12",
+      "format": "MCQ",
+      "difficulty": "Core",
+      "targetMinutes": 1,
+      "isHybrid": false,
+      "styleTag": "Handwritten Practice Sheet",
+      "marks": 1,
+      "negativeMarks": 0.3333333333333333,
+      "stem": "Let $$A = \\begin{bmatrix} 1 & 2 \\\\ 2 & 4 \\end{bmatrix}.$$ Then $A^5$ is equal to:",
+      "options": [
+        {
+          "label": "A",
+          "text": "$125A$"
+        },
+        {
+          "label": "B",
+          "text": "$3125A$"
+        },
+        {
+          "label": "C",
+          "text": "$625A$"
+        },
+        {
+          "label": "D",
+          "text": "$25A$"
+        }
+      ],
+      "answer": {
+        "display": "(C)",
+        "options": [
+          "C"
+        ]
+      },
+      "solution": {
+        "explanation": "Notice row 2 is twice row 1, so $\\rho(A) = 1$ and $A = uv^T$ with $u = [1, 2]^T, v = [1, 2]^T$. Its characteristic roots are $0$ and $\\mathrm{tr}(A) = 1 + 4 = 5$, so by Cayley–Hamilton $A^2 - 5A = O \\implies A^2 = 5A$. Iterate: $A^5 = 5^4 A = 625A$. Correct option: **(C)**.",
+        "fastSteps": [
+          "Notice row 2 is twice row 1, so $\\rho(A) = 1$ and $A = uv^T$ with $u = [1, 2]^T, v = [1, 2]^T$.",
+          "Its characteristic roots are $0$ and $\\mathrm{tr}(A) = 1 + 4 = 5$, so by Cayley–Hamilton $A^2 - 5A = O \\implies A^2 = 5A$.",
+          "Iterate: $A^5 = 5^4 A = 625A$. Correct option: **(C)**."
+        ],
+        "shortcut": "For any rank-$1$ matrix $A$ with trace $t$, $A^k = t^{k-1} A$ (NOT $t^k A$!). Here $5^{5-1} A = 625A$.",
+        "standardSteps": [
+          "Compute the characteristic polynomial of $A$: $|A - \\lambda I| = (1 - \\lambda)(4 - \\lambda) - 4 = \\lambda^2 - 5\\lambda = 0$.",
+          "By Cayley–Hamilton, $A^2 - 5A = O$, hence $A^2 = 5A$.",
+          "Multiply repeatedly by $A$: $A^3 = 5A^2 = 5^2 A$, $A^4 = 5^3 A$, and $A^5 = 5^4 A = 625A$.",
+          "Cross-check using characteristic roots: $A^5$ has roots $0$ and $5^5 = 3125$, matching $625A$ (whose non-zero root is $625 \\times 5 = 3125$). Answer: **(C)**."
+        ],
+        "otherApproaches": [
+          "Factor $A = uv^T$ directly and compute $A^5 = u(v^Tu)^4 v^T = (5)^4 uv^T = 625A$."
+        ],
+        "commonMistake": "Confusing the exponent $5^5 = 3125$ with the coefficient in front of $A$: because $A$ already carries one factor of $5$ (its non-zero root is $5$), $A^5 = 5^4 A = 625A$, so **(B) $3125A$** is a classic off-by-one power trap.",
+        "commonMistakes": [
+          "Confusing the exponent $5^5 = 3125$ with the coefficient in front of $A$: because $A$ already carries one factor of $5$ (its non-zero root is $5$), $A^5 = 5^4 A = 625A$, so **(B) $3125A$** is a classic off-by-one power trap.",
+          "Arithmetic error in $5^5$: $625 \\times 5 = 3125$ (not $1325$).",
+          "Trying to guess a formula entry-by-entry from $A^2, A^3$ without noticing the rank-$1$ structure wastes time and invites arithmetic mistakes."
+        ],
+        "spotItFast": "$uv^T$, $J_n=\\mathbf{1}\\mathbf{1}^T$, \"all characteristic roots are $0$\", skew-symmc invertibility",
+        "spotItFastPoints": [
+          "Matrices factored as $uv^T$ or with every row proportional to the first row, including $J_n$ and $aI+bJ$.",
+          "Phrases like \"all characteristic roots are $0$\", or questions asking for high powers $A^k$ of a rank-$1$ matrix.",
+          "Questions asking for allowed characteristic roots or invertibility of idempotent, involutory, orthogonal, nilpotent, or skew-symmetric matrices."
+        ],
+        "notesRef": "Handwritten Sheet p.3 (Q6) · §8",
+        "patternTrap": "Assuming rank-1 always has $n$ LI char vectors (fails when $v^Tu=0$!); assuming real orthogonal $\\Rightarrow \\lambda\\in\\{\\pm 1\\}$",
+        "patternTrapPoints": [
+          "Assuming a rank-$1$ matrix $uv^T$ always has $n$ linearly independent characteristic vectors: when $v^Tu=0$, it is nilpotent of index $2$ and loses one independent vector. For example, $A=\\begin{bmatrix} 1 & -1 \\\\ 1 & -1 \\end{bmatrix}=\\begin{bmatrix} 1 \\\\ 1 \\end{bmatrix}\\begin{bmatrix} 1 & -1 \\end{bmatrix}$ has $v^Tu=0$ and only $\\eta(A)=1$ independent characteristic vector (not $2$); always test $v^Tu\\neq 0$ first.",
+          "Assuming a real orthogonal matrix must have $\\lambda\\in\\{\\pm 1\\}$: real orthogonal matrices can have non-real unit-modulus conjugate pairs. For example, $\\begin{bmatrix} 0 & -1 \\\\ 1 & 0 \\end{bmatrix}$ is real orthogonal with characteristic roots $\\pm i$; only **symmetric** orthogonal matrices restrict $\\lambda$ to $\\{\\pm 1\\}$.",
+          "Writing $A^k=(v^Tu)^k A$ instead of $(v^Tu)^{k-1}A$ for $A=uv^T$: the off-by-one exponent fails immediately at $k=1$. Check $k=1$: $(v^Tu)^0 A=A$, whereas $(v^Tu)^1 A$ scales $A$ incorrectly whenever $v^Tu\\neq 1$.",
+          "Handwritten Note (Non-zero Nilpotent Eigenspace): A real symmetric or real skew-symmetric matrix always has $n$ linearly independent characteristic vectors (over $\\mathbb{C}$), so its rank equals the number of non-zero characteristic roots. By contrast, a non-zero nilpotent matrix never has $n$ linearly independent characteristic vectors (only $A = O$ does)."
+        ]
+      }
+    },
+    {
+      "id": "Q102",
+      "number": 102,
+      "unitId": "linear-algebra",
+      "moduleId": "C",
+      "moduleTitle": "Module C — Characteristic Roots, Characteristic Vectors & Cayley–Hamilton Theorem",
+      "patternId": "P12",
+      "format": "NAT",
+      "difficulty": "Exam-Standard",
+      "targetMinutes": 1.5,
+      "isHybrid": false,
+      "styleTag": "Handwritten Practice Sheet",
+      "marks": 2,
+      "negativeMarks": 0,
+      "stem": "Let $A$ be a **non-zero** $3 \\times 3$ real skew-symmetric matrix ($A^T = -A$, $A \\neq O$). Find the rank $\\rho(A)$. Enter the exact integer value.",
+      "options": [],
+      "answer": {
+        "display": "2",
+        "numericValue": 2,
+        "tolerance": 0.000001,
+        "rangeLabel": "Exact integer (2)",
+        "roundingRule": "Exact integer value"
+      },
+      "solution": {
+        "explanation": "Since $A$ is real skew-symmetric of odd order $3$, $|A| = 0$, so at least one characteristic root is $0$ and $\\rho(A) \\neq 3$. Since $A \\neq O$, $\\rho(A) \\neq 0$. Moreover, every real skew-symmetric matrix has its non-zero characteristic roots in purely imaginary conjugate pairs $\\pm i\\omega$ ($\\omega \\in \\mathbb{R}\\setminus\\{0\\}$). Thus the roots of $A$ must be $(0, +i\\omega, -i\\omega)$ — exactly $2$ non-zero roots. Since real skew-symmetric matrices are normal (unitarily similar to a diagonal matrix over $\\mathbb{C}$), $\\rho(A) = 2$.",
+        "fastSteps": [
+          "Since $A$ is real skew-symmetric of odd order $3$, $|A| = 0$, so at least one characteristic root is $0$ and $\\rho(A) \\neq 3$.",
+          "Since $A \\neq O$, $\\rho(A) \\neq 0$. Moreover, every real skew-symmetric matrix has its non-zero characteristic roots in purely imaginary conjugate pairs $\\pm i\\omega$ ($\\omega \\in \\mathbb{R}\\setminus\\{0\\}$).",
+          "Thus the roots of $A$ must be $(0, +i\\omega, -i\\omega)$ — exactly $2$ non-zero roots. Since real skew-symmetric matrices are normal (unitarily similar to a diagonal matrix over $\\mathbb{C}$), $\\rho(A) = 2$."
+        ],
+        "shortcut": "Every real skew-symmetric matrix has **even** rank. For a non-zero $3\\times 3$ real skew-symmetric matrix, the only even rank strictly between $0$ and $3$ is $2$.",
+        "standardSteps": [
+          "Write the general $3 \\times 3$ real skew-symmetric matrix as $A = \\begin{bmatrix} 0 & a & b \\\\ -a & 0 & c \\\\ -b & -c & 0 \\end{bmatrix}$, where $(a, b, c) \\neq (0, 0, 0)$.",
+          "Its determinant is $|A| = 0 - a(0 + bc) + b(ac - 0) = 0$, so $\\rho(A) \\le 2$.",
+          "Check the three $2 \\times 2$ principal minors: $\\begin{vmatrix} 0 & a \\\\ -a & 0 \\end{vmatrix} = a^2$, $\\begin{vmatrix} 0 & b \\\\ -b & 0 \\end{vmatrix} = b^2$, and $\\begin{vmatrix} 0 & c \\\\ -c & 0 \\end{vmatrix} = c^2$.",
+          "Because $A \\neq O$, at least one of $a, b, c$ is non-zero, so at least one $2\\times 2$ minor is strictly positive ($a^2, b^2,$ or $c^2 > 0$). Hence $\\rho(A) = 2$."
+        ],
+        "otherApproaches": [
+          "Use the characteristic polynomial $\\lambda^3 + (a^2 + b^2 + c^2)\\lambda = 0$, which has roots $0$ and $\\pm i\\sqrt{a^2 + b^2 + c^2}$ (two non-zero roots since $a^2 + b^2 + c^2 > 0$)."
+        ],
+        "commonMistake": "Thinking $\\rho(A) = 1$ is possible: a non-zero real skew-symmetric matrix can never have rank $1$ because its non-zero characteristic roots come in conjugate pairs $\\pm i\\omega$ (and its $2\\times 2$ principal minors are $a^2, b^2, c^2$, which cannot all vanish when $A \\neq O$).",
+        "commonMistakes": [
+          "Thinking $\\rho(A) = 1$ is possible: a non-zero real skew-symmetric matrix can never have rank $1$ because its non-zero characteristic roots come in conjugate pairs $\\pm i\\omega$ (and its $2\\times 2$ principal minors are $a^2, b^2, c^2$, which cannot all vanish when $A \\neq O$).",
+          "Assuming \"all characteristic roots are $0$\" could happen for a non-zero real skew-symmetric matrix (confusing it with nilpotent matrices): for real skew-symmetric matrices, $A^TA = -A^2$, so all roots zero forces $A = O$."
+        ],
+        "spotItFast": "$uv^T$, $J_n=\\mathbf{1}\\mathbf{1}^T$, \"all characteristic roots are $0$\", skew-symmc invertibility",
+        "spotItFastPoints": [
+          "Matrices factored as $uv^T$ or with every row proportional to the first row, including $J_n$ and $aI+bJ$.",
+          "Phrases like \"all characteristic roots are $0$\", or questions asking for high powers $A^k$ of a rank-$1$ matrix.",
+          "Questions asking for allowed characteristic roots or invertibility of idempotent, involutory, orthogonal, nilpotent, or skew-symmetric matrices."
+        ],
+        "notesRef": "Handwritten Sheet p.4 (Q7) · §2, §8",
+        "patternTrap": "Assuming rank-1 always has $n$ LI char vectors (fails when $v^Tu=0$!); assuming real orthogonal $\\Rightarrow \\lambda\\in\\{\\pm 1\\}$",
+        "patternTrapPoints": [
+          "Assuming a rank-$1$ matrix $uv^T$ always has $n$ linearly independent characteristic vectors: when $v^Tu=0$, it is nilpotent of index $2$ and loses one independent vector. For example, $A=\\begin{bmatrix} 1 & -1 \\\\ 1 & -1 \\end{bmatrix}=\\begin{bmatrix} 1 \\\\ 1 \\end{bmatrix}\\begin{bmatrix} 1 & -1 \\end{bmatrix}$ has $v^Tu=0$ and only $\\eta(A)=1$ independent characteristic vector (not $2$); always test $v^Tu\\neq 0$ first.",
+          "Assuming a real orthogonal matrix must have $\\lambda\\in\\{\\pm 1\\}$: real orthogonal matrices can have non-real unit-modulus conjugate pairs. For example, $\\begin{bmatrix} 0 & -1 \\\\ 1 & 0 \\end{bmatrix}$ is real orthogonal with characteristic roots $\\pm i$; only **symmetric** orthogonal matrices restrict $\\lambda$ to $\\{\\pm 1\\}$.",
+          "Writing $A^k=(v^Tu)^k A$ instead of $(v^Tu)^{k-1}A$ for $A=uv^T$: the off-by-one exponent fails immediately at $k=1$. Check $k=1$: $(v^Tu)^0 A=A$, whereas $(v^Tu)^1 A$ scales $A$ incorrectly whenever $v^Tu\\neq 1$.",
+          "Handwritten Note (Non-zero Nilpotent Eigenspace): A real symmetric or real skew-symmetric matrix always has $n$ linearly independent characteristic vectors (over $\\mathbb{C}$), so its rank equals the number of non-zero characteristic roots. By contrast, a non-zero nilpotent matrix never has $n$ linearly independent characteristic vectors (only $A = O$ does)."
+        ]
+      }
+    },
+    {
+      "id": "Q103",
+      "number": 103,
+      "unitId": "linear-algebra",
+      "moduleId": "D",
+      "moduleTitle": "Module D — Eigenspaces, LI Characteristic Vectors & Quadratic Forms",
+      "patternId": "P16",
+      "format": "MCQ",
+      "difficulty": "Exam-Standard",
+      "targetMinutes": 1.5,
+      "isHybrid": true,
+      "styleTag": "Handwritten Practice Sheet",
+      "marks": 2,
+      "negativeMarks": 0.6666666666666666,
+      "stem": "Let $$A = \\begin{bmatrix} 3 & 2i \\\\ -2i & 0 \\end{bmatrix}.$$ The Hermitian form $x^\\theta A x$ for $x \\in \\mathbb{C}^2$ is:",
+      "options": [
+        {
+          "label": "A",
+          "text": "Positive definite"
+        },
+        {
+          "label": "B",
+          "text": "Positive semidefinite"
+        },
+        {
+          "label": "C",
+          "text": "Negative semidefinite"
+        },
+        {
+          "label": "D",
+          "text": "Indefinite"
+        }
+      ],
+      "answer": {
+        "display": "(D)",
+        "options": [
+          "D"
+        ]
+      },
+      "solution": {
+        "explanation": "Confirm $A$ is Hermitian ($A^\\theta = A$), so $x^\\theta A x$ is always real and its sign is determined by the real characteristic roots of $A$. Find the characteristic equation: $\\det(A - \\lambda I) = \\lambda^2 - \\mathrm{tr}(A)\\lambda + \\det(A) = \\lambda^2 - 3\\lambda + \\big(0 - (2i)(-2i)\\big) = 0$. Compute $-(2i)(-2i) = +4i^2 = -4$, so $\\lambda^2 - 3\\lambda - 4 = (\\lambda - 4)(\\lambda + 1) = 0 \\implies \\lambda = 4, -1$. Opposite signs mean $x^\\theta A x$ is **indefinite**: **(D)**.",
+        "fastSteps": [
+          "Confirm $A$ is Hermitian ($A^\\theta = A$), so $x^\\theta A x$ is always real and its sign is determined by the real characteristic roots of $A$.",
+          "Find the characteristic equation: $\\det(A - \\lambda I) = \\lambda^2 - \\mathrm{tr}(A)\\lambda + \\det(A) = \\lambda^2 - 3\\lambda + \\big(0 - (2i)(-2i)\\big) = 0$.",
+          "Compute $-(2i)(-2i) = +4i^2 = -4$, so $\\lambda^2 - 3\\lambda - 4 = (\\lambda - 4)(\\lambda + 1) = 0 \\implies \\lambda = 4, -1$. Opposite signs mean $x^\\theta A x$ is **indefinite**: **(D)**."
+        ],
+        "shortcut": "For any $2 \\times 2$ Hermitian matrix, $\\det(A) < 0$ **immediately** guarantees opposite-sign real characteristic roots and hence an indefinite form.",
+        "standardSteps": [
+          "Write $x = [z_1, z_2]^T \\in \\mathbb{C}^2$ and expand $x^\\theta A x = 3|z_1|^2 + 2i\\overline{z_1}z_2 - 2i\\overline{z_2}z_1$.",
+          "Test $x = [1, 0]^T$: $x^\\theta A x = 3 > 0$, ruling out negative semidefinite **(C)**.",
+          "Test $x = [0, 1]^T$: $x^\\theta A x = 0$, which rules out positive definite **(A)**.",
+          "Test $x = [1, i]^T$: $x^\\theta A x = 3(1) + 2i(1)(i) - 2i(-i)(1) = 3 - 2 - 2 = -1 < 0$. Since the form takes both $+3 > 0$ and $-1 < 0$, it is **indefinite**, option **(D)**."
+        ],
+        "otherApproaches": [
+          "Observe the diagonal entries $a_{11} = 3 > 0$ and $a_{22} = 0$ with non-zero off-diagonal $2i$: the determinant is $3(0) - |2i|^2 = -4 < 0$, instantly proving indefiniteness."
+        ],
+        "commonMistake": "Computing $(2i)(-2i) = -4i^2 = +4$ and forgetting the **minus sign** in $\\det(A) = a_{11}a_{22} - a_{12}a_{21}$ (or dropping the off-diagonal product to get $\\lambda^2 - 3\\lambda = 0$, which falsely suggests PSD). Always compute $\\det\\begin{bmatrix} a & z \\\\ \\bar{z} & d \\end{bmatrix} = ad - |z|^2$.",
+        "commonMistakes": [
+          "Computing $(2i)(-2i) = -4i^2 = +4$ and forgetting the **minus sign** in $\\det(A) = a_{11}a_{22} - a_{12}a_{21}$ (or dropping the off-diagonal product to get $\\lambda^2 - 3\\lambda = 0$, which falsely suggests PSD). Always compute $\\det\\begin{bmatrix} a & z \\\\ \\bar{z} & d \\end{bmatrix} = ad - |z|^2$.",
+          "Stopping after seeing $a_{11} = 3 > 0$ and $a_{22} = 0$ and calling it PSD (just like the real symmetric trap): a non-zero off-diagonal entry with a zero diagonal entry forces $\\det(A) = -|z|^2 < 0$, making the form **indefinite**."
+        ],
+        "spotItFast": "Degree-2 homogeneous poly, \"PD/PSD/ND/NSD\", max/min of $x^TAx$ on $\\|x\\|=1$",
+        "spotItFastPoints": [
+          "Degree-$2$ homogeneous polynomials asking to classify the form as PD, PSD, ND, NSD, or indefinite (or to find parameter ranges).",
+          "Optimization prompts asking for the maximum or minimum of $x^TAx$ subject to $x_1^2+\\cdots+x_n^2=1$ (or bounds on $x^TAx/x^Tx$).",
+          "Questions mentioning signature or testing a nonzero symmetric matrix whose trace is $0$."
+        ],
+        "notesRef": "Handwritten Sheet p.6 (Q8) · §16, §2",
+        "patternTrap": "**TRAP:** Using $D_k\\ge 0$ for PSD *(Note p.40! Counterexample $\\mathrm{diag}(0,-1)$)*; forgetting $\\frac{1}{2}$ on cross terms; using non-symmetric $M$ in $x^TMx$",
+        "patternTrapPoints": [
+          "Using only leading principal minors $D_k\\ge 0$ to test PSD: this fails when a leading minor is $0$. For example, $A=\\begin{bmatrix} 0 & 0 \\\\ 0 & -1 \\end{bmatrix}$ has $D_1=0\\ge 0$ and $D_2=0\\ge 0$, yet $Q(x_1,x_2)=-x_2^2$ is NSD (not PSD) because the second $1\\times 1$ principal minor is $-1<0$; check all $2^n-1$ principal minors or all characteristic roots.",
+          "Forgetting the factor $\\frac{1}{2}$ on cross terms when forming $A$: for $Q=x^2+6xy+y^2$, the symmetric matrix is $\\begin{bmatrix} 1 & 3 \\\\ 3 & 1 \\end{bmatrix}$, not $\\begin{bmatrix} 1 & 6 \\\\ 6 & 1 \\end{bmatrix}$. Always expand $x^TAx$ back to verify every coefficient matches the original polynomial.",
+          "Applying definiteness tests or Rayleigh bounds directly to a non-symmetric matrix $M$: since $x^TMx=x^T\\left(\\frac{M+M^T}{2}\\right)x$, you must symmetrize first. For example, $M=\\begin{bmatrix} 1 & 4 \\\\ 0 & 1 \\end{bmatrix}$ has positive roots $1,1$, yet its symmetric part $\\begin{bmatrix} 1 & 2 \\\\ 2 & 1 \\end{bmatrix}$ has roots $3,-1$, so $x^TMx$ is indefinite.",
+          "Assuming all diagonal entries $a_{ii}>0$ guarantees PD: positive diagonal entries are necessary, not sufficient. For example, $A=\\begin{bmatrix} 1 & 2 \\\\ 2 & 1 \\end{bmatrix}$ has $a_{11}=a_{22}=1>0$, yet $D_2=1-4=-3<0$, so the form is indefinite.",
+          "Confusing ND with NSD when citing examples: $-x_1^2 - x_2^2$ is **negative definite** (zero only at $x = 0$), whereas a true negative semidefinite non-ND form is $-(x_1 - x_2)^2$ (zero along $x_1 = x_2 \\neq 0$)."
+        ]
+      }
+    },
+    {
+      "id": "Q104",
+      "number": 104,
+      "unitId": "linear-algebra",
+      "moduleId": "A",
+      "moduleTitle": "Module A — Matrix Algebra, Special Matrices, Trace, Determinants & Adjoint/Inverse",
+      "patternId": "P02",
+      "format": "MCQ",
+      "difficulty": "Exam-Standard",
+      "targetMinutes": 1.5,
+      "isHybrid": false,
+      "styleTag": "Handwritten Practice Sheet",
+      "marks": 2,
+      "negativeMarks": 0.6666666666666666,
+      "stem": "The real matrix $$A = \\begin{bmatrix} a & b & b \\\\ b & a & b \\\\ b & b & a \\end{bmatrix}$$ with $b \\neq 0$ is **orthogonal** for which of the following pairs $(a, b)$?",
+      "options": [
+        {
+          "label": "A",
+          "text": "$(1/3,\\ 2/3)$"
+        },
+        {
+          "label": "B",
+          "text": "$(2/3,\\ -1/3)$"
+        },
+        {
+          "label": "C",
+          "text": "$(1/3,\\ -2/3)$"
+        },
+        {
+          "label": "D",
+          "text": "$(-2/3,\\ 1/3)$"
+        }
+      ],
+      "answer": {
+        "display": "(C)",
+        "options": [
+          "C"
+        ]
+      },
+      "solution": {
+        "explanation": "For an orthogonal matrix, the dot product of any two distinct rows must be $0$: $ab + ab + b^2 = 0 \\implies 2ab + b^2 = 0$. Since $b \\neq 0$, divide by $b$ to get $b = -2a$ (so $a$ and $b$ must have **opposite signs**, and $|b| = 2|a|$). Check options: only **(C) $(1/3, -2/3)$** satisfies $b = -2a$ (and row norm squared $(1/3)^2 + (-2/3)^2 + (-2/3)^2 = 1$).",
+        "fastSteps": [
+          "For an orthogonal matrix, the dot product of any two distinct rows must be $0$: $ab + ab + b^2 = 0 \\implies 2ab + b^2 = 0$.",
+          "Since $b \\neq 0$, divide by $b$ to get $b = -2a$ (so $a$ and $b$ must have **opposite signs**, and $|b| = 2|a|$).",
+          "Check options: only **(C) $(1/3, -2/3)$** satisfies $b = -2a$ (and row norm squared $(1/3)^2 + (-2/3)^2 + (-2/3)^2 = 1$)."
+        ],
+        "shortcut": "Row orthogonality gives $b = -2a$, immediately eliminating every option except those where $b = -2a$.",
+        "standardSteps": [
+          "Impose both conditions of $A^TA = I_3$: (1) row norm squared $a^2 + 2b^2 = 1$, and (2) dot product of rows 1 and 2 equals $2ab + b^2 = 0$.",
+          "Since $b \\neq 0$, condition (2) gives $b = -2a$.",
+          "Substitute $b = -2a$ into condition (1): $a^2 + 2(4a^2) = 9a^2 = 1 \\implies a = \\pm \\frac{1}{3}$.",
+          "Therefore the two valid pairs are $(1/3, -2/3)$ and $(-1/3, 2/3)$. Among the given options, **(C) $(1/3, -2/3)$** matches."
+        ],
+        "otherApproaches": [
+          "Check the matrix directly: $A = \\frac{1}{3}\\begin{bmatrix} 1 & -2 & -2 \\\\ -2 & 1 & -2 \\\\ -2 & -2 & 1 \\end{bmatrix}$, which is a Householder reflection $I_3 - 2uu^T$ with unit vector $u = \\frac{1}{\\sqrt{3}}(1, 1, 1)^T$, hence automatically orthogonal."
+        ],
+        "commonMistake": "Checking only the row-norm condition $a^2 + 2b^2 = 1$: both **(A)** $(1/3, 2/3)$ and **(C)** $(1/3, -2/3)$ satisfy $1/9 + 8/9 = 1$. Always check **both** row norm and dot product between distinct rows ($2ab + b^2 = 0$).",
+        "commonMistakes": [
+          "Checking only the row-norm condition $a^2 + 2b^2 = 1$: both **(A)** $(1/3, 2/3)$ and **(C)** $(1/3, -2/3)$ satisfy $1/9 + 8/9 = 1$. Always check **both** row norm and dot product between distinct rows ($2ab + b^2 = 0$).",
+          "Sign slip in checking **(B)** $(2/3, -1/3)$: $b^2 = 1/9$ whereas $-2ab = +4/9$, so $2ab + b^2 = -3/9 \\neq 0$."
+        ],
+        "spotItFast": "$A^2=A$, $A^2=I$, $A^T=-A$, $A^TA=I$, $I-2uu^T$, $(I-S)(I+S)^{-1}$",
+        "spotItFastPoints": [
+          "Matrix conditions of the form $A^2=A$, $A^2=I$, $A^k=O$, $A^T=-A$, or $A^TA=I$.",
+          "Structured matrices such as $I-2uu^T$ (with $u^Tu=1$), $(I-S)(I+S)^{-1}$, or splitting $A$ into symmetric and skew-symmetric parts.",
+          "Questions asking for the nilpotency index of $A^k$, $A+B$, or $AB$, or for $\\rho(I+A)+\\rho(I-A)$ when $A^2=I$."
+        ],
+        "notesRef": "Handwritten Sheet p.6 (Q9) · §2",
+        "patternTrap": "Single power $A^3=A\\not\\Rightarrow$ idempotent ($-I$); dropping $AB=BA$ for nilpotent sums/products *(Note pp.4,6)*; forgetting \"real\" for skew-symmc Cayley transform",
+        "patternTrapPoints": [
+          "Concluding $A$ is idempotent from a single power condition like $A^3=A$: this equation allows characteristic roots in $\\{-1,0,1\\}$, not just $\\{0,1\\}$. For example, $A=-I$ satisfies $A^3=A$ yet $A^2=I\\neq A$ (it is involutory, not idempotent); verify $A^2=A$ directly.",
+          "Dropping $AB=BA$ when bounding the nilpotency index of $A+B$ or $AB$: without commutativity, the sum or product need not even be nilpotent. For example, $A=\\begin{bmatrix} 0 & 1 \\\\ 0 & 0 \\end{bmatrix}$ and $B=\\begin{bmatrix} 0 & 0 \\\\ 1 & 0 \\end{bmatrix}$ satisfy $A^2=B^2=O$, yet $(A+B)^2=I$ and $AB=\\begin{bmatrix} 1 & 0 \\\\ 0 & 0 \\end{bmatrix}$ is idempotent; always check $AB=BA$ first.",
+          "Forgetting the word **real** in the Cayley transform $(I-S)(I+S)^{-1}$: a complex skew-symmetric matrix can have $-1$ as a characteristic root, making $I+S$ singular. For example, $S=\\begin{bmatrix} 0 & i \\\\ -i & 0 \\end{bmatrix}$ satisfies $S^T=-S$ yet $\\det(I+S)=1-1=0$; over $\\mathbb{C}$, the Cayley transform requires skew-Hermitian $S^\\theta=-S$.",
+          "Assuming the product of two symmetric matrices stays symmetric: $(AB)^T=B^TA^T=BA$, so $AB$ is symmetric if and only if $AB=BA$. For example, $\\begin{bmatrix} 1 & 0 \\\\ 0 & 0 \\end{bmatrix}\\begin{bmatrix} 0 & 1 \\\\ 1 & 0 \\end{bmatrix}=\\begin{bmatrix} 0 & 1 \\\\ 0 & 0 \\end{bmatrix}$ is not symmetric; always take the transpose of the whole product to test closure.",
+          "Handwritten Note Trap ($A^TA - AA^T$): $A^TA - AA^T$ is always **symmetric** (not skew-symmetric), since $(A^TA - AA^T)^T = A^TA - AA^T$."
+        ]
+      }
+    },
+    {
+      "id": "Q105",
+      "number": 105,
+      "unitId": "linear-algebra",
+      "moduleId": "C",
+      "moduleTitle": "Module C — Characteristic Roots, Characteristic Vectors & Cayley–Hamilton Theorem",
+      "patternId": "P11",
+      "format": "MCQ",
+      "difficulty": "Exam-Standard",
+      "targetMinutes": 1.5,
+      "isHybrid": true,
+      "styleTag": "Handwritten Practice Sheet",
+      "marks": 2,
+      "negativeMarks": 0.6666666666666666,
+      "stem": "Let $P$ be a $4 \\times 4$ real matrix satisfying $P^2 = P$ and $\\rho(P) = 2$. Then $(I_4 + P)^{-1}$ is equal to:",
+      "options": [
+        {
+          "label": "A",
+          "text": "$I_4 - P$"
+        },
+        {
+          "label": "B",
+          "text": "$I_4 - \\frac{1}{2}P$"
+        },
+        {
+          "label": "C",
+          "text": "$I_4 + \\frac{1}{2}P$"
+        },
+        {
+          "label": "D",
+          "text": "$\\frac{1}{2}(I_4 - P)$"
+        }
+      ],
+      "answer": {
+        "display": "(B)",
+        "options": [
+          "B"
+        ]
+      },
+      "solution": {
+        "explanation": "Since $P^2 = P$ ($P$ is idempotent), its characteristic roots are in $\\{0, 1\\}$, and $\\mathrm{tr}(P) = \\rho(P) = 2$ means $P$ has roots $0, 0, 1, 1$. By spectral mapping, $I_4 + P$ has roots $1, 1, 2, 2$, so $(I_4 + P)^{-1}$ has roots $1, 1, \\frac{1}{2}, \\frac{1}{2}$. Evaluate the options on $\\lambda \\in \\{0, 1\\}$: **(B) $I_4 - \\frac{1}{2}P$** maps $0 \\mapsto 1$ and $1 \\mapsto \\frac{1}{2}$, giving roots $1, 1, \\frac{1}{2}, \\frac{1}{2}$.",
+        "fastSteps": [
+          "Since $P^2 = P$ ($P$ is idempotent), its characteristic roots are in $\\{0, 1\\}$, and $\\mathrm{tr}(P) = \\rho(P) = 2$ means $P$ has roots $0, 0, 1, 1$.",
+          "By spectral mapping, $I_4 + P$ has roots $1, 1, 2, 2$, so $(I_4 + P)^{-1}$ has roots $1, 1, \\frac{1}{2}, \\frac{1}{2}$.",
+          "Evaluate the options on $\\lambda \\in \\{0, 1\\}$: **(B) $I_4 - \\frac{1}{2}P$** maps $0 \\mapsto 1$ and $1 \\mapsto \\frac{1}{2}$, giving roots $1, 1, \\frac{1}{2}, \\frac{1}{2}$."
+        ],
+        "shortcut": "For any idempotent matrix $P$ ($P^2 = P$) and $c \\neq -1$, $(I + cP)^{-1} = I - \\frac{c}{1 + c} P$. With $c = 1$, that is $I - \\frac{1}{2}P$.",
+        "standardSteps": [
+          "Look for an inverse of the form $\\alpha I_4 + \\beta P$ using the Cayley–Hamilton-type relation $P^2 = P$.",
+          "Multiply: $(I_4 + P)(\\alpha I_4 + \\beta P) = \\alpha I_4 + (\\alpha + \\beta)P + \\beta P^2 = \\alpha I_4 + (\\alpha + 2\\beta)P$.",
+          "Set equal to $I_4$: $\\alpha = 1$ and $\\alpha + 2\\beta = 0 \\implies \\beta = -\\frac{1}{2}$.",
+          "Hence $(I_4 + P)^{-1} = I_4 - \\frac{1}{2}P$, which is option **(B)**."
+        ],
+        "otherApproaches": [
+          "Verify directly: $(I_4 + P)(I_4 - \\frac{1}{2}P) = I_4 + \\frac{1}{2}P - \\frac{1}{2}P^2 = I_4$."
+        ],
+        "commonMistake": "Assuming $(I + P)^{-1} = I - P$ by analogy with $(I - P^2) = (I+P)(I-P)$: for idempotent $P$, $(I+P)(I-P) = I - P^2 = I - P \\neq I$, so **(A)** is even singular (root $0$).",
+        "commonMistakes": [
+          "Assuming $(I + P)^{-1} = I - P$ by analogy with $(I - P^2) = (I+P)(I-P)$: for idempotent $P$, $(I+P)(I-P) = I - P^2 = I - P \\neq I$, so **(A)** is even singular (root $0$).",
+          "Forgetting the factor $1/(1+1) = 1/2$ and guessing **(C) $I + \\frac{1}{2}P$**, which increases the root $1$ to $3/2$ instead of inverting $2$ to $1/2$."
+        ],
+        "spotItFast": "$\\det(f(A))$, $\\mathrm{tr}(A^k)$, $A^{-1}B$ vs $BA^{-1}$, $A^3-2A^2+3A-5I=O$",
+        "spotItFastPoints": [
+          "Problems asking for $\\det(f(A))$, $\\mathrm{tr}(f(A))$, or characteristic roots of $A^{-1}$ and $\\operatorname{adj} A$ from the roots of $A$.",
+          "Comparing characteristic polynomials, traces, or determinants of $AB$ vs. $BA$, or of $A^{-1}B$ vs. $BA^{-1}$.",
+          "Matrix equations like $A^3-2A^2+3A-5I=O$ asking for possible characteristic roots, invertibility, or an expression for $A^{-1}$."
+        ],
+        "notesRef": "Handwritten Sheet p.7 (Q11) · §2, §8",
+        "patternTrap": "Treating $p(A)=O$ as char poly or forcing all roots of $p$ to occur *(CM p.22)*; forgetting $I\\to 1$ *(Note p.20)*",
+        "patternTrapPoints": [
+          "Treating an annihilating equation $p(A)=O$ as the characteristic polynomial or forcing every root of $p$ to occur: the characteristic roots of $A$ are only a subset of the roots of $p$. For example, $A=I_2$ satisfies $A^2-A=O$, yet its characteristic roots are $1,1$ (not $0,1$); conclude only that each $\\lambda$ satisfies $p(\\lambda)=0$.",
+          "Forgetting that $I$ maps to $1$ inside $f(A)\\to f(\\lambda)$: dropping the constant term produces the wrong mapped root. For example, for $f(A)=A^2-3A+4I$ and $\\lambda=2$, the mapped root is $2^2-3(2)+4(1)=2$, not $2^2-3(2)=-2$.",
+          "Applying $(\\operatorname{adj} A)x=(|A|/\\lambda)x$ when $|A|=0$: if $\\lambda=0$, the quotient $0/0$ is undefined. For singular $A$ ($n\\ge 2$), instead use $\\rho(\\operatorname{adj} A)=1$ when $\\rho(A)=n-1$ (giving roots $\\mathrm{tr}(\\operatorname{adj} A)$ and $n-1$ zeros) and $\\operatorname{adj} A=O$ when $\\rho(A)\\le n-2$.",
+          "Assuming $p(0)=0$ forces $A$ to be singular: $A=I_2$ satisfies $p(A)=A^2-A=O$ with $p(0)=0$, yet $I_2$ is invertible. Only $p(0)\\neq 0$ gives a definite conclusion (that $A$ is invertible); $p(0)=0$ alone is inconclusive."
+        ]
+      }
+    },
+    {
+      "id": "Q106",
+      "number": 106,
+      "unitId": "linear-algebra",
+      "moduleId": "B",
+      "moduleTitle": "Module B — Rank, Nullity, Echelon Forms, Linear Systems & Cramer's Rule",
+      "patternId": "P07",
+      "format": "NAT",
+      "difficulty": "Exam-Standard",
+      "targetMinutes": 1.5,
+      "isHybrid": false,
+      "styleTag": "Handwritten Practice Sheet",
+      "marks": 2,
+      "negativeMarks": 0,
+      "stem": "Let $N$ be a $4 \\times 4$ real **nilpotent** matrix with $N^3 \\neq O$. Find the exact rank $\\rho(N)$. Enter the exact integer value.",
+      "options": [],
+      "answer": {
+        "display": "3",
+        "numericValue": 3,
+        "tolerance": 0.000001,
+        "rangeLabel": "Exact integer (3)",
+        "roundingRule": "Exact integer value"
+      },
+      "solution": {
+        "explanation": "For any nilpotent matrix $N$, all characteristic roots are $0$, so $\\det(N) = 0$ and $\\rho(N) \\le 3$. Ranks of powers of a nilpotent matrix drop **strictly** until hitting $O$: $\\rho(N^3) < \\rho(N^2) < \\rho(N) \\le 3$. Since $N^3 \\neq O$, we have $\\rho(N^3) \\ge 1$. The only strictly increasing sequence of $3$ integers in $\\{1, 2, 3\\}$ is $1 < 2 < 3$, forcing $\\rho(N) = 3$.",
+        "fastSteps": [
+          "For any nilpotent matrix $N$, all characteristic roots are $0$, so $\\det(N) = 0$ and $\\rho(N) \\le 3$.",
+          "Ranks of powers of a nilpotent matrix drop **strictly** until hitting $O$: $\\rho(N^3) < \\rho(N^2) < \\rho(N) \\le 3$.",
+          "Since $N^3 \\neq O$, we have $\\rho(N^3) \\ge 1$. The only strictly increasing sequence of $3$ integers in $\\{1, 2, 3\\}$ is $1 < 2 < 3$, forcing $\\rho(N) = 3$."
+        ],
+        "shortcut": "If $N \\in M_n$ is nilpotent with $N^{n-1} \\neq O$, the ranks must be $1, 2, \\dots, n-1$, so $\\rho(N) = n - 1$.",
+        "standardSteps": [
+          "Since $N$ is nilpotent, $N^k = O$ for some $k \\ge 1$, so $\\det(N) = 0$ and $\\rho(N) \\le 3$.",
+          "The chain of null spaces satisfies $N(N) \\subseteq N(N^2) \\subseteq N(N^3) \\subseteq N(N^4) = \\mathbb{R}^4$. If any inclusion were an equality, all subsequent inclusions would stabilize, contradicting $N^3 \\neq O$ and nilpotency.",
+          "Therefore the nullities strictly increase: $1 \\le \\eta(N) < \\eta(N^2) < \\eta(N^3) < \\eta(N^4) = 4$.",
+          "This forces $\\eta(N) = 1$, and by rank-nullity, $\\rho(N) = 4 - 1 = 3$."
+        ],
+        "otherApproaches": [
+          "Construct the prototype $4 \\times 4$ shift matrix $N = E_{12} + E_{23} + E_{34}$ (superdiagonal of $1$s): $N^3 = E_{14} \\neq O$, $N^4 = O$, and $\\rho(N) = 3$."
+        ],
+        "commonMistake": "Picking $\\rho(N) = 4$: impossible because every nilpotent matrix is singular ($\\det N = 0$).",
+        "commonMistakes": [
+          "Picking $\\rho(N) = 4$: impossible because every nilpotent matrix is singular ($\\det N = 0$).",
+          "Thinking $\\rho(N) = 2$ or $1$ could still give $N^3 \\neq O$: if $\\rho(N) \\le 2$, the strict drop forces $\\rho(N^2) \\le 1$ and $\\rho(N^3) = 0$, contradicting $N^3 \\neq O$."
+        ],
+        "spotItFast": "Bounds on $\\rho(AB)$, $\\rho(A+B)$, $\\rho(A^k)$, $A^TA$, nullity of $m\\times n$ matrix",
+        "spotItFastPoints": [
+          "Questions giving only sizes and ranks of $A,B,C$ (not entries) and asking for upper/lower bounds on $\\rho(AB)$, $\\rho(A+B)$, $\\rho(ABC)$, or $\\rho(A^k)$.",
+          "Conditions like $AB=O$ or $A^2=A$ asking to compare $\\rho(A)$ and $\\rho(B)$ (or $\\rho(I-A)$).",
+          "Nullity prompts for a rectangular $m\\times n$ matrix, or comparisons between $\\rho(A)$ and $\\rho(A^TA)$ / $\\rho(A^\\theta A)$."
+        ],
+        "notesRef": "Handwritten Sheet p.8 (Q12) · §§5–6",
+        "patternTrap": "Using **rows** $m$ instead of **cols** $n$ in Rank–Nullity *(CM p.15)*; assuming $\\rho(A^2)<\\rho(A)$ forces nilpotency *(CM p.13)*",
+        "patternTrapPoints": [
+          "Using the number of rows $m$ instead of columns $n$ in Rank-Nullity: nullity counts free variables in $Ax=0$, where $x\\in\\mathbb{R}^n$ has $n$ components. For example, a $3\\times 5$ matrix with $\\rho(A)=2$ has $\\eta(A)=5-2=3$, not $3-2=1$; always use $n-\\rho(A)$ for $\\eta(A)$ and $m-\\rho(A)$ only for $\\eta(A^T)$.",
+          "Assuming $\\rho(A^2)<\\rho(A)$ forces $A$ to be nilpotent: the rank can drop once and stabilize at a nonzero value. For example, $A=\\begin{bmatrix} 1 & 0 & 0 \\\\ 0 & 0 & 1 \\\\ 0 & 0 & 0 \\end{bmatrix}$ has $\\rho(A)=2$ and $\\rho(A^k)=1$ for every $k\\ge 2$; nilpotency requires $\\rho(A^n)=0$.",
+          "Assuming $\\rho(AB)=\\rho(BA)$ for square matrices: multiplication order changes rank in general. For example, $A=\\begin{bmatrix} 0 & 1 \\\\ 0 & 0 \\end{bmatrix}$ and $B=\\begin{bmatrix} 1 & 0 \\\\ 0 & 0 \\end{bmatrix}$ give $AB=O$ ($\\rho=0$) while $BA=A$ ($\\rho=1$); keep the exact order when applying Sylvester or Frobenius.",
+          "Applying $\\rho(A^TA)=\\rho(A)$ to a complex matrix: for $B=\\begin{bmatrix} 1 & 0 \\\\ i & 0 \\end{bmatrix}$, we have $\\rho(B)=1$ yet $B^TB=O$ ($\\rho=0$). Always verify whether entries are in $\\mathbb{R}$ or $\\mathbb{C}$ and use $A^\\theta A$ over $\\mathbb{C}$."
+        ]
+      }
+    },
+    {
+      "id": "Q107",
+      "number": 107,
+      "unitId": "linear-algebra",
+      "moduleId": "A",
+      "moduleTitle": "Module A — Matrix Algebra, Special Matrices, Trace, Determinants & Adjoint/Inverse",
+      "patternId": "P04",
+      "format": "NAT",
+      "difficulty": "Exam-Standard",
+      "targetMinutes": 1.5,
+      "isHybrid": false,
+      "styleTag": "Handwritten Practice Sheet",
+      "marks": 2,
+      "negativeMarks": 0,
+      "stem": "Let $A = [a_{ij}]_{4 \\times 4}$ be the real matrix defined by $a_{ij} = \\max\\{i, j\\}$ for $1 \\le i, j \\le 4$. Find $\\det(A)$. Enter the exact integer value.",
+      "options": [],
+      "answer": {
+        "display": "-4",
+        "numericValue": -4,
+        "tolerance": 0.000001,
+        "rangeLabel": "Exact integer (-4)",
+        "roundingRule": "Exact integer value"
+      },
+      "solution": {
+        "explanation": "Write out $A = \\begin{bmatrix} 1 & 2 & 3 & 4 \\\\ 2 & 2 & 3 & 4 \\\\ 3 & 3 & 3 & 4 \\\\ 4 & 4 & 4 & 4 \\end{bmatrix}$. Apply row replacements $R_i \\to R_i - R_{i+1}$ for $i = 1, 2, 3$ (none of these change $\\det(A)$ or $\\rho(A)$) to get the lower-triangular matrix $\\begin{bmatrix} -1 & 0 & 0 & 0 \\\\ -1 & -1 & 0 & 0 \\\\ -1 & -1 & -1 & 0 \\\\ 4 & 4 & 4 & 4 \\end{bmatrix}$. Multiply the diagonal entries: $\\det(A) = (-1)(-1)(-1)(4) = -4$.",
+        "fastSteps": [
+          "Write out $A = \\begin{bmatrix} 1 & 2 & 3 & 4 \\\\ 2 & 2 & 3 & 4 \\\\ 3 & 3 & 3 & 4 \\\\ 4 & 4 & 4 & 4 \\end{bmatrix}$.",
+          "Apply row replacements $R_i \\to R_i - R_{i+1}$ for $i = 1, 2, 3$ (none of these change $\\det(A)$ or $\\rho(A)$) to get the lower-triangular matrix $\\begin{bmatrix} -1 & 0 & 0 & 0 \\\\ -1 & -1 & 0 & 0 \\\\ -1 & -1 & -1 & 0 \\\\ 4 & 4 & 4 & 4 \\end{bmatrix}$.",
+          "Multiply the diagonal entries: $\\det(A) = (-1)(-1)(-1)(4) = -4$."
+        ],
+        "shortcut": "For the $n\\times n$ matrix $a_{ij} = \\max\\{i, j\\}$, $\\det(A) = (-1)^{n-1} n$. For $n = 4$, $(-1)^3 \\cdot 4 = -4$.",
+        "standardSteps": [
+          "First apply $R_1 \\to R_1 - R_2 = [-1, 0, 0, 0]$.",
+          "Next apply $R_2 \\to R_2 - R_3 = [-1, -1, 0, 0]$.",
+          "Next apply $R_3 \\to R_3 - R_4 = [-1, -1, -1, 0]$, leaving $R_4 = [4, 4, 4, 4]$ unchanged.",
+          "Since the resulting matrix is lower triangular and each row replacement $R_i \\to R_i - R_{i+1}$ preserves the determinant, $\\det(A) = (-1)^3 \\cdot 4 = -4$."
+        ],
+        "otherApproaches": [
+          "Equivalently do column replacements $C_j \\to C_j - C_{j+1}$ for $j = 1, 2, 3$ to obtain an upper-triangular matrix with diagonal $(-1, -1, -1, 4)$ and determinant $-4$."
+        ],
+        "commonMistake": "Confusing $a_{ij} = \\max\\{i, j\\}$ with $a_{ij} = \\min\\{i, j\\}$ (as in `Q28`): $\\min\\{i, j\\}$ always has determinant $+1$, whereas $\\max\\{i, j\\}$ has determinant $(-1)^{n-1} n$.",
+        "commonMistakes": [
+          "Confusing $a_{ij} = \\max\\{i, j\\}$ with $a_{ij} = \\min\\{i, j\\}$ (as in `Q28`): $\\min\\{i, j\\}$ always has determinant $+1$, whereas $\\max\\{i, j\\}$ has determinant $(-1)^{n-1} n$.",
+          "Dropping the sign $(-1)^3 = -1$ and reporting $+4$ instead of $-4$.",
+          "Note on row operations: **every** row replacement $R_i \\to R_i + cR_j$ ($j \\neq i$) preserves $\\det(A)$ and $\\rho(A)$ — not just $R_i - R_{i+1}$ (whereas row swaps negate $\\det$ and row scaling multiplies $\\det$)."
+        ],
+        "spotItFast": "Parameterized det, block zeros, swapped rows, $aI+bJ$, cyclic trace",
+        "spotItFastPoints": [
+          "Parameterized determinants, rows containing powers $(1,x,x^2)$, large rectangular zero blocks, or matrices of the form $aI+bJ$.",
+          "Trace of a product of three or more matrices where cycling brings an inverse, idempotent, or nilpotent pair together.",
+          "Real skew-symmetric matrices asking for $\\det A$ or invertibility, especially checking whether the order $n$ is odd or even."
+        ],
+        "notesRef": "Handwritten Sheet p.8 (Q13) · §3",
+        "patternTrap": "$\\mathrm{tr}(AB)=\\mathrm{tr}(A)\\mathrm{tr}(B)$ *(CM p.7)*; non-cyclic $\\mathrm{tr}(ABC)=\\mathrm{tr}(ACB)$ *(Note p.7)*; $\\det=\\prod a_{ii}$ on non-triangular matrix *(Blunder p.8)*",
+        "patternTrapPoints": [
+          "Assuming $\\mathrm{tr}(AB)=\\mathrm{tr}(A)\\mathrm{tr}(B)$: trace is additive, not multiplicative. For example, $A=B=I_2$ gives $\\mathrm{tr}(AB)=2$, whereas $\\mathrm{tr}(A)\\mathrm{tr}(B)=2\\cdot 2=4$; simplify the product or cycle factors instead.",
+          "Using a non-cyclic rearrangement such as $\\mathrm{tr}(ABC)=\\mathrm{tr}(ACB)$: only cyclic shifts preserve the trace in general. For example, with $A=\\begin{bmatrix} 0 & 1 \\\\ 0 & 0 \\end{bmatrix}$, $B=\\begin{bmatrix} 0 & 0 \\\\ 1 & 0 \\end{bmatrix}$, and $C=\\begin{bmatrix} 1 & 0 \\\\ 0 & 0 \\end{bmatrix}$, we get $\\mathrm{tr}(ABC)=1$ while $\\mathrm{tr}(ACB)=0$; shift factors strictly round-robin ($ABC\\to BCA\\to CAB$).",
+          "Computing $\\det A=\\prod a_{ii}$ on a non-triangular matrix: the product of diagonal entries equals $\\det A$ only when all entries strictly above or strictly below the diagonal are $0$. For example, $\\begin{bmatrix} 1 & 2 \\\\ 3 & 4 \\end{bmatrix}$ has diagonal product $4$, whereas $\\det=-2$; verify triangular form first.",
+          "Claiming an even-order real skew-symmetric matrix must be invertible, or dropping the exponent $n$ in $\\det(kA)=k^n\\det A$: even order only guarantees $\\det A\\ge 0$, not $>0$. For example, $O_2$ is $2\\times 2$ skew-symmetric with $\\det O_2=0$; compute the determinant directly."
+        ]
+      }
+    },
+    {
+      "id": "Q108",
+      "number": 108,
+      "unitId": "linear-algebra",
+      "moduleId": "A",
+      "moduleTitle": "Module A — Matrix Algebra, Special Matrices, Trace, Determinants & Adjoint/Inverse",
+      "patternId": "P04",
+      "format": "MCQ",
+      "difficulty": "Exam-Standard",
+      "targetMinutes": 1.5,
+      "isHybrid": false,
+      "styleTag": "Handwritten Practice Sheet",
+      "marks": 2,
+      "negativeMarks": 0.6666666666666666,
+      "stem": "For any real numbers $a, b, c, d$, evaluate the determinant $$D = \\begin{vmatrix} 1 & a & a^2 & a^3 + bcd \\\\ 1 & b & b^2 & b^3 + cda \\\\ 1 & c & c^2 & c^3 + dab \\\\ 1 & d & d^2 & d^3 + abc \\end{vmatrix}.$$",
+      "options": [
+        {
+          "label": "A",
+          "text": "$0$"
+        },
+        {
+          "label": "B",
+          "text": "$abcd$"
+        },
+        {
+          "label": "C",
+          "text": "$(a-b)(b-c)(c-d)(d-a)$"
+        },
+        {
+          "label": "D",
+          "text": "$a + b + c + d$"
+        }
+      ],
+      "answer": {
+        "display": "(A)",
+        "options": [
+          "A"
+        ]
+      },
+      "solution": {
+        "explanation": "Split the 4th column into two determinants: $D = \\det[1, a, a^2, a^3] + \\det[1, a, a^2, bcd]$. In the second determinant, multiply row 1 by $a$, row 2 by $b$, row 3 by $c$, row 4 by $d$ (and divide outside by $abcd$, assuming $abcd \\neq 0$): the 4th column becomes $[abcd, abcd, abcd, abcd]^T$. Factor out $abcd$ to get $\\det[a, a^2, a^3, 1]$. Move the column of $1$s across $3$ columns to position 1 (multiplying by $(-1)^3 = -1$): $\\det[a, a^2, a^3, 1] = -\\det[1, a, a^2, a^3]$. Hence $D = V - V = 0$. Answer: **(A)**.",
+        "fastSteps": [
+          "Split the 4th column into two determinants: $D = \\det[1, a, a^2, a^3] + \\det[1, a, a^2, bcd]$.",
+          "In the second determinant, multiply row 1 by $a$, row 2 by $b$, row 3 by $c$, row 4 by $d$ (and divide outside by $abcd$, assuming $abcd \\neq 0$): the 4th column becomes $[abcd, abcd, abcd, abcd]^T$. Factor out $abcd$ to get $\\det[a, a^2, a^3, 1]$.",
+          "Move the column of $1$s across $3$ columns to position 1 (multiplying by $(-1)^3 = -1$): $\\det[a, a^2, a^3, 1] = -\\det[1, a, a^2, a^3]$. Hence $D = V - V = 0$. Answer: **(A)**."
+        ],
+        "shortcut": "Test $a = b = c = d = 0$ (all options evaluate cleanly; if multiple options vanish, test $a = 1, b = 2, c = 3, d = 0$ — still $0$!).",
+        "standardSteps": [
+          "Let $V = \\begin{vmatrix} 1 & a & a^2 & a^3 \\\\ 1 & b & b^2 & b^3 \\\\ 1 & c & c^2 & c^3 \\\\ 1 & d & d^2 & d^3 \\end{vmatrix}$ be the $4\\times 4$ Vandermonde determinant.",
+          "By multilinearity in column 4, $D = V + W$, where $W = \\begin{vmatrix} 1 & a & a^2 & bcd \\\\ 1 & b & b^2 & cda \\\\ 1 & c & c^2 & dab \\\\ 1 & d & d^2 & abc \\end{vmatrix}$.",
+          "If any of $a, b, c, d$ is $0$ (say $a = 0$), then column 4 of $D$ is $[bcd, 0, 0, 0]^T$ and expanding along column 4 gives $-bcd \\begin{vmatrix} 1 & b & b^2 \\\\ 1 & c & c^2 \\\\ 1 & d & d^2 \\end{vmatrix}$, which cancels $V(0, b, c, d) = +bcd \\begin{vmatrix} 1 & b & b^2 \\\\ 1 & c & c^2 \\\\ 1 & d & d^2 \\end{vmatrix}$ to give $0$.",
+          "If $abcd \\neq 0$, multiplying row $i$ of $W$ by $x_i \\in \\{a,b,c,d\\}$ and factoring $abcd$ out of column 4 gives $W = \\det[a, a^2, a^3, 1] = (-1)^3 V = -V$. Thus $D = V - V = 0$ identically."
+        ],
+        "otherApproaches": [
+          "Check a non-zero test tuple with distinct entries such as $(a, b, c, d) = (1, 2, 3, 4)$: both **(B)** and **(D)** are ruled out immediately, and **(C)** is non-zero while $D = 0$."
+        ],
+        "commonMistake": "Relying solely on $a = b = c = d = 0$ in an MCQ where **all four options** **(A), (B), (C), (D)** evaluate to $0$! Always plug a test tuple with **distinct non-zero** numbers (or use the column-split proof) to separate options.",
+        "commonMistakes": [
+          "Relying solely on $a = b = c = d = 0$ in an MCQ where **all four options** **(A), (B), (C), (D)** evaluate to $0$! Always plug a test tuple with **distinct non-zero** numbers (or use the column-split proof) to separate options.",
+          "Forgetting the sign $(-1)^3 = -1$ when cyclically shifting column 4 past 3 columns to column 1, and wrongly getting $2V$ instead of $0$."
+        ],
+        "spotItFast": "Parameterized det, block zeros, swapped rows, $aI+bJ$, cyclic trace",
+        "spotItFastPoints": [
+          "Parameterized determinants, rows containing powers $(1,x,x^2)$, large rectangular zero blocks, or matrices of the form $aI+bJ$.",
+          "Trace of a product of three or more matrices where cycling brings an inverse, idempotent, or nilpotent pair together.",
+          "Real skew-symmetric matrices asking for $\\det A$ or invertibility, especially checking whether the order $n$ is odd or even."
+        ],
+        "notesRef": "Handwritten Sheet p.9 (Q14) · §3",
+        "patternTrap": "$\\mathrm{tr}(AB)=\\mathrm{tr}(A)\\mathrm{tr}(B)$ *(CM p.7)*; non-cyclic $\\mathrm{tr}(ABC)=\\mathrm{tr}(ACB)$ *(Note p.7)*; $\\det=\\prod a_{ii}$ on non-triangular matrix *(Blunder p.8)*",
+        "patternTrapPoints": [
+          "Assuming $\\mathrm{tr}(AB)=\\mathrm{tr}(A)\\mathrm{tr}(B)$: trace is additive, not multiplicative. For example, $A=B=I_2$ gives $\\mathrm{tr}(AB)=2$, whereas $\\mathrm{tr}(A)\\mathrm{tr}(B)=2\\cdot 2=4$; simplify the product or cycle factors instead.",
+          "Using a non-cyclic rearrangement such as $\\mathrm{tr}(ABC)=\\mathrm{tr}(ACB)$: only cyclic shifts preserve the trace in general. For example, with $A=\\begin{bmatrix} 0 & 1 \\\\ 0 & 0 \\end{bmatrix}$, $B=\\begin{bmatrix} 0 & 0 \\\\ 1 & 0 \\end{bmatrix}$, and $C=\\begin{bmatrix} 1 & 0 \\\\ 0 & 0 \\end{bmatrix}$, we get $\\mathrm{tr}(ABC)=1$ while $\\mathrm{tr}(ACB)=0$; shift factors strictly round-robin ($ABC\\to BCA\\to CAB$).",
+          "Computing $\\det A=\\prod a_{ii}$ on a non-triangular matrix: the product of diagonal entries equals $\\det A$ only when all entries strictly above or strictly below the diagonal are $0$. For example, $\\begin{bmatrix} 1 & 2 \\\\ 3 & 4 \\end{bmatrix}$ has diagonal product $4$, whereas $\\det=-2$; verify triangular form first.",
+          "Claiming an even-order real skew-symmetric matrix must be invertible, or dropping the exponent $n$ in $\\det(kA)=k^n\\det A$: even order only guarantees $\\det A\\ge 0$, not $>0$. For example, $O_2$ is $2\\times 2$ skew-symmetric with $\\det O_2=0$; compute the determinant directly."
+        ]
+      }
+    },
+    {
+      "id": "Q109",
+      "number": 109,
+      "unitId": "linear-algebra",
+      "moduleId": "C",
+      "moduleTitle": "Module C — Characteristic Roots, Characteristic Vectors & Cayley–Hamilton Theorem",
+      "patternId": "P11",
+      "format": "NAT",
+      "difficulty": "Core",
+      "targetMinutes": 1,
+      "isHybrid": false,
+      "styleTag": "Handwritten Practice Sheet",
+      "marks": 1,
+      "negativeMarks": 0,
+      "stem": "Let $A$ be a $3 \\times 3$ real matrix with $A^2 = A$ and $\\mathrm{tr}(A) = 2$. Find $|A - 2I_3|$. Enter the exact integer value.",
+      "options": [],
+      "answer": {
+        "display": "-2",
+        "numericValue": -2,
+        "tolerance": 0.000001,
+        "rangeLabel": "Exact integer (-2)",
+        "roundingRule": "Exact integer value"
+      },
+      "solution": {
+        "explanation": "Since $A$ is idempotent ($A^2 = A$), every characteristic root of $A$ is either $0$ or $1$. Since $\\mathrm{tr}(A) = 2$, the sum of the $3$ roots is $2$, so the roots of $A$ are $1, 1, 0$. Shift by $-2$: the roots of $A - 2I_3$ are $-1, -1, -2$. Their product is $|A - 2I_3| = (-1)(-1)(-2) = -2$.",
+        "fastSteps": [
+          "Since $A$ is idempotent ($A^2 = A$), every characteristic root of $A$ is either $0$ or $1$.",
+          "Since $\\mathrm{tr}(A) = 2$, the sum of the $3$ roots is $2$, so the roots of $A$ are $1, 1, 0$.",
+          "Shift by $-2$: the roots of $A - 2I_3$ are $-1, -1, -2$. Their product is $|A - 2I_3| = (-1)(-1)(-2) = -2$."
+        ],
+        "shortcut": "For any $n\\times n$ idempotent matrix $A$ of trace $r$: $|A - cI_n| = (1 - c)^r (-c)^{n - r}$. Here $(1-2)^2 (-2)^1 = (1)(-2) = -2$.",
+        "standardSteps": [
+          "Pick a concrete $3 \\times 3$ real matrix satisfying $A^2 = A$ and $\\mathrm{tr}(A) = 2$: take $A = \\mathrm{diag}(1, 1, 0)$.",
+          "Compute $A - 2I_3 = \\mathrm{diag}(1 - 2, 1 - 2, 0 - 2) = \\mathrm{diag}(-1, -1, -2)$.",
+          "Take the determinant: $|A - 2I_3| = (-1)(-1)(-2) = -2$."
+        ],
+        "otherApproaches": [
+          "Evaluate the characteristic polynomial $p_A(\\lambda) = \\lambda(\\lambda - 1)^2$ at $\\lambda = 2$: $|2I_3 - A| = 2(1)^2 = 2$, and multiply by $(-1)^3 = -1$ to get $|A - 2I_3| = -2$."
+        ],
+        "commonMistake": "Reporting $+2$ instead of $-2$ by computing $|2I_3 - A|$ instead of $|A - 2I_3|$ (remember $|A - 2I_3| = (-1)^n |2I_3 - A|$ with $n = 3$ odd!).",
+        "commonMistakes": [
+          "Reporting $+2$ instead of $-2$ by computing $|2I_3 - A|$ instead of $|A - 2I_3|$ (remember $|A - 2I_3| = (-1)^n |2I_3 - A|$ with $n = 3$ odd!).",
+          "Assuming $A$ is invertible and writing $|A| = 1$: since $\\mathrm{tr}(A) = 2 < 3$, one root is $0$ and $|A| = 0$."
+        ],
+        "spotItFast": "$\\det(f(A))$, $\\mathrm{tr}(A^k)$, $A^{-1}B$ vs $BA^{-1}$, $A^3-2A^2+3A-5I=O$",
+        "spotItFastPoints": [
+          "Problems asking for $\\det(f(A))$, $\\mathrm{tr}(f(A))$, or characteristic roots of $A^{-1}$ and $\\operatorname{adj} A$ from the roots of $A$.",
+          "Comparing characteristic polynomials, traces, or determinants of $AB$ vs. $BA$, or of $A^{-1}B$ vs. $BA^{-1}$.",
+          "Matrix equations like $A^3-2A^2+3A-5I=O$ asking for possible characteristic roots, invertibility, or an expression for $A^{-1}$."
+        ],
+        "notesRef": "Handwritten Sheet p.9 (Q16) · §2, §8",
+        "patternTrap": "Treating $p(A)=O$ as char poly or forcing all roots of $p$ to occur *(CM p.22)*; forgetting $I\\to 1$ *(Note p.20)*",
+        "patternTrapPoints": [
+          "Treating an annihilating equation $p(A)=O$ as the characteristic polynomial or forcing every root of $p$ to occur: the characteristic roots of $A$ are only a subset of the roots of $p$. For example, $A=I_2$ satisfies $A^2-A=O$, yet its characteristic roots are $1,1$ (not $0,1$); conclude only that each $\\lambda$ satisfies $p(\\lambda)=0$.",
+          "Forgetting that $I$ maps to $1$ inside $f(A)\\to f(\\lambda)$: dropping the constant term produces the wrong mapped root. For example, for $f(A)=A^2-3A+4I$ and $\\lambda=2$, the mapped root is $2^2-3(2)+4(1)=2$, not $2^2-3(2)=-2$.",
+          "Applying $(\\operatorname{adj} A)x=(|A|/\\lambda)x$ when $|A|=0$: if $\\lambda=0$, the quotient $0/0$ is undefined. For singular $A$ ($n\\ge 2$), instead use $\\rho(\\operatorname{adj} A)=1$ when $\\rho(A)=n-1$ (giving roots $\\mathrm{tr}(\\operatorname{adj} A)$ and $n-1$ zeros) and $\\operatorname{adj} A=O$ when $\\rho(A)\\le n-2$.",
+          "Assuming $p(0)=0$ forces $A$ to be singular: $A=I_2$ satisfies $p(A)=A^2-A=O$ with $p(0)=0$, yet $I_2$ is invertible. Only $p(0)\\neq 0$ gives a definite conclusion (that $A$ is invertible); $p(0)=0$ alone is inconclusive."
+        ]
+      }
+    },
+    {
+      "id": "Q110",
+      "number": 110,
+      "unitId": "linear-algebra",
+      "moduleId": "C",
+      "moduleTitle": "Module C — Characteristic Roots, Characteristic Vectors & Cayley–Hamilton Theorem",
+      "patternId": "P14",
+      "format": "NAT",
+      "difficulty": "Core",
+      "targetMinutes": 1,
+      "isHybrid": false,
+      "styleTag": "Handwritten Practice Sheet",
+      "marks": 1,
+      "negativeMarks": 0,
+      "stem": "Let $A$ be a $3 \\times 3$ real matrix satisfying $A^3 = I_3$ and $\\mathrm{tr}(A) = 0$. Find $\\mathrm{tr}(A^{2025})$. Enter the exact integer value.",
+      "options": [],
+      "answer": {
+        "display": "3",
+        "numericValue": 3,
+        "tolerance": 0.000001,
+        "rangeLabel": "Exact integer (3)",
+        "roundingRule": "Exact integer value"
+      },
+      "solution": {
+        "explanation": "Check if $3$ divides $2025$: digit sum is $2 + 0 + 2 + 5 = 9$, so $2025 = 3 \\times 675$. Therefore $A^{2025} = (A^3)^{675} = I_3^{675} = I_3$. Take the trace: $\\mathrm{tr}(A^{2025}) = \\mathrm{tr}(I_3) = 3$.",
+        "fastSteps": [
+          "Check if $3$ divides $2025$: digit sum is $2 + 0 + 2 + 5 = 9$, so $2025 = 3 \\times 675$.",
+          "Therefore $A^{2025} = (A^3)^{675} = I_3^{675} = I_3$.",
+          "Take the trace: $\\mathrm{tr}(A^{2025}) = \\mathrm{tr}(I_3) = 3$."
+        ],
+        "shortcut": "When $A^3 = I_n$ and $3 \\mid k$, $A^k = I_n$ instantly — no eigenvalues even needed!",
+        "standardSteps": [
+          "From $A^3 = I_3$, every characteristic root satisfies $\\lambda^3 = 1$, so $\\lambda \\in \\{1, \\omega, \\omega^2\\}$ where $\\omega^3 = 1$ and $1 + \\omega + \\omega^2 = 0$.",
+          "Because $A$ is real (non-real roots come in conjugate pairs) and $\\mathrm{tr}(A) = 0$, the roots of $A$ must be $1, \\omega, \\omega^2$.",
+          "The characteristic roots of $A^{2025}$ are $1^{2025}, \\omega^{2025}, \\omega^{4050}$. Since $2025 = 3 \\times 675$, we get $\\omega^{2025} = (\\omega^3)^{675} = 1$ and $\\omega^{4050} = (\\omega^3)^{1350} = 1$.",
+          "Thus $\\mathrm{tr}(A^{2025}) = 1 + 1 + 1 = 3$."
+        ],
+        "otherApproaches": [
+          "Notice the digit-sum divisibility rule for $3$ quickly checks $2025 \\equiv 0 \\pmod 3$, reducing any $A^k$ with $k = 3q + r$ directly to $A^r$."
+        ],
+        "commonMistake": "Forgetting that $\\mathrm{tr}(I_3) = 3$ (writing $1$ instead of $3$ after reducing $A^{2025} = I_3$).",
+        "commonMistakes": [
+          "Forgetting that $\\mathrm{tr}(I_3) = 3$ (writing $1$ instead of $3$ after reducing $A^{2025} = I_3$).",
+          "Thinking $\\mathrm{tr}(A) = 0$ forces $\\mathrm{tr}(A^{2025}) = 0$: traces of powers do not stay zero when $\\omega^k = 1$ collapses all three cube roots of unity to $1$."
+        ],
+        "spotItFast": "\"Express $A^{-1}$ or $A^{10}$ in terms of $A, I$\", $\\mathrm{tr}(A^k)$, remainder poly",
+        "spotItFastPoints": [
+          "Prompts asking to \"express $A^{-1}$, $A^5$, or $A^{10}$ in terms of $A$ and $I$\" (or $A^2,A,I$ for a $3\\times 3$ matrix).",
+          "High-degree matrix polynomials $f(A)$ where dividing $f(x)$ by the characteristic polynomial leaves a small-degree remainder $r(x)$.",
+          "Questions requesting $\\mathrm{tr}(A^k)$ or simplifying a linear combination of consecutive powers of $A$."
+        ],
+        "notesRef": "Handwritten Sheet p.9 (Q17) · §§8–9",
+        "patternTrap": "Sign error in $a_0$; applying C–H to get $A^{-1}$ when $|A|=0$",
+        "patternTrapPoints": [
+          "Making a sign error with the constant term $a_0$ when solving for $A^{-1}$: for $A=\\begin{bmatrix} 2 & 1 \\\\ 1 & 2 \\end{bmatrix}$, $p(\\lambda)=\\lambda^2-4\\lambda+3$, giving $A^{-1}=-\\frac{1}{3}(A-4I)=\\frac{1}{3}(4I-A)$. Always multiply your candidate $A^{-1}$ back by $A$ to verify the product equals $I$.",
+          "Applying Cayley-Hamilton to find $A^{-1}$ when $|A|=0$: if $a_0=0$, dividing by $a_0$ is invalid because $A^{-1}$ does not exist. For example, $A=\\begin{bmatrix} 1 & 1 \\\\ 1 & 1 \\end{bmatrix}$ satisfies $A^2-2A=O$ with $a_0=0$; verify $|A|\\neq 0$ before rearranging for $A^{-1}$.",
+          "Dropping $I$ on the constant term of $r(A)$, or forgetting to differentiate at a repeated root: if $r(x)=3x-5$, then $f(A)=3A-5I$ (not $3A-5$). And if $\\lambda_0$ is a double root of $p(x)$, you must also apply $f'(\\lambda_0)=r'(\\lambda_0)$ to determine both coefficients of $r(x)$."
+        ]
+      }
+    },
+    {
+      "id": "Q111",
+      "number": 111,
+      "unitId": "linear-algebra",
+      "moduleId": "C",
+      "moduleTitle": "Module C — Characteristic Roots, Characteristic Vectors & Cayley–Hamilton Theorem",
+      "patternId": "P11",
+      "format": "NAT",
+      "difficulty": "Core",
+      "targetMinutes": 1,
+      "isHybrid": false,
+      "styleTag": "Handwritten Practice Sheet",
+      "marks": 1,
+      "negativeMarks": 0,
+      "stem": "Let $A$ be a $3 \\times 3$ matrix with characteristic roots $1, 2, 3$. Find $\\mathrm{tr}(\\operatorname{adj} A)$. Enter the exact integer value.",
+      "options": [],
+      "answer": {
+        "display": "11",
+        "numericValue": 11,
+        "tolerance": 0.000001,
+        "rangeLabel": "Exact integer (11)",
+        "roundingRule": "Exact integer value"
+      },
+      "solution": {
+        "explanation": "Since all roots are non-zero, $|A| = 1 \\cdot 2 \\cdot 3 = 6$ and $A\\operatorname{adj}(A) = |A|I_3 \\implies \\operatorname{adj}(A) = 6A^{-1}$. The roots of $A^{-1}$ are $1, \\frac{1}{2}, \\frac{1}{3}$, so the roots of $\\operatorname{adj}(A) = 6A^{-1}$ are $6, 3, 2$. Sum the roots: $\\mathrm{tr}(\\operatorname{adj} A) = 6 + 3 + 2 = 11$.",
+        "fastSteps": [
+          "Since all roots are non-zero, $|A| = 1 \\cdot 2 \\cdot 3 = 6$ and $A\\operatorname{adj}(A) = |A|I_3 \\implies \\operatorname{adj}(A) = 6A^{-1}$.",
+          "The roots of $A^{-1}$ are $1, \\frac{1}{2}, \\frac{1}{3}$, so the roots of $\\operatorname{adj}(A) = 6A^{-1}$ are $6, 3, 2$.",
+          "Sum the roots: $\\mathrm{tr}(\\operatorname{adj} A) = 6 + 3 + 2 = 11$."
+        ],
+        "shortcut": "For any $3\\times 3$ matrix with roots $\\lambda_1, \\lambda_2, \\lambda_3$, $\\mathrm{tr}(\\operatorname{adj} A) = \\lambda_1\\lambda_2 + \\lambda_2\\lambda_3 + \\lambda_3\\lambda_1$. Here $2 + 6 + 3 = 11$.",
+        "standardSteps": [
+          "Take the diagonal representative $A = \\mathrm{diag}(1, 2, 3)$ (trace and determinant of $\\operatorname{adj} A$ are similarity invariants).",
+          "Compute the three diagonal cofactors: $C_{11} = 2 \\cdot 3 = 6$, $C_{22} = 1 \\cdot 3 = 3$, and $C_{33} = 1 \\cdot 2 = 2$.",
+          "Thus $\\operatorname{adj}(A) = \\mathrm{diag}(6, 3, 2)$ and $\\mathrm{tr}(\\operatorname{adj} A) = 6 + 3 + 2 = 11$."
+        ],
+        "otherApproaches": [
+          "Read off the coefficient $S_2$ of $\\lambda$ in the characteristic polynomial $(\\lambda - 1)(\\lambda - 2)(\\lambda - 3) = \\lambda^3 - 6\\lambda^2 + 11\\lambda - 6$, which equals $\\mathrm{tr}(\\operatorname{adj} A) = 11$."
+        ],
+        "commonMistake": "Taking the trace of $A^{-1}$ ($1 + \\frac{1}{2} + \\frac{1}{3} = \\frac{11}{6}$) and forgetting to multiply by $|A| = 6$.",
+        "commonMistakes": [
+          "Taking the trace of $A^{-1}$ ($1 + \\frac{1}{2} + \\frac{1}{3} = \\frac{11}{6}$) and forgetting to multiply by $|A| = 6$.",
+          "Computing $|A| = 6$ instead of the pairwise-product sum $S_2 = 11$."
+        ],
+        "spotItFast": "$\\det(f(A))$, $\\mathrm{tr}(A^k)$, $A^{-1}B$ vs $BA^{-1}$, $A^3-2A^2+3A-5I=O$",
+        "spotItFastPoints": [
+          "Problems asking for $\\det(f(A))$, $\\mathrm{tr}(f(A))$, or characteristic roots of $A^{-1}$ and $\\operatorname{adj} A$ from the roots of $A$.",
+          "Comparing characteristic polynomials, traces, or determinants of $AB$ vs. $BA$, or of $A^{-1}B$ vs. $BA^{-1}$.",
+          "Matrix equations like $A^3-2A^2+3A-5I=O$ asking for possible characteristic roots, invertibility, or an expression for $A^{-1}$."
+        ],
+        "notesRef": "Handwritten Sheet p.10 (Q18) · §4, §8",
+        "patternTrap": "Treating $p(A)=O$ as char poly or forcing all roots of $p$ to occur *(CM p.22)*; forgetting $I\\to 1$ *(Note p.20)*",
+        "patternTrapPoints": [
+          "Treating an annihilating equation $p(A)=O$ as the characteristic polynomial or forcing every root of $p$ to occur: the characteristic roots of $A$ are only a subset of the roots of $p$. For example, $A=I_2$ satisfies $A^2-A=O$, yet its characteristic roots are $1,1$ (not $0,1$); conclude only that each $\\lambda$ satisfies $p(\\lambda)=0$.",
+          "Forgetting that $I$ maps to $1$ inside $f(A)\\to f(\\lambda)$: dropping the constant term produces the wrong mapped root. For example, for $f(A)=A^2-3A+4I$ and $\\lambda=2$, the mapped root is $2^2-3(2)+4(1)=2$, not $2^2-3(2)=-2$.",
+          "Applying $(\\operatorname{adj} A)x=(|A|/\\lambda)x$ when $|A|=0$: if $\\lambda=0$, the quotient $0/0$ is undefined. For singular $A$ ($n\\ge 2$), instead use $\\rho(\\operatorname{adj} A)=1$ when $\\rho(A)=n-1$ (giving roots $\\mathrm{tr}(\\operatorname{adj} A)$ and $n-1$ zeros) and $\\operatorname{adj} A=O$ when $\\rho(A)\\le n-2$.",
+          "Assuming $p(0)=0$ forces $A$ to be singular: $A=I_2$ satisfies $p(A)=A^2-A=O$ with $p(0)=0$, yet $I_2$ is invertible. Only $p(0)\\neq 0$ gives a definite conclusion (that $A$ is invertible); $p(0)=0$ alone is inconclusive."
+        ]
+      }
+    },
+    {
+      "id": "Q112",
+      "number": 112,
+      "unitId": "linear-algebra",
+      "moduleId": "C",
+      "moduleTitle": "Module C — Characteristic Roots, Characteristic Vectors & Cayley–Hamilton Theorem",
+      "patternId": "P10",
+      "format": "MCQ",
+      "difficulty": "Exam-Standard",
+      "targetMinutes": 1.5,
+      "isHybrid": false,
+      "styleTag": "Handwritten Practice Sheet",
+      "marks": 2,
+      "negativeMarks": 0.6666666666666666,
+      "stem": "Let $\\omega = e^{2\\pi i/3}$ be a non-real cube root of unity. What are the characteristic roots of the $3 \\times 3$ circulant matrix $$C = \\begin{bmatrix} 1 & 2 & 3 \\\\ 3 & 1 & 2 \\\\ 2 & 3 & 1 \\end{bmatrix}?$$",
+      "options": [
+        {
+          "label": "A",
+          "text": "$6,\\ 1 + 2\\omega + 3\\omega^2,\\ 1 + 2\\omega^2 + 3\\omega$"
+        },
+        {
+          "label": "B",
+          "text": "$6,\\ 1 + 2\\omega + 3\\omega^2,\\ 1 - 2\\omega - 3\\omega^2$"
+        },
+        {
+          "label": "C",
+          "text": "$6,\\ -3,\\ 0$"
+        },
+        {
+          "label": "D",
+          "text": "$3,\\ 1 + 2\\omega + 3\\omega^2,\\ 1 + 2\\omega^2 + 3\\omega$"
+        }
+      ],
+      "answer": {
+        "display": "(A)",
+        "options": [
+          "A"
+        ]
+      },
+      "solution": {
+        "explanation": "Write $C = I + 2P + 3P^2$, where the cyclic shift matrix $P = \\begin{bmatrix} 0 & 1 & 0 \\\\ 0 & 0 & 1 \\\\ 1 & 0 & 0 \\end{bmatrix}$ satisfies $P^3 = I_3$. The characteristic roots of $P$ are $1, \\omega, \\omega^2$ (since $\\lambda^3 - 1 = 0$). Apply spectral mapping $f(P) = I + 2P + 3P^2$: the roots of $C$ are $1 + 2(1) + 3(1)^2 = 6$, $1 + 2\\omega + 3\\omega^2$, and $1 + 2\\omega^2 + 3\\omega^4 = 1 + 2\\omega^2 + 3\\omega$. Answer: **(A)**.",
+        "fastSteps": [
+          "Write $C = I + 2P + 3P^2$, where the cyclic shift matrix $P = \\begin{bmatrix} 0 & 1 & 0 \\\\ 0 & 0 & 1 \\\\ 1 & 0 & 0 \\end{bmatrix}$ satisfies $P^3 = I_3$.",
+          "The characteristic roots of $P$ are $1, \\omega, \\omega^2$ (since $\\lambda^3 - 1 = 0$).",
+          "Apply spectral mapping $f(P) = I + 2P + 3P^2$: the roots of $C$ are $1 + 2(1) + 3(1)^2 = 6$, $1 + 2\\omega + 3\\omega^2$, and $1 + 2\\omega^2 + 3\\omega^4 = 1 + 2\\omega^2 + 3\\omega$. Answer: **(A)**."
+        ],
+        "shortcut": "For any $3\\times 3$ circulant with first row $(a, b, c)$, the characteristic roots are $a + b\\zeta + c\\zeta^2$ for $\\zeta \\in \\{1, \\omega, \\omega^2\\}$.",
+        "standardSteps": [
+          "Compute $\\mathrm{tr}(C) = 1 + 1 + 1 = 3$.",
+          "Compute the sum of $2\\times 2$ principal minors: each principal minor is $\\begin{vmatrix} 1 & 2 \\\\ 3 & 1 \\end{vmatrix} = 1 - 6 = -5$ (check: $(1,2)$ minor is $-5$, $(1,3)$ minor is $1 - 6 = -5$, $(2,3)$ minor is $1 - 6 = -5$), so $S_2 = -15$.",
+          "Compute $\\det(C) = 1(1 - 6) - 2(3 - 4) + 3(9 - 2) = -5 + 2 + 21 = 18$.",
+          "Characteristic equation: $\\lambda^3 - 3\\lambda^2 - 15\\lambda - 18 = 0$. Factor out $(\\lambda - 6)$ (since every row sums to $6$): $(\\lambda - 6)(\\lambda^2 + 3\\lambda + 3) = 0$.",
+          "Solve $\\lambda^2 + 3\\lambda + 3 = 0$: $\\lambda = \\frac{-3 \\pm i\\sqrt{3}}{2}$, which equals $1 + 2\\omega + 3\\omega^2$ and $1 + 2\\omega^2 + 3\\omega$ (since $\\omega + \\omega^2 = -1$). Answer: **(A)**."
+        ],
+        "otherApproaches": [
+          "Verify the sum of the two complex roots: $(1 + 2\\omega + 3\\omega^2) + (1 + 2\\omega^2 + 3\\omega) = 2 + 5(\\omega + \\omega^2) = 2 - 5 = -3$, so total sum $= 6 - 3 = 3 = \\mathrm{tr}(C)$."
+        ],
+        "commonMistake": "Forgetting to reduce $\\omega^4 = \\omega^3 \\cdot \\omega = \\omega$ when substituting $\\zeta = \\omega^2$ into $1 + 2\\zeta + 3\\zeta^2$.",
+        "commonMistakes": [
+          "Forgetting to reduce $\\omega^4 = \\omega^3 \\cdot \\omega = \\omega$ when substituting $\\zeta = \\omega^2$ into $1 + 2\\zeta + 3\\zeta^2$.",
+          "Confusing the row-sum root $1 + 2 + 3 = 6$ with $\\mathrm{tr}(C) = 3$: the constant row sum is a root, not the trace."
+        ],
+        "spotItFast": "$3\\times 3$ with missing $\\lambda$, equal row sums, block zeros, circulant",
+        "spotItFastPoints": [
+          "A $3\\times 3$ matrix with one or two obvious characteristic roots (such as a row-sum root) asking for the remaining root via $\\mathrm{tr}(A)$ or $|A|$.",
+          "Block triangular structures with a large corner block of zeros, or cyclic $3\\times 3$ matrices formed from permutations of $(a,b,c)$.",
+          "Questions asking for the sum or product of characteristic roots, or the coefficients of $\\lambda^2$, $\\lambda$, and $\\lambda^0$ in the characteristic polynomial."
+        ],
+        "notesRef": "Handwritten Sheet pp.10–11 (Q22) · §8",
+        "patternTrap": "Row-reducing $A$ before finding $\\mathrm{tr}(A)$ or $\\lambda$ *(CM p.20)*; assuming row sum $s$ is largest $|\\lambda|$ with negative entries *(CM p.21)*",
+        "patternTrapPoints": [
+          "Row-reducing $A$ before reading off $\\mathrm{tr}(A)$ or characteristic roots: elementary row operations destroy both trace and characteristic roots. For example, $A=\\begin{bmatrix} 1 & 2 \\\\ 2 & 1 \\end{bmatrix}$ has $\\lambda=3,-1$ ($\\mathrm{tr}=2$), while applying $R_2\\to R_2-2R_1$ yields $\\begin{bmatrix} 1 & 2 \\\\ 0 & -3 \\end{bmatrix}$ with diagonal entries $1,-3$ ($\\mathrm{tr}=-2$); only similarity $P^{-1}AP$ preserves characteristic roots.",
+          "Assuming a constant row sum $s$ is the largest $|\\lambda|$ when entries can be negative: dominance of $s$ requires nonnegative entries. For example, $A=\\begin{bmatrix} 1 & -3 \\\\ -3 & 1 \\end{bmatrix}$ has row sum $s=-2$ (a root), yet its other root is $\\lambda=4$ with $|4|>|-2|$; always find all remaining roots.",
+          "Getting the alternating signs wrong in the $3\\times 3$ characteristic equation: in $\\lambda^3-\\mathrm{tr}(A)\\lambda^2+(\\sum M_{ii})\\lambda-|A|=0$, the middle $\\lambda$ term has a **plus** sign while the $\\lambda^2$ and constant terms have **minus** signs. Double-check by verifying $\\prod \\lambda_i = |A|$ and $\\sum \\lambda_i = \\mathrm{tr}(A)$."
+        ]
+      }
+    },
+    {
+      "id": "Q113",
+      "number": 113,
+      "unitId": "linear-algebra",
+      "moduleId": "B",
+      "moduleTitle": "Module B — Rank, Nullity, Echelon Forms, Linear Systems & Cramer's Rule",
+      "patternId": "P09",
+      "format": "NAT",
+      "difficulty": "Core",
+      "targetMinutes": 1.5,
+      "isHybrid": false,
+      "styleTag": "Handwritten Practice Sheet",
+      "marks": 1,
+      "negativeMarks": 0,
+      "stem": "Consider the linear system $$\\begin{aligned} x + y + z &= 6, \\\\ x + 2y + 3z &= 14, \\\\ x + 4y + 9z &= 36. \\end{aligned}$$ If $D$ is the determinant of the coefficient matrix and $D_y$ is the determinant obtained by replacing the second column with the right-hand side, find $D_y / D$. Enter the exact integer value.",
+      "options": [],
+      "answer": {
+        "display": "2",
+        "numericValue": 2,
+        "tolerance": 0.000001,
+        "rangeLabel": "Exact integer (2)",
+        "roundingRule": "Exact integer value"
+      },
+      "solution": {
+        "explanation": "By Cramer’s rule, $D_y / D$ is simply the value of **$y$** in the unique solution. Spot the small integer solution $(x, y, z) = (1, 2, 3)$: $1 + 2 + 3 = 6$, $1 + 4 + 9 = 14$, and $1 + 8 + 27 = 36$ (sum of $k$-th powers of $1, 2, 3$!). Since $D \\neq 0$ (Vandermonde with distinct nodes $1, 2, 3$), the solution is unique, so $D_y / D = y = 2$.",
+        "fastSteps": [
+          "By Cramer’s rule, $D_y / D$ is simply the value of **$y$** in the unique solution.",
+          "Spot the small integer solution $(x, y, z) = (1, 2, 3)$: $1 + 2 + 3 = 6$, $1 + 4 + 9 = 14$, and $1 + 8 + 27 = 36$ (sum of $k$-th powers of $1, 2, 3$!).",
+          "Since $D \\neq 0$ (Vandermonde with distinct nodes $1, 2, 3$), the solution is unique, so $D_y / D = y = 2$."
+        ],
+        "shortcut": "Always notice whether $D_y/D$ is just asking for $y$ in Cramer’s rule — if you can spot the solution (here $1, 2, 3$), verify $D \\neq 0$ and skip computing $D_y$!",
+        "standardSteps": [
+          "Compute the Vandermonde coefficient determinant: $D = \\begin{vmatrix} 1 & 1 & 1 \\\\ 1 & 2 & 3 \\\\ 1 & 4 & 9 \\end{vmatrix} = (2-1)(3-1)(3-2) = 1 \\cdot 2 \\cdot 1 = 2 \\neq 0$.",
+          "Replace column 2 with the RHS $[6, 14, 36]^T$ to form $D_y = \\begin{vmatrix} 1 & 6 & 1 \\\\ 1 & 14 & 3 \\\\ 1 & 36 & 9 \\end{vmatrix}$.",
+          "Expand $D_y$ along the first row: $1(14 \\cdot 9 - 36 \\cdot 3) - 6(9 - 3) + 1(36 - 14) = 1(126 - 108) - 6(6) + 22 = 18 - 36 + 22 = 4$.",
+          "Divide: $D_y / D = \\frac{4}{2} = 2$."
+        ],
+        "otherApproaches": [
+          "Apply row elimination $R_2 \\to R_2 - R_1$ and $R_3 \\to R_3 - R_1$ to get $y + 2z = 8$ and $3y + 8z = 30$, giving $2z = 6 \\implies z = 3$ and $y = 2$."
+        ],
+        "commonMistake": "Replacing column **1** (giving $x = 1$) or column **3** (giving $z = 3$) instead of column **2** for $D_y$.",
+        "commonMistakes": [
+          "Replacing column **1** (giving $x = 1$) or column **3** (giving $z = 3$) instead of column **2** for $D_y$.",
+          "Sign error on the middle cofactor $-6(9 - 3) = -36$ when expanding $D_y$ along the first row."
+        ],
+        "spotItFast": "\"Using Cramer's rule\", asking single component $x_k$ of $Ax=b$, $D=0$ with $D_j=0$",
+        "spotItFastPoints": [
+          "Problems explicitly referencing Cramer's rule or requesting just one coordinate $x_k$ of a small $2\\times 2$ or $3\\times 3$ system.",
+          "True/false questions asserting that $D=D_1=D_2=D_3=0$ implies infinitely many solutions.",
+          "Quick inconsistency checks where $D=0$ and a single nonzero $D_j$ settles the question immediately."
+        ],
+        "notesRef": "Handwritten Sheet p.12 (Q23) · Syllabus §3 + §7",
+        "patternTrap": "Assuming $D=D_1=D_2=D_3=0 \\Rightarrow \\infty$ solutions (false! parallel distinct planes give all $D_j=0$ yet inconsistent!)",
+        "patternTrapPoints": [
+          "Assuming $D=D_1=D_2=D_3=0 \\implies$ infinitely many solutions: three distinct parallel planes have all determinants equal to $0$ yet never intersect. For example, $x+y+z=1$, $x+y+z=2$, $x+y+z=3$ gives $D=D_1=D_2=D_3=0$ while $\\rho(A)=1<\\rho(A\\mid b)=2$ (inconsistent); always run row reduction on $[A\\mid b]$ when $D=0$.",
+          "Replacing a row of $A$ instead of a column with $b$ when computing $D_j$: Cramer's rule strictly replaces column $j$. Replacing row $j$ mixes coefficients of different variables and produces wrong values for $x_j$.",
+          "Assuming $D=D_1=D_2=0$ guarantees infinitely many solutions for $n=2$ without checking $A$: if $A=O_2$, then $0x+0y=1$, $0x+0y=2$ has $D=D_1=D_2=0$ yet is inconsistent. Verify $\\rho(A)=\\rho(A\\mid b)$ whenever $D=0$."
+        ]
+      }
+    },
+    {
+      "id": "Q114",
+      "number": 114,
+      "unitId": "linear-algebra",
+      "moduleId": "C",
+      "moduleTitle": "Module C — Characteristic Roots, Characteristic Vectors & Cayley–Hamilton Theorem",
+      "patternId": "P14",
+      "format": "MCQ",
+      "difficulty": "Core",
+      "targetMinutes": 1,
+      "isHybrid": false,
+      "styleTag": "Handwritten Practice Sheet",
+      "marks": 1,
+      "negativeMarks": 0.3333333333333333,
+      "stem": "Let $A$ be a $2 \\times 2$ real matrix with $\\mathrm{tr}(A) = 0$ and $\\det(A) = 1$. Then $A^{2026}$ is equal to:",
+      "options": [
+        {
+          "label": "A",
+          "text": "$I_2$"
+        },
+        {
+          "label": "B",
+          "text": "$-I_2$"
+        },
+        {
+          "label": "C",
+          "text": "$A$"
+        },
+        {
+          "label": "D",
+          "text": "$-A$"
+        }
+      ],
+      "answer": {
+        "display": "(B)",
+        "options": [
+          "B"
+        ]
+      },
+      "solution": {
+        "explanation": "Write the characteristic equation for a $2\\times 2$ matrix: $\\lambda^2 - \\mathrm{tr}(A)\\lambda + \\det(A) = 0 \\implies \\lambda^2 + 1 = 0$. By Cayley–Hamilton, $A^2 + I_2 = O \\implies A^2 = -I_2$ (just like $i^2 = -1$ and $i^4 = 1$). Compute $A^{2026} = (A^2)^{1013} = (-I_2)^{1013} = -I_2$ (since $1013$ is odd). Answer: **(B)**.",
+        "fastSteps": [
+          "Write the characteristic equation for a $2\\times 2$ matrix: $\\lambda^2 - \\mathrm{tr}(A)\\lambda + \\det(A) = 0 \\implies \\lambda^2 + 1 = 0$.",
+          "By Cayley–Hamilton, $A^2 + I_2 = O \\implies A^2 = -I_2$ (just like $i^2 = -1$ and $i^4 = 1$).",
+          "Compute $A^{2026} = (A^2)^{1013} = (-I_2)^{1013} = -I_2$ (since $1013$ is odd). Answer: **(B)**."
+        ],
+        "shortcut": "For any $2\\times 2$ matrix with $\\mathrm{tr} = 0$ and $\\det = 1$, $A^2 = -I_2$ and $A^4 = I_2$ — so reduce the exponent mod $4$: $2026 \\equiv 2 \\pmod 4 \\implies A^2 = -I_2$.",
+        "standardSteps": [
+          "Take the prototype rotation matrix $A = \\begin{bmatrix} 0 & -1 \\\\ 1 & 0 \\end{bmatrix}$, which has $\\mathrm{tr}(A) = 0$ and $\\det(A) = 1$.",
+          "Compute $A^2 = \\begin{bmatrix} -1 & 0 \\\\ 0 & -1 \\end{bmatrix} = -I_2$, and $A^4 = (-I_2)^2 = I_2$.",
+          "Write $2026 = 4(506) + 2$, so $A^{2026} = (A^4)^{506} A^2 = I_2 \\cdot (-I_2) = -I_2$, option **(B)**."
+        ],
+        "otherApproaches": [
+          "Use characteristic roots $\\lambda = \\pm i$: $(\\pm i)^{2026} = (i^2)^{1013} = (-1)^{1013} = -1$. Since $\\pm i$ are distinct, $A$ is similar (over $\\mathbb{C}$) to $\\mathrm{diag}(i, -i)$, so $A^{2026}$ is similar to $-I_2$, hence equals $-I_2$."
+        ],
+        "commonMistake": "Seeing the even exponent $2026$ and blindly picking **(A) $I_2$**: $2026$ is divisible by $2$ (giving $(A^2)^{1013}$) **not** by $4$ ($2026 \\equiv 2 \\pmod 4$), so the odd exponent $1013$ leaves a minus sign: $-I_2$.",
+        "commonMistakes": [
+          "Seeing the even exponent $2026$ and blindly picking **(A) $I_2$**: $2026$ is divisible by $2$ (giving $(A^2)^{1013}$) **not** by $4$ ($2026 \\equiv 2 \\pmod 4$), so the odd exponent $1013$ leaves a minus sign: $-I_2$.",
+          "Writing the characteristic equation with the wrong constant sign ($\\lambda^2 - 1 = 0$ instead of $\\lambda^2 + 1 = 0$): for $2\\times 2$ matrices, it is $\\lambda^2 - \\mathrm{tr}(A)\\lambda + \\det(A) = 0$."
+        ],
+        "spotItFast": "\"Express $A^{-1}$ or $A^{10}$ in terms of $A, I$\", $\\mathrm{tr}(A^k)$, remainder poly",
+        "spotItFastPoints": [
+          "Prompts asking to \"express $A^{-1}$, $A^5$, or $A^{10}$ in terms of $A$ and $I$\" (or $A^2,A,I$ for a $3\\times 3$ matrix).",
+          "High-degree matrix polynomials $f(A)$ where dividing $f(x)$ by the characteristic polynomial leaves a small-degree remainder $r(x)$.",
+          "Questions requesting $\\mathrm{tr}(A^k)$ or simplifying a linear combination of consecutive powers of $A$."
+        ],
+        "notesRef": "Handwritten Sheet p.13 (Q25) · §9",
+        "patternTrap": "Sign error in $a_0$; applying C–H to get $A^{-1}$ when $|A|=0$",
+        "patternTrapPoints": [
+          "Making a sign error with the constant term $a_0$ when solving for $A^{-1}$: for $A=\\begin{bmatrix} 2 & 1 \\\\ 1 & 2 \\end{bmatrix}$, $p(\\lambda)=\\lambda^2-4\\lambda+3$, giving $A^{-1}=-\\frac{1}{3}(A-4I)=\\frac{1}{3}(4I-A)$. Always multiply your candidate $A^{-1}$ back by $A$ to verify the product equals $I$.",
+          "Applying Cayley-Hamilton to find $A^{-1}$ when $|A|=0$: if $a_0=0$, dividing by $a_0$ is invalid because $A^{-1}$ does not exist. For example, $A=\\begin{bmatrix} 1 & 1 \\\\ 1 & 1 \\end{bmatrix}$ satisfies $A^2-2A=O$ with $a_0=0$; verify $|A|\\neq 0$ before rearranging for $A^{-1}$.",
+          "Dropping $I$ on the constant term of $r(A)$, or forgetting to differentiate at a repeated root: if $r(x)=3x-5$, then $f(A)=3A-5I$ (not $3A-5$). And if $\\lambda_0$ is a double root of $p(x)$, you must also apply $f'(\\lambda_0)=r'(\\lambda_0)$ to determine both coefficients of $r(x)$."
+        ]
+      }
+    },
+    {
+      "id": "Q115",
+      "number": 115,
+      "unitId": "linear-algebra",
+      "moduleId": "D",
+      "moduleTitle": "Module D — Eigenspaces, LI Characteristic Vectors & Quadratic Forms",
+      "patternId": "P16",
+      "format": "MCQ",
+      "difficulty": "Exam-Standard",
+      "targetMinutes": 1.5,
+      "isHybrid": false,
+      "styleTag": "Handwritten Practice Sheet",
+      "marks": 2,
+      "negativeMarks": 0.6666666666666666,
+      "stem": "Classify the real quadratic form $f(x, y, z) = x^T A x$ associated with the symmetric matrix $$A = \\begin{bmatrix} 1 & -1 & -1 \\\\ -1 & 1 & -1 \\\\ -1 & -1 & 1 \\end{bmatrix}.$$",
+      "options": [
+        {
+          "label": "A",
+          "text": "Positive definite"
+        },
+        {
+          "label": "B",
+          "text": "Positive semidefinite"
+        },
+        {
+          "label": "C",
+          "text": "Negative definite"
+        },
+        {
+          "label": "D",
+          "text": "Indefinite"
+        }
+      ],
+      "answer": {
+        "display": "(D)",
+        "options": [
+          "D"
+        ]
+      },
+      "solution": {
+        "explanation": "Every row of $A$ sums to $1 - 1 - 1 = -1$, so $\\lambda_1 = -1$ is immediately a characteristic root of $A$ (negative!). Since $\\mathrm{tr}(A) = 3$, the other two roots satisfy $\\lambda_2 + \\lambda_3 = 3 - (-1) = 4 > 0$, so at least one of them is strictly positive. Having both a negative and a positive real characteristic root proves $f(x, y, z)$ is **indefinite**: **(D)**.",
+        "fastSteps": [
+          "Every row of $A$ sums to $1 - 1 - 1 = -1$, so $\\lambda_1 = -1$ is immediately a characteristic root of $A$ (negative!).",
+          "Since $\\mathrm{tr}(A) = 3$, the other two roots satisfy $\\lambda_2 + \\lambda_3 = 3 - (-1) = 4 > 0$, so at least one of them is strictly positive.",
+          "Having both a negative and a positive real characteristic root proves $f(x, y, z)$ is **indefinite**: **(D)**."
+        ],
+        "shortcut": "Notice $A = 2I_3 - J_3$, whose roots are $2 - 3 = -1$ (once) and $2$ (twice). Opposite signs $\\implies$ indefinite in 3 seconds!",
+        "standardSteps": [
+          "Compute the leading principal minors of $A$: $D_1 = 1 > 0$, $D_2 = \\begin{vmatrix} 1 & -1 \\\\ -1 & 1 \\end{vmatrix} = 1 - 1 = 0$.",
+          "Compute $D_3 = \\det(A) = 1(1 - 1) - (-1)(-1 - 1) + (-1)(1 - (-1)) = 0 - 2 - 2 = -4 < 0$.",
+          "Because $f(1, 0, 0) = 1 > 0$ and $f(1, 1, 1) = \\mathbf{1}^TA\\mathbf{1} = 3(-1) = -3 < 0$, $f$ takes both positive and negative values.",
+          "Hence $f$ is **indefinite**, option **(D)**. (Note: the true characteristic polynomial is $\\lambda^3 - 3\\lambda^2 + 4 = (\\lambda + 1)(\\lambda - 2)^2 = 0$, confirming roots $-1, 2, 2$.)"
+        ],
+        "otherApproaches": [
+          "Expand $f(x, y, z) = x^2 + y^2 + z^2 - 2xy - 2yz - 2zx$ and directly plug in $(1, 0, 0) \\mapsto +1$ and $(1, 1, 1) \\mapsto -3$."
+        ],
+        "commonMistake": "Arithmetic slip in $\\det(A)$ (writing $-2$ instead of $-4$, which gives the wrong cubic $\\lambda^3 - 3\\lambda^2 + 2 = 0$ and false root $\\lambda = 1$): always double-check the third cofactor $(-1)(1 - (-1)) = -2$.",
+        "commonMistakes": [
+          "Arithmetic slip in $\\det(A)$ (writing $-2$ instead of $-4$, which gives the wrong cubic $\\lambda^3 - 3\\lambda^2 + 2 = 0$ and false root $\\lambda = 1$): always double-check the third cofactor $(-1)(1 - (-1)) = -2$.",
+          "Seeing $D_1 = 1 > 0$ and $D_2 = 0 \\ge 0$ and guessing PSD: check $D_3 = -4 < 0$ or the row-sum root $-1 < 0$."
+        ],
+        "spotItFast": "Degree-2 homogeneous poly, \"PD/PSD/ND/NSD\", max/min of $x^TAx$ on $\\|x\\|=1$",
+        "spotItFastPoints": [
+          "Degree-$2$ homogeneous polynomials asking to classify the form as PD, PSD, ND, NSD, or indefinite (or to find parameter ranges).",
+          "Optimization prompts asking for the maximum or minimum of $x^TAx$ subject to $x_1^2+\\cdots+x_n^2=1$ (or bounds on $x^TAx/x^Tx$).",
+          "Questions mentioning signature or testing a nonzero symmetric matrix whose trace is $0$."
+        ],
+        "notesRef": "Handwritten Sheet p.13 (Q26) · §16",
+        "patternTrap": "**TRAP:** Using $D_k\\ge 0$ for PSD *(Note p.40! Counterexample $\\mathrm{diag}(0,-1)$)*; forgetting $\\frac{1}{2}$ on cross terms; using non-symmetric $M$ in $x^TMx$",
+        "patternTrapPoints": [
+          "Using only leading principal minors $D_k\\ge 0$ to test PSD: this fails when a leading minor is $0$. For example, $A=\\begin{bmatrix} 0 & 0 \\\\ 0 & -1 \\end{bmatrix}$ has $D_1=0\\ge 0$ and $D_2=0\\ge 0$, yet $Q(x_1,x_2)=-x_2^2$ is NSD (not PSD) because the second $1\\times 1$ principal minor is $-1<0$; check all $2^n-1$ principal minors or all characteristic roots.",
+          "Forgetting the factor $\\frac{1}{2}$ on cross terms when forming $A$: for $Q=x^2+6xy+y^2$, the symmetric matrix is $\\begin{bmatrix} 1 & 3 \\\\ 3 & 1 \\end{bmatrix}$, not $\\begin{bmatrix} 1 & 6 \\\\ 6 & 1 \\end{bmatrix}$. Always expand $x^TAx$ back to verify every coefficient matches the original polynomial.",
+          "Applying definiteness tests or Rayleigh bounds directly to a non-symmetric matrix $M$: since $x^TMx=x^T\\left(\\frac{M+M^T}{2}\\right)x$, you must symmetrize first. For example, $M=\\begin{bmatrix} 1 & 4 \\\\ 0 & 1 \\end{bmatrix}$ has positive roots $1,1$, yet its symmetric part $\\begin{bmatrix} 1 & 2 \\\\ 2 & 1 \\end{bmatrix}$ has roots $3,-1$, so $x^TMx$ is indefinite.",
+          "Assuming all diagonal entries $a_{ii}>0$ guarantees PD: positive diagonal entries are necessary, not sufficient. For example, $A=\\begin{bmatrix} 1 & 2 \\\\ 2 & 1 \\end{bmatrix}$ has $a_{11}=a_{22}=1>0$, yet $D_2=1-4=-3<0$, so the form is indefinite.",
+          "Confusing ND with NSD when citing examples: $-x_1^2 - x_2^2$ is **negative definite** (zero only at $x = 0$), whereas a true negative semidefinite non-ND form is $-(x_1 - x_2)^2$ (zero along $x_1 = x_2 \\neq 0$)."
+        ]
+      }
+    },
+    {
+      "id": "Q116",
+      "number": 116,
+      "unitId": "linear-algebra",
+      "moduleId": "D",
+      "moduleTitle": "Module D — Eigenspaces, LI Characteristic Vectors & Quadratic Forms",
+      "patternId": "P16",
+      "format": "MCQ",
+      "difficulty": "Exam-Standard",
+      "targetMinutes": 1.5,
+      "isHybrid": false,
+      "styleTag": "Handwritten Practice Sheet",
+      "marks": 2,
+      "negativeMarks": 0.6666666666666666,
+      "stem": "The real symmetric matrix $$A = \\begin{bmatrix} 1 & a & 0 \\\\ a & 1 & a \\\\ 0 & a & 1 \\end{bmatrix}, \\qquad a \\in \\mathbb{R},$$ is **positive semidefinite but not positive definite** if and only if:",
+      "options": [
+        {
+          "label": "A",
+          "text": "$|a| = 1$"
+        },
+        {
+          "label": "B",
+          "text": "$|a| = \\frac{1}{\\sqrt{2}}$"
+        },
+        {
+          "label": "C",
+          "text": "$|a| < \\frac{1}{\\sqrt{2}}$"
+        },
+        {
+          "label": "D",
+          "text": "$|a| \\le \\frac{1}{\\sqrt{2}}$"
+        }
+      ],
+      "answer": {
+        "display": "(B)",
+        "options": [
+          "B"
+        ]
+      },
+      "solution": {
+        "explanation": "For a matrix to be PSD **but not PD**, all characteristic roots must be $\\ge 0$ and at least one root must equal $0$ — hence $\\det(A) = 0$. Expand $\\det(A) = 1(1 - a^2) - a(a - 0) = 1 - 2a^2 = 0 \\implies a^2 = \\frac{1}{2} \\implies |a| = \\frac{1}{\\sqrt{2}}$. Verify the remaining roots at $|a| = \\frac{1}{\\sqrt{2}}$: $D_1 = 1 > 0$, $D_2 = 1 - a^2 = \\frac{1}{2} > 0$, and $D_3 = 0$ (all $2\\times 2$ principal minors are $\\frac{1}{2}, 1, \\frac{1}{2} > 0$). So **(B)** is both necessary and sufficient.",
+        "fastSteps": [
+          "For a matrix to be PSD **but not PD**, all characteristic roots must be $\\ge 0$ and at least one root must equal $0$ — hence $\\det(A) = 0$.",
+          "Expand $\\det(A) = 1(1 - a^2) - a(a - 0) = 1 - 2a^2 = 0 \\implies a^2 = \\frac{1}{2} \\implies |a| = \\frac{1}{\\sqrt{2}}$.",
+          "Verify the remaining roots at $|a| = \\frac{1}{\\sqrt{2}}$: $D_1 = 1 > 0$, $D_2 = 1 - a^2 = \\frac{1}{2} > 0$, and $D_3 = 0$ (all $2\\times 2$ principal minors are $\\frac{1}{2}, 1, \\frac{1}{2} > 0$). So **(B)** is both necessary and sufficient."
+        ],
+        "shortcut": "Tridiagonal symmetric Toeplitz $\\mathrm{tridiag}(a, 1, a)$ of size $3$ always has roots $1,\\ 1 + a\\sqrt{2},\\ 1 - a\\sqrt{2}$. Setting the smallest root to $0$ gives $|a| = \\frac{1}{\\sqrt{2}}$.",
+        "standardSteps": [
+          "Compute all $2^3 - 1 = 7$ principal minors of $A$ to impose PSD: the three $1\\times 1$ minors are $1, 1, 1 > 0$.",
+          "The three $2\\times 2$ principal minors are $1 - a^2$ (rows/cols 1,2), $1$ (rows/cols 1,3), and $1 - a^2$ (rows/cols 2,3). For PSD we need $1 - a^2 \\ge 0 \\iff |a| \\le 1$.",
+          "The $3\\times 3$ minor is $\\det(A) = 1 - 2a^2$. For PSD we need $1 - 2a^2 \\ge 0 \\iff |a| \\le \\frac{1}{\\sqrt{2}}$.",
+          "For **not PD**, at least one leading minor must fail to be strictly positive: since $1 - 2a^2 = 0$ hits $0$ before $1 - a^2 = 0$, the exact condition is $|a| = \\frac{1}{\\sqrt{2}}$, option **(B)**."
+        ],
+        "otherApproaches": [
+          "Compute the characteristic polynomial directly: $(1 - \\lambda)\\big((1 - \\lambda)^2 - 2a^2\\big) = 0$, giving roots $1$ and $1 \\pm a\\sqrt{2}$, so $\\lambda_{\\min} = 1 - |a|\\sqrt{2} = 0 \\iff |a| = \\frac{1}{\\sqrt{2}}$."
+        ],
+        "commonMistake": "Selecting **(D) $|a| \\le \\frac{1}{\\sqrt{2}}$**: that is the condition for **all** PSD matrices, which includes PD matrices ($|a| < \\frac{1}{\\sqrt{2}}$). The phrase \"but not positive definite\" forces equality $|a| = \\frac{1}{\\sqrt{2}}$.",
+        "commonMistakes": [
+          "Selecting **(D) $|a| \\le \\frac{1}{\\sqrt{2}}$**: that is the condition for **all** PSD matrices, which includes PD matrices ($|a| < \\frac{1}{\\sqrt{2}}$). The phrase \"but not positive definite\" forces equality $|a| = \\frac{1}{\\sqrt{2}}$.",
+          "Checking only $\\det(A) = 0$ without verifying the remaining eigenvalues are $\\ge 0$: in general, $\\det(A) = 0$ alone could still leave a negative eigenvalue (making the matrix indefinite or NSD)."
+        ],
+        "spotItFast": "Degree-2 homogeneous poly, \"PD/PSD/ND/NSD\", max/min of $x^TAx$ on $\\|x\\|=1$",
+        "spotItFastPoints": [
+          "Degree-$2$ homogeneous polynomials asking to classify the form as PD, PSD, ND, NSD, or indefinite (or to find parameter ranges).",
+          "Optimization prompts asking for the maximum or minimum of $x^TAx$ subject to $x_1^2+\\cdots+x_n^2=1$ (or bounds on $x^TAx/x^Tx$).",
+          "Questions mentioning signature or testing a nonzero symmetric matrix whose trace is $0$."
+        ],
+        "notesRef": "Handwritten Sheet p.14 (Q28) · §16",
+        "patternTrap": "**TRAP:** Using $D_k\\ge 0$ for PSD *(Note p.40! Counterexample $\\mathrm{diag}(0,-1)$)*; forgetting $\\frac{1}{2}$ on cross terms; using non-symmetric $M$ in $x^TMx$",
+        "patternTrapPoints": [
+          "Using only leading principal minors $D_k\\ge 0$ to test PSD: this fails when a leading minor is $0$. For example, $A=\\begin{bmatrix} 0 & 0 \\\\ 0 & -1 \\end{bmatrix}$ has $D_1=0\\ge 0$ and $D_2=0\\ge 0$, yet $Q(x_1,x_2)=-x_2^2$ is NSD (not PSD) because the second $1\\times 1$ principal minor is $-1<0$; check all $2^n-1$ principal minors or all characteristic roots.",
+          "Forgetting the factor $\\frac{1}{2}$ on cross terms when forming $A$: for $Q=x^2+6xy+y^2$, the symmetric matrix is $\\begin{bmatrix} 1 & 3 \\\\ 3 & 1 \\end{bmatrix}$, not $\\begin{bmatrix} 1 & 6 \\\\ 6 & 1 \\end{bmatrix}$. Always expand $x^TAx$ back to verify every coefficient matches the original polynomial.",
+          "Applying definiteness tests or Rayleigh bounds directly to a non-symmetric matrix $M$: since $x^TMx=x^T\\left(\\frac{M+M^T}{2}\\right)x$, you must symmetrize first. For example, $M=\\begin{bmatrix} 1 & 4 \\\\ 0 & 1 \\end{bmatrix}$ has positive roots $1,1$, yet its symmetric part $\\begin{bmatrix} 1 & 2 \\\\ 2 & 1 \\end{bmatrix}$ has roots $3,-1$, so $x^TMx$ is indefinite.",
+          "Assuming all diagonal entries $a_{ii}>0$ guarantees PD: positive diagonal entries are necessary, not sufficient. For example, $A=\\begin{bmatrix} 1 & 2 \\\\ 2 & 1 \\end{bmatrix}$ has $a_{11}=a_{22}=1>0$, yet $D_2=1-4=-3<0$, so the form is indefinite.",
+          "Confusing ND with NSD when citing examples: $-x_1^2 - x_2^2$ is **negative definite** (zero only at $x = 0$), whereas a true negative semidefinite non-ND form is $-(x_1 - x_2)^2$ (zero along $x_1 = x_2 \\neq 0$)."
+        ]
+      }
+    },
+    {
+      "id": "Q117",
+      "number": 117,
+      "unitId": "linear-algebra",
+      "moduleId": "E",
+      "moduleTitle": "Module E — $\\mathbb{R}^n$ & $\\mathbb{C}^n$ over $\\mathbb{R}$, Subspaces, Span/LI, Null Space Basis & Coordinates",
+      "patternId": "P17",
+      "format": "MSQ",
+      "difficulty": "Trap-Heavy",
+      "targetMinutes": 2.5,
+      "isHybrid": true,
+      "styleTag": "Handwritten Practice Sheet",
+      "marks": 2,
+      "negativeMarks": 0,
+      "stem": "Consider $\\mathbb{C}^3$ as a vector space over the real field $\\mathbb{R}$, and define $$W = \\{(z_1, z_2, z_3) \\in \\mathbb{C}^3 : z_1 + \\overline{z_2} = 0\\}.$$ Which of the following statements is/are **TRUE**?",
+      "options": [
+        {
+          "label": "A",
+          "text": "$\\dim_{\\mathbb{R}}(\\mathbb{C}^3) = 6$"
+        },
+        {
+          "label": "B",
+          "text": "The vectors $(1, i, 0)$ and $(i, -1, 0)$ are linearly independent over $\\mathbb{R}$"
+        },
+        {
+          "label": "C",
+          "text": "$W$ is a subspace of $\\mathbb{C}^3$ over $\\mathbb{R}$ and $\\dim_{\\mathbb{R}}(W) = 4$"
+        },
+        {
+          "label": "D",
+          "text": "$W$ is a subspace of $\\mathbb{C}^3$ over $\\mathbb{C}$"
+        }
+      ],
+      "answer": {
+        "display": "(A, B, C)",
+        "options": [
+          "A",
+          "B",
+          "C"
+        ]
+      },
+      "solution": {
+        "explanation": "**(A) TRUE:** $\\mathbb{C}^3 \\cong \\mathbb{R}^6$ as a real vector space ($2$ real coordinates per complex component), so $\\dim_{\\mathbb{R}}(\\mathbb{C}^3) = 2 \\times 3 = 6$. **(B) TRUE:** For real scalars $c_1, c_2 \\in \\mathbb{R}$, $c_1(1, i, 0) + c_2(i, -1, 0) = (c_1 + ic_2, -c_2 + ic_1, 0) = 0$ forces $c_1 = c_2 = 0$. (They are only LD over $\\mathbb{C}$, since $i(1, i, 0) = (i, -1, 0)$!) **(C) TRUE:** Conjugation is $\\mathbb{R}$-linear: for $r \\in \\mathbb{R}$, $\\overline{rz_2} = r\\overline{z_2}$, so $W$ is a real subspace. Writing $z_j = x_j + iy_j$, the equation $z_1 + \\overline{z_2} = 0$ gives $2$ independent real equations ($x_1 + x_2 = 0$ and $y_1 - y_2 = 0$), so $\\dim_{\\mathbb{R}}(W) = 6 - 2 = 4$. **(D) FALSE:** Take $z = (1, -1, 0) \\in W$ (since $1 + \\overline{-1} = 0$) and scalar $i \\in \\mathbb{C}$. Then $iz = (i, -i, 0)$, and $i + \\overline{-i} = 2i \\neq 0$, so $iz \\notin W$. Answer: **(A, B, C)**.",
+        "fastSteps": [
+          "**(A) TRUE:** $\\mathbb{C}^3 \\cong \\mathbb{R}^6$ as a real vector space ($2$ real coordinates per complex component), so $\\dim_{\\mathbb{R}}(\\mathbb{C}^3) = 2 \\times 3 = 6$.",
+          "**(B) TRUE:** For real scalars $c_1, c_2 \\in \\mathbb{R}$, $c_1(1, i, 0) + c_2(i, -1, 0) = (c_1 + ic_2, -c_2 + ic_1, 0) = 0$ forces $c_1 = c_2 = 0$. (They are only LD over $\\mathbb{C}$, since $i(1, i, 0) = (i, -1, 0)$!)",
+          "**(C) TRUE:** Conjugation is $\\mathbb{R}$-linear: for $r \\in \\mathbb{R}$, $\\overline{rz_2} = r\\overline{z_2}$, so $W$ is a real subspace. Writing $z_j = x_j + iy_j$, the equation $z_1 + \\overline{z_2} = 0$ gives $2$ independent real equations ($x_1 + x_2 = 0$ and $y_1 - y_2 = 0$), so $\\dim_{\\mathbb{R}}(W) = 6 - 2 = 4$.",
+          "**(D) FALSE:** Take $z = (1, -1, 0) \\in W$ (since $1 + \\overline{-1} = 0$) and scalar $i \\in \\mathbb{C}$. Then $iz = (i, -i, 0)$, and $i + \\overline{-i} = 2i \\neq 0$, so $iz \\notin W$. Answer: **(A, B, C)**."
+        ],
+        "shortcut": "Complex conjugation $\\bar{z}$ preserves real scalar multiplication ($\\overline{rz} = r\\bar{z}$) but breaks complex scalar multiplication ($\\overline{iz} = -i\\bar{z}$)!",
+        "standardSteps": [
+          "Check **(A)**: a real basis of $\\mathbb{C}^3$ is $\\{(1,0,0), (i,0,0), (0,1,0), (0,i,0), (0,0,1), (0,0,i)\\}$, which has $6$ elements.",
+          "Check **(B)**: convert $(1, i, 0)$ and $(i, -1, 0)$ to $\\mathbb{R}^6$: $u = (1, 0, 0, 1, 0, 0)$ and $v = (0, 1, -1, 0, 0, 0)$. Clearly neither is a real multiple of the other, so they are LI over $\\mathbb{R}$.",
+          "Check **(C)**: $0 \\in W$; if $z, w \\in W$ and $\\alpha, \\beta \\in \\mathbb{R}$, then $(\\alpha z_1 + \\beta w_1) + \\overline{\\alpha z_2 + \\beta w_2} = \\alpha(z_1 + \\overline{z_2}) + \\beta(w_1 + \\overline{w_2}) = 0$. The real system $x_1 = -x_2$, $y_1 = y_2$ leaves $4$ free real parameters $(x_2, y_2, x_3, y_3)$, so $\\dim_{\\mathbb{R}}(W) = 4$.",
+          "Check **(D)**: $(1, -1, 0) \\in W$ yet $i(1, -1, 0) = (i, -i, 0) \\notin W$ since $i + i = 2i \\neq 0$. Thus **(A, B, C)** are true."
+        ],
+        "otherApproaches": [
+          "Notice the real matrix of constraints on $(x_1, y_1, x_2, y_2, x_3, y_3)$ is $\\begin{bmatrix} 1 & 0 & 1 & 0 & 0 & 0 \\\\ 0 & 1 & 0 & -1 & 0 & 0 \\end{bmatrix}$, which has rank $2$, so by rank-nullity $\\dim_{\\mathbb{R}}(W) = 6 - 2 = 4$."
+        ],
+        "commonMistake": "Marking **(B)** FALSE by noticing $(i, -1, 0) = i(1, i, 0)$: that uses the **complex** scalar $i$, which is NOT allowed when the field is $\\mathbb{R}$!",
+        "commonMistakes": [
+          "Marking **(B)** FALSE by noticing $(i, -1, 0) = i(1, i, 0)$: that uses the **complex** scalar $i$, which is NOT allowed when the field is $\\mathbb{R}$!",
+          "Marking **(D)** TRUE because $z_1 + \\overline{z_2} = 0$ looks \"homogeneous linear\": conjugation is only $\\mathbb{R}$-linear, never $\\mathbb{C}$-linear."
+        ],
+        "spotItFast": "\"Subspace of $\\mathbb{R}^n$ or $\\mathbb{C}^n$ over $\\mathbb{R}$\", $v_2=iv_1$, $xy=0$, $|z_1|^2+|z_2|^2=0$",
+        "spotItFastPoints": [
+          "Subsets of $\\mathbb{R}^n$ or $\\mathbb{C}^n$ \"as a vector space over $\\mathbb{R}$\" defined using $\\bar{z}$, $\\operatorname{Re}(z)$, $\\operatorname{Im}(z)$, or $|z|$.",
+          "Quadratic-looking conditions such as $xy=0$, $x^2+y^2=0$, $x^2-y^2=0$, or $|z_1|^2+|z_2|^2=0$ testing collapse to $\\{0\\}$ or failure of addition.",
+          "Statements asking whether $W_1\\cup W_2$ or $W_1\\cap W_2$ is a subspace of $\\mathbb{R}^n$."
+        ],
+        "notesRef": "Handwritten Sheet p.14 (Q29) · §§12–13, §15",
+        "patternTrap": "Treating $i$ as a valid scalar in $\\mathbb{C}^n(\\mathbb{R})$ (so $v_2=iv_1$ is **LI** over $\\mathbb{R}$!); $xy=0$ fails addn *(Blunder p.34)*; missing $\\{0\\}$ collapse",
+        "patternTrapPoints": [
+          "Treating $i$ as a valid scalar in $\\mathbb{C}^n$ over $\\mathbb{R}$: for any nonzero $v_1\\in\\mathbb{C}^n$, $v_2=iv_1$ is NOT a real scalar multiple of $v_1$, so $\\{v_1,iv_1\\}$ is **linearly independent** over $\\mathbb{R}$ (spanning a $2$-dimensional $\\mathbb{R}$-subspace). Always check whether the scalar field is $\\mathbb{R}$ or $\\mathbb{C}$.",
+          "Missing the $\\{0\\}$ collapse edge case: $x^2+y^2=0$ over $\\mathbb{R}$ is satisfied only by $(0,0)$, and $\\{0\\}$ IS a subspace (dimension $0$). By contrast, $x^2+y^2=1$ fails $0\\in W$, and $x^2-y^2=0$ fails addition since $(1,1)+(1,-1)=(2,0)$ has $2^2-0^2=4\\neq 0$; always identify the actual solution set first.",
+          "Thinking $W=\\{(x,y)\\in\\mathbb{R}^2:xy=0\\}$ is a subspace because it contains $(0,0)$ and is closed under scalar multiplication: it is the union of the two axes and fails addition. Specifically, $(1,0)\\in W$ and $(0,1)\\in W$, yet $(1,0)+(0,1)=(1,1)$ has $xy=1\\neq 0$; always test addition explicitly.",
+          "Eliminating $z_1+\\bar{z}_2=0$ as \"not linear\" in $\\mathbb{C}^2(\\mathbb{R})$: because $\\overline{\\alpha z}=\\alpha\\bar{z}$ for real $\\alpha$, conjugation is $\\mathbb{R}$-linear. Run the $1$-step test with $\\alpha,\\beta\\in\\mathbb{R}$ directly instead of judging by the bar symbol."
+        ]
+      }
+    },
+    {
+      "id": "Q118",
+      "number": 118,
+      "unitId": "linear-algebra",
+      "moduleId": "A",
+      "moduleTitle": "Module A — Matrix Algebra, Special Matrices, Trace, Determinants & Adjoint/Inverse",
+      "patternId": "P01",
+      "format": "MSQ",
+      "difficulty": "Trap-Heavy",
+      "targetMinutes": 2,
+      "isHybrid": false,
+      "styleTag": "Handwritten Practice Sheet",
+      "marks": 2,
+      "negativeMarks": 0,
+      "stem": "Let $A, B \\in M_n(\\mathbb{R})$ ($n \\ge 2$). Which of the following statements is/are **TRUE**?",
+      "options": [
+        {
+          "label": "A",
+          "text": "There exist matrices $A, B$ such that $AB - BA = I_n$"
+        },
+        {
+          "label": "B",
+          "text": "If $AB = A$ and $BA = B$, then $A^2 = A$"
+        },
+        {
+          "label": "C",
+          "text": "If $A^2 = O$, then $A = O$"
+        },
+        {
+          "label": "D",
+          "text": "$(A + B)^2 = A^2 + B^2 + 2AB$ if and only if $AB = BA$"
+        }
+      ],
+      "answer": {
+        "display": "(B, D)",
+        "options": [
+          "B",
+          "D"
+        ]
+      },
+      "solution": {
+        "explanation": "**(A) FALSE:** Take traces of both sides: $\\mathrm{tr}(AB - BA) = \\mathrm{tr}(AB) - \\mathrm{tr}(BA) = 0$, whereas $\\mathrm{tr}(I_n) = n \\neq 0$. **(B) TRUE:** By associativity, $A^2 = (AB)A = A(BA) = AB = A$. **(C) FALSE:** Standard counterexample $A = \\begin{bmatrix} 0 & 1 \\\\ 0 & 0 \\end{bmatrix}$ (padded with zeros for $n > 2$) satisfies $A^2 = O$ with $A \\neq O$. **(D) TRUE:** Expanding gives $A^2 + AB + BA + B^2$, which equals $A^2 + B^2 + 2AB \\iff BA = AB$. Answer: **(B, D)**.",
+        "fastSteps": [
+          "**(A) FALSE:** Take traces of both sides: $\\mathrm{tr}(AB - BA) = \\mathrm{tr}(AB) - \\mathrm{tr}(BA) = 0$, whereas $\\mathrm{tr}(I_n) = n \\neq 0$.",
+          "**(B) TRUE:** By associativity, $A^2 = (AB)A = A(BA) = AB = A$.",
+          "**(C) FALSE:** Standard counterexample $A = \\begin{bmatrix} 0 & 1 \\\\ 0 & 0 \\end{bmatrix}$ (padded with zeros for $n > 2$) satisfies $A^2 = O$ with $A \\neq O$.",
+          "**(D) TRUE:** Expanding gives $A^2 + AB + BA + B^2$, which equals $A^2 + B^2 + 2AB \\iff BA = AB$. Answer: **(B, D)**."
+        ],
+        "shortcut": "Test every commutator claim ($AB - BA = I$) with trace first — it dies in 1 second because $\\mathrm{tr}(AB) = \\mathrm{tr}(BA)$.",
+        "standardSteps": [
+          "For **(A)**, apply linearity and cyclicity of trace: $\\mathrm{tr}(AB - BA) = \\mathrm{tr}(AB) - \\mathrm{tr}(BA) = 0 \\neq n = \\mathrm{tr}(I_n)$.",
+          "For **(B)**, substitute $A = AB$ and then $BA = B$: $A^2 = (AB)A = A(BA) = AB = A$ (similarly $B^2 = B$).",
+          "For **(C)**, compute $\\begin{bmatrix} 0 & 1 \\\\ 0 & 0 \\end{bmatrix}^2 = \\begin{bmatrix} 0 & 0 \\\\ 0 & 0 \\end{bmatrix}$ to disprove the implication.",
+          "For **(D)**, subtract $A^2 + B^2 + AB$ from both sides of $(A + B)^2 = A^2 + B^2 + 2AB$ to obtain the exact equivalence $BA = AB$."
+        ],
+        "otherApproaches": [
+          "Notice in **(B)** that the hypotheses make both $A$ and $B$ idempotent with the exact same trace: $\\mathrm{tr}(A) = \\mathrm{tr}(AB) = \\mathrm{tr}(BA) = \\mathrm{tr}(B)$."
+        ],
+        "commonMistake": "Writing $A^2 = A(AB) = (AB)A$ incorrectly without grouping $A(BA)$ in **(B)** — remember matrix multiplication is associative, not commutative.",
+        "commonMistakes": [
+          "Writing $A^2 = A(AB) = (AB)A$ incorrectly without grouping $A(BA)$ in **(B)** — remember matrix multiplication is associative, not commutative.",
+          "Forgetting that non-zero nilpotent matrices exist when checking **(C)**."
+        ],
+        "spotItFast": "Equal row/col sums with high power $A^k$ or sum of all entries",
+        "spotItFastPoints": [
+          "Every row (or every column) sums to the same constant and the problem asks for a high power $A^k$ or the sum of all entries of $A^k$.",
+          "Matrix identities involving $(A+B)^2$, $(A+B)(A-B)$, or cancellation $AB=AC$ where commutativity or invertibility is not given.",
+          "Expressions asking for the sum of squares of all entries of a real matrix $A$, which rewrites immediately as $\\mathrm{tr}(A^TA)$."
+        ],
+        "notesRef": "Handwritten Sheet p.15 (Q33) · §1",
+        "patternTrap": "Assuming $AB=O \\Rightarrow A=O$ or $B=O$; cancelling $AB=AC$ without invertibility *(CM p.1)*",
+        "patternTrapPoints": [
+          "Assuming $AB=O \\implies A=O$ or $B=O$: matrix multiplication has zero divisors. For example, $\\begin{bmatrix} 1 & 0 \\\\ 0 & 0 \\end{bmatrix}\\begin{bmatrix} 0 & 0 \\\\ 0 & 1 \\end{bmatrix}=O$ even though both factors are nonzero; verify invertibility of one factor before concluding the other is $O$.",
+          "Cancelling $AB=AC \\implies B=C$ without invertibility: left cancellation requires $A^{-1}$ to exist. For example, with $A=\\begin{bmatrix} 1 & 0 \\\\ 0 & 0 \\end{bmatrix}$, $B=\\begin{bmatrix} 1 & 2 \\\\ 3 & 4 \\end{bmatrix}$, and $C=\\begin{bmatrix} 1 & 2 \\\\ 5 & 6 \\end{bmatrix}$, we get $AB=AC$ while $B\\neq C$; always rewrite as $A(B-C)=O$ and check $|A|\\neq 0$ first.",
+          "Expanding $(A+B)^2=A^2+2AB+B^2$ or $(A+B)(A-B)=A^2-B^2$: these fail whenever $AB\\neq BA$. For example, with $A=\\begin{bmatrix} 1 & 0 \\\\ 0 & 0 \\end{bmatrix}$ and $B=\\begin{bmatrix} 0 & 1 \\\\ 0 & 0 \\end{bmatrix}$, we have $AB=B$ while $BA=O$; keep $A^2+AB+BA+B^2$ unless commutativity is proved."
+        ]
+      }
+    },
+    {
+      "id": "Q119",
+      "number": 119,
+      "unitId": "linear-algebra",
+      "moduleId": "A",
+      "moduleTitle": "Module A — Matrix Algebra, Special Matrices, Trace, Determinants & Adjoint/Inverse",
+      "patternId": "P02",
+      "format": "MSQ",
+      "difficulty": "Exam-Standard",
+      "targetMinutes": 2,
+      "isHybrid": false,
+      "styleTag": "Handwritten Practice Sheet",
+      "marks": 2,
+      "negativeMarks": 0,
+      "stem": "Let $A, B \\in M_n(\\mathbb{R})$. Which of the following statements is/are **TRUE**?",
+      "options": [
+        {
+          "label": "A",
+          "text": "If $A$ and $B$ are symmetric, then $AB$ is symmetric if and only if $AB = BA$"
+        },
+        {
+          "label": "B",
+          "text": "$A^T A - A A^T$ is skew-symmetric for every $A \\in M_n(\\mathbb{R})$"
+        },
+        {
+          "label": "C",
+          "text": "If $A$ is skew-symmetric and $n$ is odd, then $|A| = 0$"
+        },
+        {
+          "label": "D",
+          "text": "If $A$ is skew-symmetric, then $I_n + A$ is invertible"
+        }
+      ],
+      "answer": {
+        "display": "(A, C, D)",
+        "options": [
+          "A",
+          "C",
+          "D"
+        ]
+      },
+      "solution": {
+        "explanation": "**(A) TRUE:** $(AB)^T = B^T A^T = BA$, so $AB$ is symmetric ($(AB)^T = AB$) iff $BA = AB$. **(B) FALSE:** Take transpose: $(A^T A - A A^T)^T = A^T A - A A^T$, so it is always **symmetric**, NOT skew-symmetric! **(C) TRUE:** $|A| = |A^T| = |-A| = (-1)^n |A| = -|A|$ for odd $n$, forcing $|A| = 0$. **(D) TRUE:** Real skew-symmetric matrices have characteristic roots that are $0$ or purely imaginary, so $-1$ is never a root of $A$; hence $|I_n + A| \\neq 0$ (basis of the Cayley transform). Answer: **(A, C, D)**.",
+        "fastSteps": [
+          "**(A) TRUE:** $(AB)^T = B^T A^T = BA$, so $AB$ is symmetric ($(AB)^T = AB$) iff $BA = AB$.",
+          "**(B) FALSE:** Take transpose: $(A^T A - A A^T)^T = A^T A - A A^T$, so it is always **symmetric**, NOT skew-symmetric!",
+          "**(C) TRUE:** $|A| = |A^T| = |-A| = (-1)^n |A| = -|A|$ for odd $n$, forcing $|A| = 0$.",
+          "**(D) TRUE:** Real skew-symmetric matrices have characteristic roots that are $0$ or purely imaginary, so $-1$ is never a root of $A$; hence $|I_n + A| \\neq 0$ (basis of the Cayley transform). Answer: **(A, C, D)**."
+        ],
+        "shortcut": "Watch the sign when transposing $A^TA - AA^T$: both terms are individually symmetric, so their difference is always symmetric!",
+        "standardSteps": [
+          "For **(A)**, use $A^T = A$ and $B^T = B$ in $(AB)^T = B^T A^T = BA$.",
+          "For **(B)**, check on $A = \\begin{bmatrix} 0 & 1 \\\\ 0 & 0 \\end{bmatrix}$: $A^TA - AA^T = \\begin{bmatrix} 0 & 0 \\\\ 0 & 1 \\end{bmatrix} - \\begin{bmatrix} 1 & 0 \\\\ 0 & 0 \\end{bmatrix} = \\begin{bmatrix} -1 & 0 \\\\ 0 & 1 \\end{bmatrix}$, which has non-zero diagonal entries and is symmetric (not skew-symmetric).",
+          "For **(C)**, use $|A| = (-1)^n|A| \\implies 2|A| = 0 \\implies |A| = 0$ whenever $n$ is odd.",
+          "For **(D)**, if $(I_n + A)x = 0$, then $Ax = -x$, so $x^T(Ax) = -\\|x\\|^2$. Yet for skew-symmetric $A$, $x^TAx = 0$ for all real $x$, forcing $\\|x\\|^2 = 0 \\implies x = 0$. Thus $I_n + A$ is invertible."
+        ],
+        "otherApproaches": [
+          "Notice in **(D)** that the Cayley transform $M = (I_n - A)(I_n + A)^{-1}$ is well-defined and orthogonal precisely because both $I_n - A$ and $I_n + A$ are invertible."
+        ],
+        "commonMistake": "Seeing a minus sign in $A^T A - A A^T$ and reflexively assuming it is skew-symmetric (like $A - A^T$): because $A^T A$ and $A A^T$ are **already** symmetric, subtracting two symmetric matrices stays symmetric.",
+        "commonMistakes": [
+          "Seeing a minus sign in $A^T A - A A^T$ and reflexively assuming it is skew-symmetric (like $A - A^T$): because $A^T A$ and $A A^T$ are **already** symmetric, subtracting two symmetric matrices stays symmetric.",
+          "Thinking $I_n + A$ can be singular for real skew-symmetric $A$ by trying $A = -I_n$: $-I_n$ is symmetric, NOT skew-symmetric."
+        ],
+        "spotItFast": "$A^2=A$, $A^2=I$, $A^T=-A$, $A^TA=I$, $I-2uu^T$, $(I-S)(I+S)^{-1}$",
+        "spotItFastPoints": [
+          "Matrix conditions of the form $A^2=A$, $A^2=I$, $A^k=O$, $A^T=-A$, or $A^TA=I$.",
+          "Structured matrices such as $I-2uu^T$ (with $u^Tu=1$), $(I-S)(I+S)^{-1}$, or splitting $A$ into symmetric and skew-symmetric parts.",
+          "Questions asking for the nilpotency index of $A^k$, $A+B$, or $AB$, or for $\\rho(I+A)+\\rho(I-A)$ when $A^2=I$."
+        ],
+        "notesRef": "Handwritten Sheet p.16 (Q34) · §2",
+        "patternTrap": "Single power $A^3=A\\not\\Rightarrow$ idempotent ($-I$); dropping $AB=BA$ for nilpotent sums/products *(Note pp.4,6)*; forgetting \"real\" for skew-symmc Cayley transform",
+        "patternTrapPoints": [
+          "Concluding $A$ is idempotent from a single power condition like $A^3=A$: this equation allows characteristic roots in $\\{-1,0,1\\}$, not just $\\{0,1\\}$. For example, $A=-I$ satisfies $A^3=A$ yet $A^2=I\\neq A$ (it is involutory, not idempotent); verify $A^2=A$ directly.",
+          "Dropping $AB=BA$ when bounding the nilpotency index of $A+B$ or $AB$: without commutativity, the sum or product need not even be nilpotent. For example, $A=\\begin{bmatrix} 0 & 1 \\\\ 0 & 0 \\end{bmatrix}$ and $B=\\begin{bmatrix} 0 & 0 \\\\ 1 & 0 \\end{bmatrix}$ satisfy $A^2=B^2=O$, yet $(A+B)^2=I$ and $AB=\\begin{bmatrix} 1 & 0 \\\\ 0 & 0 \\end{bmatrix}$ is idempotent; always check $AB=BA$ first.",
+          "Forgetting the word **real** in the Cayley transform $(I-S)(I+S)^{-1}$: a complex skew-symmetric matrix can have $-1$ as a characteristic root, making $I+S$ singular. For example, $S=\\begin{bmatrix} 0 & i \\\\ -i & 0 \\end{bmatrix}$ satisfies $S^T=-S$ yet $\\det(I+S)=1-1=0$; over $\\mathbb{C}$, the Cayley transform requires skew-Hermitian $S^\\theta=-S$.",
+          "Assuming the product of two symmetric matrices stays symmetric: $(AB)^T=B^TA^T=BA$, so $AB$ is symmetric if and only if $AB=BA$. For example, $\\begin{bmatrix} 1 & 0 \\\\ 0 & 0 \\end{bmatrix}\\begin{bmatrix} 0 & 1 \\\\ 1 & 0 \\end{bmatrix}=\\begin{bmatrix} 0 & 1 \\\\ 0 & 0 \\end{bmatrix}$ is not symmetric; always take the transpose of the whole product to test closure.",
+          "Handwritten Note Trap ($A^TA - AA^T$): $A^TA - AA^T$ is always **symmetric** (not skew-symmetric), since $(A^TA - AA^T)^T = A^TA - AA^T$."
+        ]
+      }
+    },
+    {
+      "id": "Q120",
+      "number": 120,
+      "unitId": "linear-algebra",
+      "moduleId": "A",
+      "moduleTitle": "Module A — Matrix Algebra, Special Matrices, Trace, Determinants & Adjoint/Inverse",
+      "patternId": "P03",
+      "format": "MSQ",
+      "difficulty": "Trap-Heavy",
+      "targetMinutes": 2,
+      "isHybrid": false,
+      "styleTag": "Handwritten Practice Sheet",
+      "marks": 2,
+      "negativeMarks": 0,
+      "stem": "Which of the following statements is/are **TRUE**?",
+      "options": [
+        {
+          "label": "A",
+          "text": "If $H$ is a Hermitian matrix, then $\\det(H)$ is real"
+        },
+        {
+          "label": "B",
+          "text": "If $S$ is a real skew-symmetric matrix of even order, then $\\det(S)$ is purely imaginary or zero"
+        },
+        {
+          "label": "C",
+          "text": "If $H$ is a Hermitian matrix, then every diagonal entry of $H^2$ is a non-negative real number"
+        },
+        {
+          "label": "D",
+          "text": "Every complex square matrix $A$ can be written as $A = H + S$ with $H$ Hermitian and $S$ skew-Hermitian, where $H = \\frac{1}{2}(A + A^T)$"
+        }
+      ],
+      "answer": {
+        "display": "(A, C)",
+        "options": [
+          "A",
+          "C"
+        ]
+      },
+      "solution": {
+        "explanation": "**(A) TRUE:** All characteristic roots of a Hermitian matrix are real, so $\\det(H) = \\prod \\lambda_i \\in \\mathbb{R}$. **(B) FALSE:** Non-zero roots of a real skew-symmetric matrix of even order come in purely imaginary conjugate pairs $\\pm ib_k$, and each pair multiplies to $(ib_k)(-ib_k) = +b_k^2 > 0$. So $\\det(S) \\ge 0$ is **non-negative real**, never purely imaginary! **(C) TRUE:** Since $H^\\theta = H$, the $i$-th diagonal entry of $H^2 = H H^\\theta$ is $\\sum_j h_{ij}\\overline{h_{ij}} = \\sum_j |h_{ij}|^2 \\ge 0$ (non-negative real). **(D) FALSE:** Over $\\mathbb{C}$, the Hermitian part requires the **conjugate transpose** $A^\\theta$, not $A^T$: $H = \\frac{1}{2}(A + A^\\theta)$. Answer: **(A, C)**.",
+        "fastSteps": [
+          "**(A) TRUE:** All characteristic roots of a Hermitian matrix are real, so $\\det(H) = \\prod \\lambda_i \\in \\mathbb{R}$.",
+          "**(B) FALSE:** Non-zero roots of a real skew-symmetric matrix of even order come in purely imaginary conjugate pairs $\\pm ib_k$, and each pair multiplies to $(ib_k)(-ib_k) = +b_k^2 > 0$. So $\\det(S) \\ge 0$ is **non-negative real**, never purely imaginary!",
+          "**(C) TRUE:** Since $H^\\theta = H$, the $i$-th diagonal entry of $H^2 = H H^\\theta$ is $\\sum_j h_{ij}\\overline{h_{ij}} = \\sum_j |h_{ij}|^2 \\ge 0$ (non-negative real).",
+          "**(D) FALSE:** Over $\\mathbb{C}$, the Hermitian part requires the **conjugate transpose** $A^\\theta$, not $A^T$: $H = \\frac{1}{2}(A + A^\\theta)$. Answer: **(A, C)**."
+        ],
+        "shortcut": "Watch the transpose symbol on complex matrices: any formula saying $A^T$ for Hermitian decomposition is immediately false!",
+        "standardSteps": [
+          "For **(A)**, take conjugates: $\\overline{\\det(H)} = \\det(\\overline{H}) = \\det(H^T) = \\det(H^\\theta) = \\det(H)$, so $\\det(H) \\in \\mathbb{R}$.",
+          "For **(B)**, test $S = \\begin{bmatrix} 0 & 1 \\\\ -1 & 0 \\end{bmatrix}$: $\\det(S) = 1$, which is real and positive, not purely imaginary.",
+          "For **(C)**, expand $(H^2)_{ii} = \\sum_{k=1}^n h_{ik} h_{ki} = \\sum_{k=1}^n h_{ik}\\overline{h_{ik}} = \\sum_{k=1}^n |h_{ik}|^2 \\ge 0$.",
+          "For **(D)**, test $A = [i]$: $\\frac{1}{2}(A + A^T) = [i]$, which is skew-Hermitian, NOT Hermitian."
+        ],
+        "otherApproaches": [
+          "Notice in **(C)** that $(H^2)_{ii} = e_i^\\theta H^2 e_i = \\|H e_i\\|_2^2 \\ge 0$, which proves non-negativity in one line for any size $n$."
+        ],
+        "commonMistake": "Marking **(B)** TRUE because \"eigenvalues are purely imaginary\": multiplying an **even** number of purely imaginary conjugate pairs $(+ib_k)(-ib_k) = +b_k^2$ yields a **real non-negative** determinant.",
+        "commonMistakes": [
+          "Marking **(B)** TRUE because \"eigenvalues are purely imaginary\": multiplying an **even** number of purely imaginary conjugate pairs $(+ib_k)(-ib_k) = +b_k^2$ yields a **real non-negative** determinant.",
+          "Missing the subtle $A^T$ vs. $A^\\theta$ typo in **(D)** when skimming quickly."
+        ],
+        "spotItFast": "Entries with $i$, $A^\\theta$, \"Hermitian / skew-Hermitian / unitary\"",
+        "spotItFastPoints": [
+          "Matrices containing explicit $i$ entries, conjugate transpose notation $A^\\theta$ (or $A^*$), or the terms Hermitian, skew-Hermitian, and unitary.",
+          "Expressions multiplying a Hermitian or skew-Hermitian matrix by $i$, such as testing $iH$ or $iS$.",
+          "Zero-test or rank statements involving $A^TA$ versus $A^\\theta A$ when the entries of $A$ are complex."
+        ],
+        "notesRef": "Handwritten Sheet p.17 (Q35) · §§1–2",
+        "patternTrap": "Using $A^T$ instead of $A^\\theta$; pulling $k$ instead of $\\bar{k}$ out of $(kA)^\\theta$; forgetting $\\rho(A^TA)$ fails over $\\mathbb{C}$ (must use $A^\\theta A$!)",
+        "patternTrapPoints": [
+          "Pulling $k$ instead of $\\bar{k}$ out of $(kA)^\\theta$: conjugate transpose conjugates every scalar factor. For example, if $H$ is Hermitian then $(iH)^\\theta=\\bar{i}H^\\theta=-iH$, so $iH$ is skew-Hermitian rather than Hermitian; always conjugate scalars when applying $(\\cdot)^\\theta$.",
+          "Using $A^TA=O \\implies A=O$ or $\\rho(A^TA)=\\rho(A)$ over $\\mathbb{C}$: these fail because squares of complex entries can cancel. For example, $B=\\begin{bmatrix} 1 & 0 \\\\ i & 0 \\end{bmatrix}$ has $\\rho(B)=1$, yet $B^TB=\\begin{bmatrix} 1+i^2 & 0 \\\\ 0 & 0 \\end{bmatrix}=O$ ($\\rho(B^TB)=0$); always use $A^\\theta A$ for complex matrices.",
+          "Confusing unitary ($U^\\theta U=I$) with orthogonal ($U^TU=I$) or claiming $\\det U=\\pm 1$: a unitary matrix only requires $|\\det U|=1$. For example, the $1\\times 1$ matrix $U=[i]$ is unitary with $\\det U=i$; check $U^\\theta U=I$ and $|\\det U|=1$ instead of $\\pm 1$."
+        ]
+      }
+    },
+    {
+      "id": "Q121",
+      "number": 121,
+      "unitId": "linear-algebra",
+      "moduleId": "A",
+      "moduleTitle": "Module A — Matrix Algebra, Special Matrices, Trace, Determinants & Adjoint/Inverse",
+      "patternId": "P02",
+      "format": "MSQ",
+      "difficulty": "Trap-Heavy",
+      "targetMinutes": 2.5,
+      "isHybrid": true,
+      "styleTag": "Handwritten Practice Sheet",
+      "marks": 2,
+      "negativeMarks": 0,
+      "stem": "Let $$P = \\frac{1}{3}\\begin{bmatrix} 1 & 2 & 2 \\\\ 2 & 1 & -2 \\\\ a & b & c \\end{bmatrix}$$ be a real **orthogonal** matrix with $|P| = 1$. Which of the following statements is/are **TRUE**?",
+      "options": [
+        {
+          "label": "A",
+          "text": "$a + b + c = -1$"
+        },
+        {
+          "label": "B",
+          "text": "$P^2 = I_3$"
+        },
+        {
+          "label": "C",
+          "text": "$\\mathrm{tr}(P) = \\frac{1}{3}$"
+        },
+        {
+          "label": "D",
+          "text": "$-1$ is a characteristic root of $P$"
+        }
+      ],
+      "answer": {
+        "display": "(A, C)",
+        "options": [
+          "A",
+          "C"
+        ]
+      },
+      "solution": {
+        "explanation": "Take the cross product of the first two integer rows $(1, 2, 2) \\times (2, 1, -2)$ to get the 3rd row direction: $(-4 - 2,\\ 4 - (-2),\\ 1 - 4) = (-6, 6, -3) = 3(-2, 2, -1)$. Divide by $3$ (so row 3 has norm $3$ before the $\\frac{1}{3}$ factor) and check the determinant sign: $|P| = \\frac{1}{27}[1(-1+4) - 2(-2-4) + 2(4+2)] = \\frac{3 + 12 + 12}{27} = +1$. Thus $(a, b, c) = (-2, 2, -1)$! Check options: **(A)** $a + b + c = -2 + 2 - 1 = -1$ (**TRUE**); **(C)** $\\mathrm{tr}(P) = \\frac{1 + 1 - 1}{3} = \\frac{1}{3}$ (**TRUE**). **(B) FALSE:** $P$ is not symmetric ($P^T \\neq P$), and $(P^2)_{12} = \\frac{1}{9}(2 + 2 + 4) = \\frac{8}{9} \\neq 0$. **(D) FALSE:** a $3\\times 3$ orthogonal matrix with $|P| = 1$ has roots $1, e^{\\pm i\\theta}$, and $1 + 2\\cos\\theta = \\mathrm{tr}(P) = \\frac{1}{3} \\implies \\cos\\theta = -\\frac{1}{3} \\neq -1$, so $-1$ is NOT a root. Answer: **(A, C)**.",
+        "fastSteps": [
+          "Take the cross product of the first two integer rows $(1, 2, 2) \\times (2, 1, -2)$ to get the 3rd row direction: $(-4 - 2,\\ 4 - (-2),\\ 1 - 4) = (-6, 6, -3) = 3(-2, 2, -1)$.",
+          "Divide by $3$ (so row 3 has norm $3$ before the $\\frac{1}{3}$ factor) and check the determinant sign: $|P| = \\frac{1}{27}[1(-1+4) - 2(-2-4) + 2(4+2)] = \\frac{3 + 12 + 12}{27} = +1$. Thus $(a, b, c) = (-2, 2, -1)$!",
+          "Check options: **(A)** $a + b + c = -2 + 2 - 1 = -1$ (**TRUE**); **(C)** $\\mathrm{tr}(P) = \\frac{1 + 1 - 1}{3} = \\frac{1}{3}$ (**TRUE**).",
+          "**(B) FALSE:** $P$ is not symmetric ($P^T \\neq P$), and $(P^2)_{12} = \\frac{1}{9}(2 + 2 + 4) = \\frac{8}{9} \\neq 0$. **(D) FALSE:** a $3\\times 3$ orthogonal matrix with $|P| = 1$ has roots $1, e^{\\pm i\\theta}$, and $1 + 2\\cos\\theta = \\mathrm{tr}(P) = \\frac{1}{3} \\implies \\cos\\theta = -\\frac{1}{3} \\neq -1$, so $-1$ is NOT a root. Answer: **(A, C)**."
+        ],
+        "shortcut": "For a $3\\times 3$ proper orthogonal matrix ($|P| = 1$), Row 3 $= \\text{Row 1} \\times \\text{Row 2}$ directly — no linear system needed!",
+        "standardSteps": [
+          "Use orthogonality with rows 1 and 2: $a + 2b + 2c = 0$ and $2a + b - 2c = 0$.",
+          "Use $|P| = 1$: $\\frac{1}{27}[(c + 2b) - 2(2c + 2a) + 2(2b - a)] = 1 \\implies -6a + 6b - 3c = 27$. Divide both sides by **$-3$**: $2a - 2b + c = -9$.",
+          "Solve the linear system $\\begin{bmatrix} 2 & -2 & 1 & \\mid & -9 \\\\ 2 & 1 & -2 & \\mid & 0 \\\\ 1 & 2 & 2 & \\mid & 0 \\end{bmatrix}$: subtracting rows gives $(a, b, c) = (-2, 2, -1)$, which satisfies $a^2 + b^2 + c^2 = 9$.",
+          "Evaluate **(A)** $a + b + c = -1$ (TRUE), **(B)** $P^2 \\neq I_3$ (FALSE), **(C)** $\\mathrm{tr}(P) = \\frac{1+1-1}{3} = \\frac{1}{3}$ (TRUE), and **(D)** $|P + I_3| \\neq 0$ (since $1 + 2\\cos\\theta = 1/3 \\implies \\cos\\theta = -1/3$, FALSE). Answer: **(A, C)**."
+        ],
+        "otherApproaches": [
+          "Verify **(D)** directly with the characteristic polynomial: $\\lambda^3 - \\frac{1}{3}\\lambda^2 + \\frac{1}{3}\\lambda - 1 = (\\lambda - 1)(\\lambda^2 + \\frac{2}{3}\\lambda + 1)$, whose value at $\\lambda = -1$ is $(-2)(4/3) = -8/3 \\neq 0$."
+        ],
+        "commonMistake": "**Sign-flip trap when dividing by $-3$**: from $-6a + 6b - 3c = 27$, dividing by $-3$ gives $2a - 2b + c = \\mathbf{-9}$ (NOT $+9$!). Writing $+9$ gives $(2, -2, 1)$, which has $|P| = -1$ instead of $+1$ and breaks both **(A)** and **(C)**.",
+        "commonMistakes": [
+          "**Sign-flip trap when dividing by $-3$**: from $-6a + 6b - 3c = 27$, dividing by $-3$ gives $2a - 2b + c = \\mathbf{-9}$ (NOT $+9$!). Writing $+9$ gives $(2, -2, 1)$, which has $|P| = -1$ instead of $+1$ and breaks both **(A)** and **(C)**.",
+          "Assuming an orthogonal matrix always satisfies $P^2 = I$: that holds only when $P$ is **both** orthogonal and symmetric ($P = P^T = P^{-1}$)."
+        ],
+        "spotItFast": "$A^2=A$, $A^2=I$, $A^T=-A$, $A^TA=I$, $I-2uu^T$, $(I-S)(I+S)^{-1}$",
+        "spotItFastPoints": [
+          "Matrix conditions of the form $A^2=A$, $A^2=I$, $A^k=O$, $A^T=-A$, or $A^TA=I$.",
+          "Structured matrices such as $I-2uu^T$ (with $u^Tu=1$), $(I-S)(I+S)^{-1}$, or splitting $A$ into symmetric and skew-symmetric parts.",
+          "Questions asking for the nilpotency index of $A^k$, $A+B$, or $AB$, or for $\\rho(I+A)+\\rho(I-A)$ when $A^2=I$."
+        ],
+        "notesRef": "Handwritten Sheet p.18 (Q36) · §2, §8",
+        "patternTrap": "Single power $A^3=A\\not\\Rightarrow$ idempotent ($-I$); dropping $AB=BA$ for nilpotent sums/products *(Note pp.4,6)*; forgetting \"real\" for skew-symmc Cayley transform",
+        "patternTrapPoints": [
+          "Concluding $A$ is idempotent from a single power condition like $A^3=A$: this equation allows characteristic roots in $\\{-1,0,1\\}$, not just $\\{0,1\\}$. For example, $A=-I$ satisfies $A^3=A$ yet $A^2=I\\neq A$ (it is involutory, not idempotent); verify $A^2=A$ directly.",
+          "Dropping $AB=BA$ when bounding the nilpotency index of $A+B$ or $AB$: without commutativity, the sum or product need not even be nilpotent. For example, $A=\\begin{bmatrix} 0 & 1 \\\\ 0 & 0 \\end{bmatrix}$ and $B=\\begin{bmatrix} 0 & 0 \\\\ 1 & 0 \\end{bmatrix}$ satisfy $A^2=B^2=O$, yet $(A+B)^2=I$ and $AB=\\begin{bmatrix} 1 & 0 \\\\ 0 & 0 \\end{bmatrix}$ is idempotent; always check $AB=BA$ first.",
+          "Forgetting the word **real** in the Cayley transform $(I-S)(I+S)^{-1}$: a complex skew-symmetric matrix can have $-1$ as a characteristic root, making $I+S$ singular. For example, $S=\\begin{bmatrix} 0 & i \\\\ -i & 0 \\end{bmatrix}$ satisfies $S^T=-S$ yet $\\det(I+S)=1-1=0$; over $\\mathbb{C}$, the Cayley transform requires skew-Hermitian $S^\\theta=-S$.",
+          "Assuming the product of two symmetric matrices stays symmetric: $(AB)^T=B^TA^T=BA$, so $AB$ is symmetric if and only if $AB=BA$. For example, $\\begin{bmatrix} 1 & 0 \\\\ 0 & 0 \\end{bmatrix}\\begin{bmatrix} 0 & 1 \\\\ 1 & 0 \\end{bmatrix}=\\begin{bmatrix} 0 & 1 \\\\ 0 & 0 \\end{bmatrix}$ is not symmetric; always take the transpose of the whole product to test closure.",
+          "Handwritten Note Trap ($A^TA - AA^T$): $A^TA - AA^T$ is always **symmetric** (not skew-symmetric), since $(A^TA - AA^T)^T = A^TA - AA^T$."
         ]
       }
     }

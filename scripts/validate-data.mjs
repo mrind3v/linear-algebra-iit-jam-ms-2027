@@ -60,7 +60,7 @@ function main() {
   const unit = JSON.parse(fs.readFileSync(UNIT_PATH, 'utf8'));
   const errors = [];
 
-  if (unit.problems.length !== 97) errors.push(`Expected 97 problems, got ${unit.problems.length}`);
+  if (unit.problems.length !== 121) errors.push(`Expected 121 problems, got ${unit.problems.length}`);
   if (unit.patterns.length !== 19) errors.push(`Expected 19 patterns, got ${unit.patterns.length}`);
 
   const patternIds = new Set(unit.patterns.map((p) => p.id));
