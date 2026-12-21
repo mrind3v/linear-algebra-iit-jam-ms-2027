@@ -1,12 +1,12 @@
 # IIT JAM MS 2027 — Linear Algebra Trainer
 
-Interactive, multi-unit-ready exam trainer built around the **121 strict IIT JAM Mathematical Statistics (MS) 2027** Linear Algebra problems (`Q1`–`Q121`, `P01`–`P19`, including 24 newly appended problems from the handwritten practice sheet).
+Interactive, multi-unit-ready exam trainer built around the **97 strict IIT JAM Mathematical Statistics (MS) 2027** Linear Algebra problems (`Q1`–`Q97`, `P01`–`P19`).
 
 - **Live App:** https://mrind3v.github.io/linear-algebra-iit-jam-ms-2027/
 - **Repository:** https://github.com/mrind3v/linear-algebra-iit-jam-ms-2027
 
 ## Features
-- **KaTeX math rendering** for stems, options, matrices, multi-line solutions, Pattern Audit cards, and cues (all **8,367** math expressions validated at build time).
+- **KaTeX math rendering** for stems, options, matrices, multi-line solutions, Pattern Audit cards, and cues (all **7,189** math expressions validated at build time).
 - **Exact JAM formats:** MCQ (single choice), MSQ (multi-select checkboxes, no partial credit, no negative marking), and NAT (numeric input with rounding/tolerance checks).
 - **Practice Filters & Palette:** Filter by Module (`A`–`E`), Pattern (`P01`–`P19`), Format, Difficulty, `[Hybrid/Twist]`, Status, or keyword search. Keyboard shortcuts: `N` next, `P` prev, `S` solution drawer, `F` flag, `Enter` check.
 - **Timed Mock Mode:** Pre-built sprints (20-Q Mini-Mock, 15-Q Weak-Pattern Blitz, Module sprints) or custom mocks with countdown timer, native `<dialog>` confirmation & scorecard modals, and deferred grading.
