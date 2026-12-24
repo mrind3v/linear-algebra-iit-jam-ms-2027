@@ -1189,6 +1189,10 @@ kbd {
   flex-direction: column;
   gap: 10px;
 }
+.preset-card.is-featured {
+  border-color: color-mix(in srgb, var(--brand-solid) 45%, var(--border));
+  border-top: 3px solid var(--brand-solid);
+}
 .preset-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
 .preset-head h3 { margin: 0; font-size: 15px; font-weight: 700; }
 .preset-desc { margin: 0; font-size: 13px; color: var(--text-muted); flex: 1; }
@@ -1262,6 +1266,10 @@ kbd {
   display: flex;
   flex-direction: column;
   gap: 10px;
+  position: sticky;
+  top: 72px;
+  max-height: calc(100vh - 96px);
+  overflow-y: auto;
 }
 .mock-legend-text {
   display: flex;
@@ -1725,6 +1733,7 @@ dialog::backdrop {
     transition: transform 0.2s ease;
   }
   .filter-sidebar.is-open { transform: translateX(0); }
+  .mock-palette-card { position: static; max-height: none; }
   .workspace-main { padding: 14px; }
   .question-card { padding: 16px; }
 }

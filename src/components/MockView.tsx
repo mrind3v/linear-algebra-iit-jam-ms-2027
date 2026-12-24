@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import {
   CheckCircle2,
   Clock,
@@ -23,83 +23,121 @@ interface MockPreset {
   desc: string;
   count: number;
   minutes: number;
+  featured?: boolean;
   pick: (unit: UnitData, weakPatternIds: Set<string>) => Problem[];
 }
 
-const PRESETS: MockPreset[] = [
-  {
-    id: 'mini-jam',
-    title: 'JAM MS Mini-Mock (20 Qs)',
-    desc: 'Balanced mix of MCQ, MSQ, and NAT across all 19 strict-2027 patterns.',
-    count: 20,
-    minutes: 42,
-    pick: (unit) => {
-      const mcqs = unit.problems.filter((p) => p.format === 'MCQ');
-      const msqs = unit.problems.filter((p) => p.format === 'MSQ');
-      const nats = unit.problems.filter((p) => p.format === 'NAT');
-      const pickEvery = (arr: Problem[], n: number) => {
-        const res: Problem[] = [];
-        const step = Math.max(1, arr.length / n);
-        for (let i = 0; i < n && Math.floor(i * step) < arr.length; i++) {
-          res.push(arr[Math.floor(i * step)]);
-        }
-        return res;
-      };
-      return [...pickEvery(mcqs, 8), ...pickEvery(msqs, 5), ...pickEvery(nats, 7)].sort(
-        (a, b) => a.number - b.number
-      );
+function getFullTestMinutes(unit: UnitData): number {
+  const rawMinutes =
+    unit.totalTargetMinutes ||
+    unit.problems.reduce((sum, p) => sum + p.targetMinutes, 0);
+  return Math.max(15, Math.ceil(rawMinutes / 5) * 5);
+}
+
+function formatDurationBadge(minutes: number): string {
+  if (minutes < 60) return `${minutes} min`;
+  const h = Math.floor(minutes / 60);
+  const m = minutes % 60;
+  return m === 0
+    ? `${h}h (${minutes} min)`
+    : `${h}h ${String(m).padStart(2, '0')}m (${minutes} min)`;
+}
+
+function buildPresets(unit: UnitData): MockPreset[] {
+  const fullMinutes = getFullTestMinutes(unit);
+  const mcqCount = unit.problems.filter((p) => p.format === 'MCQ').length;
+  const msqCount = unit.problems.filter((p) => p.format === 'MSQ').length;
+  const natCount = unit.problems.filter((p) => p.format === 'NAT').length;
+  const totalMarks = unit.problems.reduce((sum, p) => sum + p.marks, 0);
+
+  return [
+    {
+      id: 'full-length',
+      title: `Full-Length Test (${unit.totalProblems} Qs)`,
+      desc: `All ${unit.totalProblems} questions (${mcqCount} MCQ · ${msqCount} MSQ · ${natCount} NAT · ${totalMarks} marks) across all ${unit.patterns.length} patterns, timed to the full set’s target pace.`,
+      count: unit.totalProblems,
+      minutes: fullMinutes,
+      featured: true,
+      pick: (u) => [...u.problems].sort((a, b) => a.number - b.number),
     },
-  },
-  {
-    id: 'weak-drill',
-    title: 'Weak-Pattern Blitz (15 Qs)',
-    desc: 'Targets your lowest-accuracy patterns plus unattempted flagged 2027 clauses.',
-    count: 15,
-    minutes: 32,
-    pick: (unit, weakIds) => {
-      const pool = unit.problems.filter((p) => weakIds.has(p.patternId));
-      const base = pool.length > 0 ? pool : unit.problems;
-      return base.slice(0, 15);
+    {
+      id: 'mini-jam',
+      title: 'JAM MS Mini-Mock (20 Qs)',
+      desc: 'Balanced mix of MCQ, MSQ, and NAT across all 19 strict-2027 patterns.',
+      count: 20,
+      minutes: 42,
+      pick: (u) => {
+        const mcqs = u.problems.filter((p) => p.format === 'MCQ');
+        const msqs = u.problems.filter((p) => p.format === 'MSQ');
+        const nats = u.problems.filter((p) => p.format === 'NAT');
+        const pickEvery = (arr: Problem[], n: number) => {
+          const res: Problem[] = [];
+          const step = Math.max(1, arr.length / n);
+          for (let i = 0; i < n && Math.floor(i * step) < arr.length; i++) {
+            res.push(arr[Math.floor(i * step)]);
+          }
+          return res;
+        };
+        return [...pickEvery(mcqs, 8), ...pickEvery(msqs, 5), ...pickEvery(nats, 7)].sort(
+          (a, b) => a.number - b.number
+        );
+      },
     },
-  },
-  {
-    id: 'mod-a',
-    title: 'Module A Sprint (Q1–Q26)',
-    desc: 'Matrix algebra, special real/complex matrices, determinants, adjoint & inverse.',
-    count: 26,
-    minutes: 52,
-    pick: (unit) => unit.problems.filter((p) => p.moduleId === 'A'),
-  },
-  {
-    id: 'mod-b',
-    title: 'Module B Sprint (Q27–Q47)',
-    desc: 'Rank, nullity, echelon forms, linear systems & Cramer’s rule.',
-    count: 21,
-    minutes: 45,
-    pick: (unit) => unit.problems.filter((p) => p.moduleId === 'B'),
-  },
-  {
-    id: 'mod-c',
-    title: 'Module C Sprint (Q48–Q70)',
-    desc: 'Characteristic roots, spectral mapping, rank-1 & Cayley–Hamilton.',
-    count: 23,
-    minutes: 48,
-    pick: (unit) => unit.problems.filter((p) => p.moduleId === 'C'),
-  },
-  {
-    id: 'mod-de',
-    title: 'Modules D + E Sprint (Q71–Q97)',
-    desc: 'Eigenspaces, quadratic forms, Rⁿ & Cⁿ over R, null space basis & coordinates.',
-    count: 27,
-    minutes: 55,
-    pick: (unit) => unit.problems.filter((p) => p.moduleId === 'D' || p.moduleId === 'E'),
-  },
-];
+    {
+      id: 'weak-drill',
+      title: 'Weak-Pattern Blitz (15 Qs)',
+      desc: 'Targets your lowest-accuracy patterns plus unattempted flagged 2027 clauses.',
+      count: 15,
+      minutes: 32,
+      pick: (u, weakIds) => {
+        const pool = u.problems.filter((p) => weakIds.has(p.patternId));
+        const base = pool.length > 0 ? pool : u.problems;
+        return base.slice(0, 15);
+      },
+    },
+    {
+      id: 'mod-a',
+      title: 'Module A Sprint (Q1–Q26)',
+      desc: 'Matrix algebra, special real/complex matrices, determinants, adjoint & inverse.',
+      count: 26,
+      minutes: 52,
+      pick: (u) => u.problems.filter((p) => p.moduleId === 'A'),
+    },
+    {
+      id: 'mod-b',
+      title: 'Module B Sprint (Q27–Q47)',
+      desc: 'Rank, nullity, echelon forms, linear systems & Cramer’s rule.',
+      count: 21,
+      minutes: 45,
+      pick: (u) => u.problems.filter((p) => p.moduleId === 'B'),
+    },
+    {
+      id: 'mod-c',
+      title: 'Module C Sprint (Q48–Q70)',
+      desc: 'Characteristic roots, spectral mapping, rank-1 & Cayley–Hamilton.',
+      count: 23,
+      minutes: 48,
+      pick: (u) => u.problems.filter((p) => p.moduleId === 'C'),
+    },
+    {
+      id: 'mod-de',
+      title: 'Modules D + E Sprint (Q71–Q97)',
+      desc: 'Eigenspaces, quadratic forms, Rⁿ & Cⁿ over R, null space basis & coordinates.',
+      count: 27,
+      minutes: 55,
+      pick: (u) => u.problems.filter((p) => p.moduleId === 'D' || p.moduleId === 'E'),
+    },
+  ];
+}
 
 function formatTime(sec: number): string {
   const s = Math.max(0, Math.floor(sec));
-  const m = Math.floor(s / 60);
+  const h = Math.floor(s / 3600);
+  const m = Math.floor((s % 3600) / 60);
   const r = s % 60;
+  if (h > 0) {
+    return `${h}:${String(m).padStart(2, '0')}:${String(r).padStart(2, '0')}`;
+  }
   return `${String(m).padStart(2, '0')}:${String(r).padStart(2, '0')}`;
 }
 
@@ -176,6 +214,8 @@ export function MockView({
     return () => cleanups.forEach((fn) => fn());
   }, [activeMock, lastResult]);
 
+  const presets = useMemo(() => buildPresets(unit), [unit]);
+  const maxCustomMinutes = Math.max(360, getFullTestMinutes(unit));
   const weakIds = new Set(patternStats.filter((s) => s.isWeak).map((s) => s.pattern.id));
 
   const startCustom = () => {
@@ -350,13 +390,16 @@ export function MockView({
       </div>
 
       <div className="preset-grid">
-        {PRESETS.map((preset) => (
-          <div key={preset.id} className="preset-card">
+        {presets.map((preset) => (
+          <div
+            key={preset.id}
+            className={`preset-card ${preset.featured ? 'is-featured' : ''}`}
+          >
             <div className="preset-head">
               <h3>{preset.title}</h3>
               <span className="pill pill-time">
                 <Clock size={11} />
-                {preset.minutes} min
+                {formatDurationBadge(preset.minutes)}
               </span>
             </div>
             <p className="preset-desc">{preset.desc}</p>
@@ -392,9 +435,9 @@ export function MockView({
             <input
               type="number"
               min={5}
-              max={240}
+              max={maxCustomMinutes}
               value={customMinutes}
-              onChange={(e) => setCustomMinutes(Math.max(5, Math.min(240, Number(e.target.value) || 5)))}
+              onChange={(e) => setCustomMinutes(Math.max(5, Math.min(maxCustomMinutes, Number(e.target.value) || 5)))}
             />
           </label>
           <label className="field-label">
